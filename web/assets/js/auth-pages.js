@@ -280,10 +280,7 @@ async function init() {
   }
   if (!config) {
     if (type === "login") {
-      await Promise.all([
-        loadScript(new URL("./demo-login.js", import.meta.url)),
-        loadScript(new URL("./google-login.js", import.meta.url)),
-      ]);
+      await loadScript(new URL("./demo-login.js?v=20261128-express", import.meta.url));
     } else {
       byId("database-form-error").textContent = "Mở trang này từ địa chỉ website chạy bằng Express.";
     }

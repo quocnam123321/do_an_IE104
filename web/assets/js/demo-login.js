@@ -14,12 +14,6 @@
       { role: account.dataset.websiteRole, destination: account.dataset.demoDestination },
     ]),
   );
-  const roleDestinations = new Map(
-    Array.from(demoNotice.querySelectorAll("[data-website-role]"), (account) => [
-      account.dataset.websiteRole,
-      account.dataset.demoDestination,
-    ]),
-  );
 
   function clearError() {
     error.textContent = "";
@@ -37,26 +31,9 @@
     else username.focus();
   }
 
-  async function signInWebsiteAccount(email, value) {
-    const { getFirebaseAuth, useRecoveryEmulator } = await import("./firebase-client.js?v=20261119-otp");
-    const { getWebsiteRole, setFirebaseSession } = await import("./website-session.js");
-    const { auth, sdk } = await getFirebaseAuth(useRecoveryEmulator);
-    const { user } = await sdk.signInWithEmailAndPassword(auth, email, value);
-    try {
-      const role = await getWebsiteRole(user);
-      const destination = roleDestinations.get(role);
-      if (!destination) throw new Error("Tài khoản chưa được cấp quyền truy cập website.");
-      await setFirebaseSession(role, user, useRecoveryEmulator);
-      return { role, destination };
-    } catch (failure) {
-      await sdk.signOut(auth);
-      throw failure;
-    }
-  }
-
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (submitButton.disabled || document.getElementById("login-google")?.getAttribute("aria-disabled") === "true") return;
+    if (submitButton.disabled) return;
     clearError();
 
     const account = username.value.trim().toLowerCase();
@@ -68,31 +45,7 @@
     }
 
     if (account.includes("@")) {
-      if (window.location.protocol === "file:") {
-        error.textContent = "Mở trang qua localhost hoặc HTTPS để đăng nhập bằng email.";
-        return;
-      }
-      submitButton.disabled = true;
-      form.setAttribute("aria-busy", "true");
-      username.readOnly = password.readOnly = true;
-      const label = submitButton.textContent;
-      submitButton.textContent = "Đang đăng nhập…";
-      try {
-        const { role, destination } = await signInWebsiteAccount(account, password.value);
-        finishSignIn(role, destination);
-      } catch (failure) {
-        const temporarilyUnavailable = [
-          "auth/network-request-failed", "auth/operation-not-allowed", "auth/too-many-requests",
-        ].includes(failure?.code) || failure instanceof TypeError;
-        error.textContent = temporarilyUnavailable
-          ? "Hiện chưa thể đăng nhập bằng email. Vui lòng thử lại sau."
-          : "Email hoặc mật khẩu không đúng, hoặc tài khoản chưa được cấp quyền.";
-      } finally {
-        username.readOnly = password.readOnly = false;
-        submitButton.disabled = false;
-        submitButton.textContent = label;
-        form.removeAttribute("aria-busy");
-      }
+      error.textContent = "Mở trang qua máy chủ IE104 để đăng nhập bằng email.";
       return;
     }
 

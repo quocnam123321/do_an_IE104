@@ -59,7 +59,8 @@ function buildEvent(item, site) {
     description: (item.description ? escapeHtml(item.description).replace(/\r?\n/g, "<br>") + "<br><br>" : "")
       + '<a href="' + escapeHtml(link) + '">Xem chi tiết trong hệ thống IE104</a>',
     start, end,
-    extendedProperties: { private: { ie104Key: item.id, ie104Revision: String(item.revision) } },
+    source: { title: "Lịch hạn nộp IE104", url: link },
+    extendedProperties: { private: { ie104Key: item.id, ie104ExpressRevision: String(item.revision) } },
   };
 }
 
@@ -96,6 +97,18 @@ function createGoogleCalendar({ clientId, clientSecret, redirectUri, site, fetch
     return request(url, { method, headers, body: body && JSON.stringify(body) });
   }
 
+  function list(token, filters) {
+    const url = new URL(calendarUrl);
+    url.search = new URLSearchParams({
+      maxResults: "250",
+      fields: "nextPageToken,items(id,status,extendedProperties/private)",
+      ...filters,
+    });
+    return authorized(url, token);
+  }
+
+  const eventKey = event => event.extendedProperties?.private?.ie104Key;
+
   async function patch(token, id, item) {
     const url = calendarUrl + "/" + encodeURIComponent(id);
     for (let attempt = 0; attempt < 3; attempt += 1) {
@@ -108,11 +121,15 @@ function createGoogleCalendar({ clientId, clientSecret, redirectUri, site, fetch
       }
       if (stored.status === "cancelled") return "removed";
       const properties = stored.extendedProperties?.private;
-      if (properties?.ie104Key !== item.id || !stored.etag) return "unlinked";
-      const current = item.selectionId
-        ? properties.ie104Revision === item.revision
-        : Number(properties.ie104Revision) >= item.revision;
+      const key = eventKey(stored);
+      if (!stored.etag || ![item.id, ...item.aliases].includes(key)) return "unlinked";
+      const saved = properties.ie104ExpressRevision;
+      const current = key === item.id && (item.selectionId
+        ? saved === item.revision
+        : Number(saved) >= item.revision);
       if (current) return "current";
+      // An unedited sample has no authoritative deadline to replace an older export.
+      if (item.revision === 0 && saved === undefined) return "current";
 
       const fields = buildEvent(item, site);
       fields.extendedProperties.private = { ...properties, ...fields.extendedProperties.private };
@@ -128,6 +145,23 @@ function createGoogleCalendar({ clientId, clientSecret, redirectUri, site, fetch
   }
 
   return {
+    list,
+    async findExisting(token, item) {
+      for (const key of [item.id, ...item.aliases]) {
+        let pageToken;
+        do {
+          const page = await list(token, {
+            privateExtendedProperty: "ie104Key=" + key,
+            ...(pageToken ? { pageToken } : {}),
+          });
+          const existing = page.items?.find(event => event.status !== "cancelled" && eventKey(event) === key
+            && /^[a-f0-9]{64}$/.test(event.id));
+          if (existing) return existing.id;
+          pageToken = page.nextPageToken;
+        } while (pageToken);
+      }
+      return null;
+    },
     authorizationUrl(state, email) {
       const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
       url.search = new URLSearchParams({
@@ -156,7 +190,6 @@ function createGoogleCalendar({ clientId, clientSecret, redirectUri, site, fetch
         ...fields, id, transparency: "transparent", visibility: "private",
         colorId: isTopic(item) ? "6" : "9",
         reminders: { useDefault: false, overrides: [{ method: "popup", minutes: 1440 }, { method: "popup", minutes: 60 }] },
-        source: { title: "Lịch hạn nộp IE104", url: new URL(item.path, site).href },
       };
       try {
         await authorized(calendarUrl, token, "POST", body);

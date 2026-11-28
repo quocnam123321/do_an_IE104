@@ -1,21 +1,18 @@
-import { getFirebaseAuth, useRecoveryEmulator } from "./firebase-client.js?v=20261119-otp";
-import { getWebsiteSession } from "./website-session.js";
+import { authConfig, databaseAccount } from "./auth-api.js";
 
-const endpoint = useRecoveryEmulator
-  ? "http://127.0.0.1:5001/demo-ie104-recovery/asia-southeast1/calendarBridge"
-  : "https://ie104-calendar.ntranphu230606.workers.dev";
+const endpoint = new URL("../../api/calendar/", import.meta.url);
 const eventBatchSize = 5;
-const calendarSite = "https://ie104-nhom7.web.app";
-// Keep the original export keys when the lecturer opens the library group's workspace.
 const requirementTopics = new Map([
   ["DA001", "thu-vien"],
   ["GV-DT001-N01", "thu-vien"],
   ["DA002", "ban-sach"],
+  ["GV-SUP-DA002", "ban-sach"],
 ]);
 
 const messages = {
   "calendar-file": "Mở website qua HTTP hoặc HTTPS để sử dụng Google Calendar.",
   "calendar-login-required": "Vui lòng đăng nhập tài khoản IE104 để tiếp tục.",
+  "calendar-account-required": "Đăng nhập bằng tài khoản sinh viên có email để thêm lịch vào Google Calendar.",
   "calendar-access-denied": "Tài khoản của bạn chưa được cấp quyền đối với đề tài này.",
   "calendar-origin-denied": "Địa chỉ website này chưa được cấu hình cho Google Calendar.",
   "calendar-unconfigured": "Dịch vụ Google Calendar chưa được cấu hình cho dự án.",
@@ -30,13 +27,9 @@ export function calendarMessage(error) {
   return messages[error?.code] ?? "Không kết nối được dịch vụ lịch. Vui lòng thử lại.";
 }
 
-export async function calendarSession() {
+export async function calendarSession(role = "student") {
   if (location.protocol === "file:") return null;
-  const session = await getWebsiteSession();
-  if (session?.user) return session.user;
-  const { auth } = await getFirebaseAuth(useRecoveryEmulator);
-  await auth.authStateReady();
-  return auth.currentUser;
+  return await authConfig() ? databaseAccount(role) : null;
 }
 
 export async function calendarRequest(user, route, body = {}) {
@@ -45,14 +38,18 @@ export async function calendarRequest(user, route, body = {}) {
       code: location.protocol === "file:" ? "calendar-file" : "calendar-login-required",
     });
   }
-  const response = await fetch(endpoint + route, {
+  const response = await fetch(new URL(route, endpoint), {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: "Bearer " + await user.getIdToken() },
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json", "X-IE104-Role": user.role, "X-IE104-Account": user.id },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(185_000),
   });
   const data = await response.json();
-  if (!response.ok) throw Object.assign(new Error("Calendar request"), { code: data.code ?? "calendar-unavailable" });
+  if (!response.ok) throw Object.assign(new Error("Calendar request"), {
+    code: data.code ?? (response.status === 401 ? "calendar-login-required"
+      : response.status === 403 ? "calendar-access-denied" : "calendar-unavailable"),
+  });
   return data;
 }
 
@@ -66,7 +63,7 @@ export async function addCalendarEvents(user, selection) {
       else personalEvents.push(event);
     }
     try {
-      const response = await calendarRequest(user, "/add", personalEvents.length ? { ids, personalEvents } : { ids });
+      const response = await calendarRequest(user, "add", { ids, personalEvents });
       results.push(...response.results);
     } catch (error) {
       if (offset === 0 || error.code === "calendar-connect-required") throw error;
@@ -88,20 +85,17 @@ function calendarRequirementId(projectId, requirementId) {
 
 export async function loadCalendarRequirement(projectId, requirementId) {
   const id = calendarRequirementId(projectId, requirementId);
-  if (!id || (!useRecoveryEmulator && location.origin !== calendarSite)) return null;
+  if (!id) return null;
   try {
-    const user = await calendarSession();
+    const user = await calendarSession("lecturer");
     if (!user) return null;
-    const { events } = await calendarRequest(user, "/events");
-    const event = events.find(item => item.id === id);
-    if (!event) throw Object.assign(new Error(), { code: "calendar-access-denied" });
+    const { event } = await calendarRequest(user, "demo-requirement", { id });
+    if (!event) return null;
     return {
       due: event.revision > 0 ? event.due : null,
       async save(deadline) {
         try {
-          // Use the existing export key and revision so the worker can update its links.
-          const { name, description, revision } = event;
-          await calendarRequest(user, "/save", { id, name, description, revision, due: deadline + "+07:00" });
+          await calendarRequest(user, "demo-requirement", { id, revision: event.revision, due: deadline + "+07:00" });
         } catch (error) {
           throw new Error(calendarMessage(error));
         }

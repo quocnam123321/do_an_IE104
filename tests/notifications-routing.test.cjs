@@ -33,15 +33,13 @@ test('all article back links point at the shared list and retain the correct cat
     }
   }
 });
-test('five removed duplicate pages have redirects; UIT source and detail stay separate', () => {
-  const config=JSON.parse(fs.readFileSync(path.join(root,'firebase.json'),'utf8'));
+test('five removed duplicate pages have Express redirects; UIT source and detail stay separate', async () => {
+  const { notificationRedirects }=await import('../server/src/notification-redirects.js');
   const names=['ke-hoach-hoc-vu','bao-cao-nop-bai','lich-bao-ve','tong-ket-vinh-danh','trang-2'];
   for(const name of names) {
     const file=`thong-bao-${name}.html`;
     assert.equal(fs.existsSync(path.join(root,'web/pages/chung',file)),false);
-    const redirect=config.hosting.redirects.find(item=>item.source===`/pages/chung/${file}`);
-    assert.equal(redirect.type,301);
-    assert.equal(redirect.destination,`/pages/chung/thong-bao.html?${name==='trang-2'?'trang=2':`loai=${name}`}`);
+    assert.equal(notificationRedirects[`/pages/chung/${file}`],`/pages/chung/thong-bao.html?${name==='trang-2'?'trang=2':`loai=${name}`}`);
   }
   for(const file of ['thong-bao.html','thong-bao-uit.html','chi-tiet-thong-bao.html']) assert.ok(fs.existsSync(path.join(root,'web/pages/chung',file)));
 });

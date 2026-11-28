@@ -50,19 +50,7 @@
       };
       return globalThis.navigator?.locks?.request ? navigator.locks.request(key(role), commit) : commit();
     }
-    if (!['firebase', 'emulator'].includes(mode)) throw new Error('Hãy đăng nhập lại trước khi đổi mật khẩu.');
-    const { getWebsiteSession } = await import('../website-session.js');
-    const session = await getWebsiteSession(role);
-    if (!session?.user) throw new Error('Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.');
-    if (!session.user.providerData.some(provider => provider.providerId === 'password')) throw new Error('Tài khoản đăng nhập bằng Google. Hãy đổi mật khẩu trong tài khoản Google của bạn.');
-    const { getFirebaseAuth } = await import('../firebase-client.js?v=20261119-otp');
-    const { auth, sdk } = await getFirebaseAuth(mode === 'emulator', role);
-    const user = auth.currentUser;
-    if (!user || user.uid !== session.user.uid) throw new Error('Phiên đăng nhập đã thay đổi. Hãy đăng nhập lại.');
-    await sdk.reauthenticateWithCredential(user, sdk.EmailAuthProvider.credential(user.email, input.current));
-    if (auth.currentUser?.uid !== user.uid || localStorage.getItem('ie104.website.session.v2.' + role) !== mode) throw new Error('Phiên đăng nhập đã thay đổi. Hãy đăng nhập lại.');
-    await sdk.updatePassword(user, input.next);
-    return { mode };
+    throw new Error('Hãy đăng nhập lại trước khi đổi mật khẩu.');
   }
   app.services.accountPassword = { verifyDemo, validate, change };
 })();

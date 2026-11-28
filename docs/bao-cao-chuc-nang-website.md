@@ -7,7 +7,7 @@ Phạm vi gồm 61 trang HTML trong phiên bản mã nguồn khảo sát ngày 2
 - **Giảng viên** có tổng quan, hồ sơ, quản lý đề tài, xử lý yêu cầu, theo dõi tiến độ, quản lý bài nộp và đánh giá.
 - **Sinh viên** có tìm và đăng ký đề tài, tạo đề xuất, gửi lời mời hướng dẫn, quản lý nhóm, cập nhật tiến độ, nộp bài và xem đánh giá.
 - **Trang chung** có xác thực, khôi phục tài khoản, thông báo học vụ, giới thiệu, hướng nghiên cứu và liên hệ.
-- Dữ liệu học vụ gồm dữ liệu mẫu, hồ sơ tham khảo và dữ liệu thao tác lưu bằng localStorage hoặc IndexedDB. Google, Firebase và dịch vụ OTP có đường tích hợp riêng. Cần kiểm thử với cấu hình triển khai để xác nhận các tích hợp đó hoạt động.
+- Dữ liệu học vụ gồm dữ liệu mẫu, hồ sơ tham khảo và dữ liệu thao tác lưu bằng localStorage hoặc IndexedDB. Express xử lý đăng nhập Google, khôi phục mật khẩu và kết nối Google Calendar. Cần kiểm thử với cấu hình triển khai để xác nhận các tích hợp đó hoạt động.
 - Footer cung cấp điều hướng, tài nguyên UIT, liên kết PDF điều khoản và quy chế, cùng lối về đầu trang.
 
 ## Chức năng còn thiếu trong phạm vi demo
@@ -76,7 +76,7 @@ Phạm vi nghiệm thu là một tài khoản sinh viên, thử cả hai vai tr�
 | Trang | Chức năng hiện có | Còn thiếu hoặc chưa hoàn thiện | Đề xuất |
 |---|---|---|---|
 | `index.html` | Giới thiệu hệ thống và điều hướng tới các khu vực dùng chung và theo vai trò. | Nội dung giới thiệu tĩnh. | Thêm lối vào công việc gần nhất sau đăng nhập. |
-| `dang-nhap.html` | Biểu mẫu đăng nhập, ẩn/hiện mật khẩu, luồng đăng nhập demo, đăng nhập email/mật khẩu và đăng nhập Google qua Firebase. | Cần xác minh cấu hình triển khai, ánh xạ vai trò và trạng thái phiên thực tế. | Thống nhất lỗi xác thực và chuyển về trang người dùng đang truy cập sau đăng nhập. |
+| `dang-nhap.html` | Biểu mẫu đăng nhập, ẩn/hiện mật khẩu, luồng đăng nhập demo, đăng nhập email/mật khẩu và đăng nhập Google qua Express và Google Identity Services. | Cần xác minh cấu hình triển khai, ánh xạ vai trò và trạng thái phiên thực tế. | Thống nhất lỗi xác thực và chuyển về trang người dùng đang truy cập sau đăng nhập. |
 | `quen-mat-khau.html` | Nhập email, gọi dịch vụ OTP để xác minh và đặt mật khẩu mới theo các bước. | Kết quả phụ thuộc điểm cuối khôi phục và việc gửi email. Chưa kiểm thử giao nhận OTP. | Bổ sung kiểm thử mã hết hạn, giới hạn gửi lại và khôi phục khi mạng lỗi. |
 | `gioi-thieu.html` | Giới thiệu dự án, tính năng, nhóm và chuyển tab nội dung. | Nội dung do mã HTML và dữ liệu giao diện định nghĩa. | Thêm hướng dẫn bắt đầu theo vai trò và ghi nhận phiên bản. |
 | `huong-nghien-cuu.html` | Xem giảng viên và hướng nghiên cứu, tìm kiếm, lọc theo bộ môn và nhóm nghiên cứu. | Một số hồ sơ thiếu thông tin nghiên cứu trong dữ liệu. | Bổ sung trạng thái nhận hướng dẫn và điền các hồ sơ còn thiếu nội dung. |

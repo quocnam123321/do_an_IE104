@@ -1120,6 +1120,7 @@ Object.assign(globalThis.ie104English, {
   "Một số mốc có dữ liệu chưa hợp lệ. Kiểm tra tên và ngày giờ rồi thử lại.": "Some milestones are invalid. Check their names and dates, then try again.",
   "Đang tải các mốc có thể thêm vào Google Calendar…": "Loading milestones that can be added to Google Calendar…",
   "Đăng nhập bằng tài khoản sinh viên IE104 để thêm lịch vào Google Calendar.": "Sign in with your IE104 student account to add milestones to Google Calendar.",
+  "Đăng nhập bằng tài khoản sinh viên có email để thêm lịch vào Google Calendar.": "Sign in with a student account that has an email address to add milestones to Google Calendar.",
   "Tài khoản của bạn chưa có mốc nào được cấp quyền thêm vào Google Calendar.": "Your account has no milestones it can add to Google Calendar.",
   "Tài khoản của bạn chưa được cấp quyền đối với đề tài này.": "Your account does not have access to this topic.",
   "Địa chỉ website này chưa được cấu hình cho Google Calendar.": "This website address has not been configured for Google Calendar.",

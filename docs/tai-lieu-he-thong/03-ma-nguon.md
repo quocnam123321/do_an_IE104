@@ -17,7 +17,7 @@
 | Bài nộp | `submission-upload.js` đọc tệp và gọi `saveUpload`. `student-submissions-service.js` lưu, đọc, phản hồi và kiểm tra xóa yêu cầu. `submission-file-service.js` phục vụ đọc tệp. `pages/lecturer/submissions.js` điều khiển bảng yêu cầu và bài đã nộp. |
 | Dữ liệu và lớp dùng chung | `data` giữ seed và danh mục. Các file `uit-*` kết nối dữ liệu tham khảo vào màn hình. `shared` chứa điều hướng, hộp thoại, tab, kiểm tra dữ liệu, thao tác tệp và tiện ích trình bày. |
 | Dịch | `i18n/en-*.js` chứa tài nguyên tiếng Anh. `shared/language.js` điều phối lựa chọn ngôn ngữ. Khi thêm nội dung động, kiểm tra cả nơi render và từ điển. |
-| Dịch vụ ngoài | `functions/index.cjs` khai báo điểm vào Firebase. `recovery.cjs` xử lý vòng đời yêu cầu khôi phục và `brevo.cjs` xử lý email. Các module Calendar tách chính sách dữ liệu, chuyển tiếp và gọi Google. `calendar-worker` chứa điểm vào Worker, xác thực, lưu trữ và migration. |
+| Google | Express xử lý xác thực Google và kết nối Calendar. PostgreSQL lưu phiên, quyền truy cập, bản ghi sự kiện và trạng thái đồng bộ. |
 | Kiểm thử | `tests` có các ca dùng Node để đọc dữ liệu hoặc mô phỏng tab. Những ca này kiểm tra quy tắc logic, trạng thái và dữ liệu. Thao tác DOM và tải tệp trên trình duyệt cần thử riêng. |
 
 ## Giải thích từng bước ở các luồng chính
@@ -216,24 +216,6 @@ Nạp từ [chi-tiet-de-tai-dang-huong-dan-giang-vien.html](../../web/pages/gian
 #### [dialog-commands.js](../../web/assets/js/dialog-commands.js)
 
 Nạp từ [chi-tiet-de-tai-da-tao-giang-vien.html](../../web/pages/giang-vien/chi-tiet-de-tai-da-tao-giang-vien.html), [chi-tiet-de-tai-dang-huong-dan-giang-vien.html](../../web/pages/giang-vien/chi-tiet-de-tai-dang-huong-dan-giang-vien.html), [chi-tiet-de-xuat-giang-vien.html](../../web/pages/giang-vien/chi-tiet-de-xuat-giang-vien.html), [ho-so-ca-nhan-giang-vien.html](../../web/pages/giang-vien/ho-so-ca-nhan-giang-vien.html) và 8 trang khác.
-
-**Sự kiện** `click`.
-
-#### [firebase-client.js](../../web/assets/js/firebase-client.js)
-
-Không thấy thẻ script HTML nạp trực tiếp.
-
-**Hàm** [getFirebaseAuth](../../web/assets/js/firebase-client.js#L12) (tra cứu dữ liệu hoặc trạng thái).
-
-#### [firebase-config.js](../../web/assets/js/firebase-config.js)
-
-Không thấy thẻ script HTML nạp trực tiếp.
-
-**Khai báo** `firebaseConfig`.
-
-#### [google-login.js](../../web/assets/js/google-login.js)
-
-Nạp từ [dang-nhap.html](../../web/pages/chung/dang-nhap.html).
 
 **Sự kiện** `click`.
 
@@ -452,14 +434,6 @@ Không thấy thẻ script HTML nạp trực tiếp.
 **Sự kiện** `change`, `click`, `close`, `pageshow`, `storage`.
 
 **Hàm** [utcDate](../../web/assets/js/pages/student/deadline-calendar.js#L11), [eventButton](../../web/assets/js/pages/student/deadline-calendar.js#L17), [render](../../web/assets/js/pages/student/deadline-calendar.js#L57) (dựng lại phần hiển thị), [shiftMonth](../../web/assets/js/pages/student/deadline-calendar.js#L90).
-
-#### [google-calendar-export.js](../../web/assets/js/pages/student/google-calendar-export.js)
-
-Không thấy thẻ script HTML nạp trực tiếp.
-
-**Sự kiện** `change`, `click`, `close`, `input`.
-
-**Hàm** [normalize](../../web/assets/js/pages/student/google-calendar-export.js#L34), [isUitStudent](../../web/assets/js/pages/student/google-calendar-export.js#L38), [selectedIds](../../web/assets/js/pages/student/google-calendar-export.js#L42), [updateControls](../../web/assets/js/pages/student/google-calendar-export.js#L46) (cập nhật dữ liệu), [filterRows](../../web/assets/js/pages/student/google-calendar-export.js#L59), [createRow](../../web/assets/js/pages/student/google-calendar-export.js#L71) (khởi tạo hoặc tạo bản ghi), [setBusy](../../web/assets/js/pages/student/google-calendar-export.js#L87) (đặt giá trị hoặc trạng thái), [loadEvents](../../web/assets/js/pages/student/google-calendar-export.js#L92), [loadPicker](../../web/assets/js/pages/student/google-calendar-export.js#L104), [signIn](../../web/assets/js/pages/student/google-calendar-export.js#L125), [openPicker](../../web/assets/js/pages/student/google-calendar-export.js#L146), [submit](../../web/assets/js/pages/student/google-calendar-export.js#L161), [resumeConnection](../../web/assets/js/pages/student/google-calendar-export.js#L189).
 
 #### [my-topics.js](../../web/assets/js/pages/student/my-topics.js)
 
@@ -1293,121 +1267,13 @@ Nạp từ [danh-sach-de-tai-da-tao.html](../../web/pages/giang-vien/danh-sach-d
 
 Không thấy thẻ script HTML nạp trực tiếp.
 
-**Hàm** [setDemoRole](../../web/assets/js/website-session.js#L7) (đặt giá trị hoặc trạng thái), [setFirebaseSession](../../web/assets/js/website-session.js#L11) (đặt giá trị hoặc trạng thái), [clearWebsiteSession](../../web/assets/js/website-session.js#L15), [hasStoredWebsiteSession](../../web/assets/js/website-session.js#L19), [getWebsiteRole](../../web/assets/js/website-session.js#L23) (tra cứu dữ liệu hoặc trạng thái), [readFirebaseSession](../../web/assets/js/website-session.js#L33) (đọc dữ liệu), [getWebsiteSession](../../web/assets/js/website-session.js#L41) (tra cứu dữ liệu hoặc trạng thái).
+**Hàm** `setDemoRole`, `getWebsiteSession`, `hasStoredWebsiteSession`, `signOutWebsite`.
 
-### `calendar-worker`
+### Google Calendar trên Express
 
-#### [auth.mjs](../../calendar-worker/auth.mjs)
-
-Không thấy thẻ script HTML nạp trực tiếp.
-
-**Hàm** [authenticate](../../calendar-worker/auth.mjs#L8).
-
-#### [index.mjs](../../calendar-worker/index.mjs)
-
-Không thấy thẻ script HTML nạp trực tiếp.
-
-**Hàm** [siteUrl](../../calendar-worker/index.mjs#L12), [googleConnection](../../calendar-worker/index.mjs#L23), [readBody](../../calendar-worker/index.mjs#L34) (đọc dữ liệu), [saveRequirement](../../calendar-worker/index.mjs#L61) (lưu dữ liệu), [startOAuth](../../calendar-worker/index.mjs#L74), [finishOAuth](../../calendar-worker/index.mjs#L80), [addEvents](../../calendar-worker/index.mjs#L101), [createCalendarWorker](../../calendar-worker/index.mjs#L138) (khởi tạo hoặc tạo bản ghi).
-
-### `calendar-worker/migrations`
-
-#### [0001_calendar.sql](../../calendar-worker/migrations/0001_calendar.sql)
-
-Không thấy thẻ script HTML nạp trực tiếp.
-
-Xem nội dung khai báo hoặc cấu hình tại liên kết tệp.
-
-### `calendar-worker`
-
-#### [store.mjs](../../calendar-worker/store.mjs)
-
-Không thấy thẻ script HTML nạp trực tiếp.
-
-**Hàm** [createStore](../../calendar-worker/store.mjs#L3) (khởi tạo hoặc tạo bản ghi).
-
-#### [worker.test.mjs](../../calendar-worker/worker.test.mjs)
-
-Không thấy thẻ script HTML nạp trực tiếp.
-
-**Ca kiểm thử**
-
-- [validates Firebase sessions and D1 project permissions](../../calendar-worker/worker.test.mjs#L147)
-- [enrolls verified UIT Google students once and only in the library demo](../../calendar-worker/worker.test.mjs#L160)
-- [links Google events once and retries propagation after a lecturer saves](../../calendar-worker/worker.test.mjs#L182)
-
-**Hàm** [database](../../calendar-worker/worker.test.mjs#L14), [fixture](../../calendar-worker/worker.test.mjs#L49), [call](../../calendar-worker/worker.test.mjs#L120), [consent](../../calendar-worker/worker.test.mjs#L128).
-
-### `.`
-
-#### [firestore.rules](../../firestore.rules)
-
-Không thấy thẻ script HTML nạp trực tiếp.
-
-Xem nội dung khai báo hoặc cấu hình tại liên kết tệp.
-
-### `functions`
-
-#### [brevo.cjs](../../functions/brevo.cjs)
-
-Không thấy thẻ script HTML nạp trực tiếp.
-
-**Hàm** [otpMessage](../../functions/brevo.cjs#L5), [sendBrevoEmail](../../functions/brevo.cjs#L13).
-
-#### [calendar-bridge.cjs](../../functions/calendar-bridge.cjs)
-
-Không thấy thẻ script HTML nạp trực tiếp.
-
-**Hàm** [inBatches](../../functions/calendar-bridge.cjs#L13), [createCalendarBridge](../../functions/calendar-bridge.cjs#L21) (khởi tạo hoặc tạo bản ghi), [accessFor](../../functions/calendar-bridge.cjs#L28), [readItems](../../functions/calendar-bridge.cjs#L33) (đọc dữ liệu), [saveRequirement](../../functions/calendar-bridge.cjs#L39) (lưu dữ liệu), [connect](../../functions/calendar-bridge.cjs#L56), [callback](../../functions/calendar-bridge.cjs#L68), [addEvents](../../functions/calendar-bridge.cjs#L112), [handle](../../functions/calendar-bridge.cjs#L153) (xử lý sự kiện hoặc yêu cầu), [syncRequirement](../../functions/calendar-bridge.cjs#L204) (đồng bộ trạng thái).
-
-#### [calendar-policy.cjs](../../functions/calendar-policy.cjs)
-
-Không thấy thẻ script HTML nạp trực tiếp.
-
-**Hàm** [validateEdit](../../functions/calendar-policy.cjs#L15) (kiểm tra dữ liệu), [withOverride](../../functions/calendar-policy.cjs#L32).
-
-#### [google-calendar.cjs](../../functions/google-calendar.cjs)
-
-Không thấy thẻ script HTML nạp trực tiếp.
-
-**Hàm** [createTokenVault](../../functions/google-calendar.cjs#L22) (khởi tạo hoặc tạo bản ghi), [buildEvent](../../functions/google-calendar.cjs#L46) (dựng cấu trúc đầu ra), [createGoogleCalendar](../../functions/google-calendar.cjs#L61) (khởi tạo hoặc tạo bản ghi), [request](../../functions/google-calendar.cjs#L64), [tokenRequest](../../functions/google-calendar.cjs#L83), [authorized](../../functions/google-calendar.cjs#L87), [patch](../../functions/google-calendar.cjs#L94).
-
-#### [index.cjs](../../functions/index.cjs)
-
-Không thấy thẻ script HTML nạp trực tiếp.
-
-**Giao diện được công bố** `accountRecovery`, `calendarBridge`, `syncCalendarRequirement`.
-
-**Hàm** [sendEmail](../../functions/index.cjs#L48).
-
-#### [provision-user.cjs](../../functions/provision-user.cjs)
-
-Không thấy thẻ script HTML nạp trực tiếp.
-
-**Hàm** [provision](../../functions/provision-user.cjs#L5).
-
-#### [recovery.cjs](../../functions/recovery.cjs)
-
-Không thấy thẻ script HTML nạp trực tiếp.
-
-**Hàm** [normalizeEmail](../../functions/recovery.cjs#L20), [gmailAddress](../../functions/recovery.cjs#L28), [createRecovery](../../functions/recovery.cjs#L35) (khởi tạo hoặc tạo bản ghi), [issueCode](../../functions/recovery.cjs#L40), [verifyCode](../../functions/recovery.cjs#L84).
-
-### `functions/test`
-
-#### [recovery.test.cjs](../../functions/test/recovery.test.cjs)
-
-Không thấy thẻ script HTML nạp trực tiếp.
-
-**Ca kiểm thử**
-
-- [xác minh Gmail chưa đăng ký và chỉ mở bước mô phỏng một lần](../../functions/test/recovery.test.cjs#L38)
-- [chỉ nhận Gmail và áp dụng chung giới hạn cho tên có dấu chấm hoặc thẻ cộng](../../functions/test/recovery.test.cjs#L58)
-- [hết hạn, giới hạn nhập sai và vô hiệu hóa mã cũ khi gửi lại thành công](../../functions/test/recovery.test.cjs#L76)
-- [mã cũ vẫn xác minh được khi nhà cung cấp từ chối lần gửi lại](../../functions/test/recovery.test.cjs#L95)
-- [giới hạn toàn bộ bản demo ở 240 lượt trong 24 giờ](../../functions/test/recovery.test.cjs#L104)
-- [gửi nội dung OTP đến Gmail qua đúng endpoint giao dịch của Brevo](../../functions/test/recovery.test.cjs#L116)
-- [lỗi Brevo không trở thành báo gửi mã thành công](../../functions/test/recovery.test.cjs#L140)
-
-**Hàm** [fixture](../../functions/test/recovery.test.cjs#L9).
+- [calendar-routes.js](../../server/src/calendar-routes.js) nhận phiên IE104, trao đổi OAuth, xuất lịch và đồng bộ sự kiện đã liên kết.
+- [calendar-data.js](../../server/src/calendar-data.js) kiểm tra quyền đề tài và lưu liên kết theo tài khoản IE104.
+- [google-calendar.cjs](../../server/src/google-calendar.cjs) gọi Google Calendar API và mã hóa mã làm mới dùng cho đồng bộ.
 
 ### `scripts`
 
@@ -1668,5 +1534,5 @@ Không thấy thẻ script HTML nạp trực tiếp.
 
 ## Cấu hình và tài nguyên
 
-- [firebase.json](../../firebase.json) khai báo cấu hình Firebase. [wrangler.jsonc](../../calendar-worker/wrangler.jsonc) khai báo Worker. [package.json](../../functions/package.json) mô tả phụ thuộc và lệnh của Firebase Functions.
+- [server/.env.example](../../server/.env.example) liệt kê cấu hình Google. Express phục vụ website và các API.
 - Ảnh, font, PDF, JSON và dữ liệu minh họa trong `assets` được các trang hoặc dịch vụ tham chiếu. Lockfile ghi phiên bản phụ thuộc đã khóa.

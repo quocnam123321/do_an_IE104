@@ -31,8 +31,6 @@ web/
 server/
 ├── src/               Express API, xác thực và truy vấn PostgreSQL
 └── migrations/        Tạo và cập nhật cấu trúc cơ sở dữ liệu
-functions/             Firebase Functions
-calendar-worker/       Tích hợp Google Calendar
 tests/                 Kiểm thử tự động
 docs/                  Tài liệu hệ thống
 ```
@@ -55,5 +53,15 @@ Mở [website trên máy](http://localhost:3000). Có thể kiểm tra kết n�
 Để thử vai trò quản trị viên trong bản demo local, đặt `IE104_DEMO_ADMIN=1` trong `server/.env`, chạy migration và khởi động lại bằng `npm.cmd run start:demo`. Dùng tùy chọn này với cơ sở dữ liệu minh họa dành riêng cho thử nghiệm.
 
 Trên Render, để trống **Root Directory** và cấu hình `DATABASE_URL`, `APP_ORIGIN` cho Web Service. Dùng `npm --prefix server ci && npm --prefix server run db:migrate` khi build và `npm --prefix server run start:demo` khi khởi động.
+
+## Đăng nhập Google và xuất lịch
+
+- Đăng nhập Google dùng `GOOGLE_CLIENT_ID`. Thêm địa chỉ website đang chạy vào **Authorized JavaScript origins** của OAuth client dùng để đăng nhập. [Hướng dẫn Google Identity Services](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid)
+- Xuất lịch dùng Google Calendar API. Bật API trong Google Cloud, rồi đăng ký **Authorized redirect URI** cho OAuth client dạng **Web application** theo đúng địa chỉ Express, ví dụ `http://localhost:5000/api/calendar/oauth/callback`. Với Render, dùng origin HTTPS của bản triển khai và cùng đường dẫn. Đặt `GOOGLE_CALENDAR_CLIENT_ID`, `GOOGLE_CALENDAR_CLIENT_SECRET`, `GOOGLE_CALENDAR_REDIRECT_URI` theo client này. [Hướng dẫn OAuth phía máy chủ](https://developers.google.com/identity/protocols/oauth2/web-server)
+- Đặt `CALENDAR_TOKEN_KEY` bằng 32 byte ngẫu nhiên dạng 64 ký tự hex và giữ ổn định giữa các lần triển khai. Chỉ lưu secret và khóa trong cấu hình riêng của máy chủ. Chạy migration rồi khởi động lại Express.
+
+Sinh viên mở **Lịch hạn nộp → Thêm vào Google Calendar**, chọn mốc và cấp quyền cho tài khoản Google có cùng email. Người đã xuất lịch qua hệ thống cũ cần kết nối lại một lần trên bản Express. Hệ thống nhận diện các sự kiện có dấu nhận diện IE104 trong lịch chính, lưu lại ID cũ và tự đồng bộ yêu cầu bài nộp đã liên kết khi giảng viên đổi hạn. Các kết nối cũ trên Firebase/Cloudflare cần được ngừng phục vụ khi chuyển bản triển khai để một lịch chỉ do một hệ thống cập nhật.
+
+Express cần tiếp tục chạy để xử lý đồng bộ. Ở chế độ OAuth **External / Testing**, quyền làm mới token Calendar hết hạn sau bảy ngày và sinh viên cần cấp quyền lại. [Thời hạn token theo Google](https://developers.google.com/identity/protocols/oauth2#expiration)
 
 [Tài liệu hệ thống](docs/tai-lieu-he-thong/README.md)

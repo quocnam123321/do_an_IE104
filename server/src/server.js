@@ -19,6 +19,8 @@ import { reserveTopicCode } from "./topic-code-data.js";
 import { supervisionRouter } from "./supervision-routes.js";
 import { profileAvatarRouter } from "./profile-avatar-routes.js";
 import { profileRouter } from "./profile-routes.js";
+import { calendarRouter, startCalendarSync } from "./calendar-routes.js";
+import { notificationRedirects } from "./notification-redirects.js";
 
 const host = process.env.HOST?.trim() || "127.0.0.1";
 const port = Number(process.env.PORT || 3000);
@@ -61,6 +63,7 @@ app.use("/api/projects", projectRouter);
 app.use("/api/lecturer-topics", lecturerTopicRouter);
 app.use("/api/profile/avatar", profileAvatarRouter);
 app.use("/api/profile", profileRouter);
+app.use("/api/calendar", calendarRouter);
 app.post("/api/topic-codes", requiredRole(), requireSameAccount, sameOrigin, express.json({ limit: "2kb" }), async (request, response) => {
   response.set("Cache-Control", "no-store");
   const { type, formId } = request.body ?? {};
@@ -105,6 +108,9 @@ for (const [folder, role] of roleFolders) {
 
 app.get("/", (_request, response) => response.redirect(302, "/pages/chung/gioi-thieu.html"));
 app.get("/index.html", (_request, response) => response.sendFile(webPath("index.html")));
+for (const [from, to] of Object.entries(notificationRedirects)) {
+  app.get(from, (_request, response) => response.redirect(301, to));
+}
 app.use("/assets", express.static(webPath("assets"), { index: false }));
 app.get(["/pages/chung/lien-he.html", "/pages/chung/thong-bao.html", "/pages/chung/chi-tiet-thong-bao.html"], async (request, response) => {
   const html = await readFile(webPath(request.path.toLowerCase().slice(1)), "utf8");
@@ -128,8 +134,10 @@ app.use((error, request, response, next) => {
 });
 
 const server = app.listen(port, host);
+let stopCalendarSync;
 
 server.on("listening", () => {
+  stopCalendarSync = startCalendarSync();
   console.log("API IE104 đang lắng nghe trên", host, "cổng", port);
 });
 
@@ -139,6 +147,7 @@ server.on("error", (error) => {
 });
 
 function shutdown() {
+  stopCalendarSync?.();
   if (server.listening) {
     server.close(() => {
       pool.end().catch(() => {

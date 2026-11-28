@@ -72,12 +72,7 @@
     if (session.mode === 'database') {
       return { id: session.account.id, name: session.account.displayName || 'Sinh viên' };
     }
-    if (!session.user) return window.IE104Supervision.student;
-    const { uid, displayName, email } = session.user;
-    return {
-      id: `firebase:${uid}`,
-      name: displayName?.trim() || email || 'Sinh viên',
-    };
+    return window.IE104Supervision.student;
   }
 
   let directoryRequest;

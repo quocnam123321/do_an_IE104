@@ -11,7 +11,7 @@ flowchart LR
   S --> Seed[Dữ liệu mẫu và danh mục]
   S --> LS[localStorage]
   S --> IDB[IndexedDB]
-  UI --> API[Firebase hoặc Calendar Worker]
+  UI --> API[Express]
   API --> EXT[Dịch vụ xác thực email và lịch]
 ```
 
@@ -25,7 +25,7 @@ flowchart LR
 | Yêu cầu và bài nộp | Cùng mã đề tài và mã yêu cầu. Dữ liệu lần nộp có thời điểm và tham chiếu tệp. Dùng mã và lần nộp để xác định đúng tệp và phản hồi. |
 | Bản ghi nghiệp vụ | `localStorage` hỗ trợ lưu qua lần tải lại và thông báo thay đổi qua sự kiện `storage` ở các tab cùng nguồn. `revision` được dùng ở các luồng có kiểm tra thay đổi đồng thời. |
 | Tệp | IndexedDB lưu nội dung ảnh hoặc tài liệu theo dịch vụ. Tên tệp chỉ là metadata. Một nút tải cần đối chiếu được nội dung tệp, đối tượng và phiên bản. |
-| Phiên và dịch vụ ngoài | Mã phiên website và Firebase có nhiệm vụ riêng. Cấu hình triển khai cần được kiểm tra khi thử Google, OTP và Calendar. |
+| Phiên và dịch vụ ngoài | Express quản lý phiên IE104. Người dùng cấp quyền riêng cho Google Calendar để xuất và cập nhật sự kiện. |
 
 ## Luồng nghiệp vụ
 
@@ -55,12 +55,12 @@ flowchart LR
 
 ### Xác thực và thông báo
 
-- Trang đăng nhập kết hợp xử lý tài khoản demo, phiên website và Firebase. Luồng khôi phục tách yêu cầu mã, kiểm tra mã và đổi mật khẩu theo điểm cuối khôi phục. Khi bảo trì chỉ mô tả tên cấu hình, giữ thông tin bí mật ở môi trường triển khai.
+- Express xử lý đăng nhập demo, đăng nhập Google và khôi phục mật khẩu. Quên mật khẩu sử dụng OTP mô phỏng hoặc mã quản trị theo cấu hình máy chủ.
 - Thông báo lấy danh mục, lọc chuyên mục, phân trang và mở bài theo mã. Trang chi tiết dùng chung cho nhiều bản ghi.
 
 ## Kiểm thử và giới hạn
 
 - `node --test tests/*.test.cjs` kiểm thử nghiệp vụ trình duyệt bằng JavaScript. Tại phiên bản khảo sát, 60/69 ca đạt. 9 ca thất bại thuộc nhóm tổng quan giảng viên và mã đề tài.
-- `node --test calendar-worker/worker.test.mjs` đạt 3/3 ca. Kiểm thử Firebase Functions cần cài phụ thuộc trong `functions/`. Lượt khảo sát chưa chạy nhóm này.
+- Kiểm thử tích hợp Calendar nằm trong [server/test/calendar.test.js](../../server/test/calendar.test.js). Bài kiểm thử dùng PostgreSQL local và mô phỏng Google Calendar API.
 - Các dịch vụ dùng IndexedDB hoặc localStorage cần thử thêm trên trình duyệt thật với cùng nguồn URL. Với API thật, thử riêng đăng nhập, OTP, cấp quyền Calendar, lỗi mạng và xác nhận kết quả.
 - Bản demo một tài khoản sinh viên phù hợp với luồng xác thực nội bộ và thành viên mẫu. Đồng bộ giữa thiết bị và cấp quyền cho từng thành viên cần kiến trúc dữ liệu máy chủ riêng.

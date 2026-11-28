@@ -480,8 +480,8 @@
     const feedback = dialog.querySelector('.calendar-export__feedback');
     const add = dialog.querySelector('.calendar-export__add');
     const closeButtons = Array.from(dialog.querySelectorAll('[data-calendar-export-close]'));
-    const storageKey = 'ie104-calendar-selection';
-    const client = location.protocol === 'file:' ? null : import('./calendar-client.js?v=20261126-all-deadlines');
+    const storageKey = 'ie104-calendar-selection-express';
+    const client = location.protocol === 'file:' ? null : import('./calendar-client.js?v=20261128-express');
     const request = client?.then(async (api) => {
       const user = await api.calendarSession();
       return { api, user };
@@ -583,7 +583,8 @@
     async function submit(allowConnect = true) {
       const selected = selectedRows();
       if (busy || !selected.length) return;
-      const selection = selected.map(({ event, projectName, isTopic }) => event.fromCatalog ? event.id : {
+      const selection = selected.map(({ event, projectName, isTopic }) => event.fromCatalog ? event.id
+        : event.isDatabaseRequirement ? `requirement:${event.requirementId}` : {
         id: event.id, name: event.name, project: projectName.trim(), due: event.due,
         kind: isTopic ? 'topic' : 'submission',
       });
@@ -606,11 +607,11 @@
           response = await api.addCalendarEvents(session.user, selection);
         } catch (error) {
           if (!allowConnect || error.code !== 'calendar-connect-required') throw error;
-          const { url } = await send('/connect');
+          const { url } = await send('connect');
           const authorize = new URL(url);
           if (authorize.origin !== 'https://accounts.google.com') throw new Error('Invalid authorization URL');
           sessionStorage.setItem(storageKey, JSON.stringify({
-            ids: selected.map(({ event }) => event.id), month: displayedMonth, topic: displayedTopic, uid: session.user.uid,
+            ids: selected.map(({ event }) => event.id), month: displayedMonth, topic: displayedTopic, accountId: session.user.id,
           }));
           location.assign(authorize.href);
           message = 'Đang mở trang xác nhận quyền của Google…';
@@ -621,8 +622,12 @@
         const labels = ['Đã thêm', 'Đã có', 'Đã cập nhật', 'Cần thử lại'];
         message = counts.map((number, index) => number ? `${labels[index]} ${number} mốc` : '').filter(Boolean).join(' · ');
         if (counts[3]) {
-          const retryIds = response.results.filter(({ status }) => status === 'failed').map(({ id }) => id);
-          for (const { event, input } of rows) input.checked = retryIds.includes(event.id);
+          const retryIds = new Set(response.results.filter(({ status }) => status === 'failed').map(({ id }) => id));
+          const selectedToRetry = new Set(selected.filter((_, index) => {
+            const item = selection[index];
+            return retryIds.has(typeof item === 'string' ? item : item.id);
+          }).map(({ event }) => event.id));
+          for (const { event, input } of rows) input.checked = selectedToRetry.has(event.id);
         }
       } catch (error) {
         message = api?.calendarMessage(error) ?? 'Không kết nối được dịch vụ lịch. Vui lòng thử lại.';
@@ -640,7 +645,7 @@
         api = session.api;
         const { user } = session;
         if (user) {
-          const { events: saved } = await api.calendarRequest(user, '/events');
+          const { events: saved, canExport } = await api.calendarRequest(user, 'events');
           const now = Date.now();
           const samples = new Map(sampleEvents.map((event) => [event.id, event]));
           today = new Date(now + 7 * 3_600_000).toISOString().slice(0, 10);
@@ -663,7 +668,7 @@
               submitted: sample?.submitted,
               status: status === 'pending' && dueTime < now ? 'overdue' : status };
           }).sort((first, second) => first.dueTime - second.dueTime);
-          catalogNotice = saved.length ? '' : 'Tài khoản của bạn chưa có mốc nào được cấp quyền thêm vào Google Calendar.';
+          catalogNotice = canExport ? '' : 'Đăng nhập bằng tài khoản sinh viên có email để thêm lịch vào Google Calendar.';
           indexEvents();
           renderCalendar();
           return;
@@ -693,7 +698,7 @@
       if (!pending || !Array.isArray(pending.ids)) return;
       await Promise.all([calendarLoaded, initialActiveDeadlines]);
       const session = await request?.catch(() => null);
-      if (!session?.user || (pending.uid && pending.uid !== session.user.uid)) return;
+      if (!session?.user || pending.accountId !== session.user.id) return;
       month.value = pending.month;
       if (topic) topic.value = pending.topic ?? '';
       renderCalendar();

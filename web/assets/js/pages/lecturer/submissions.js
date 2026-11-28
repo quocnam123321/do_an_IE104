@@ -74,7 +74,7 @@
     if (item && location.protocol !== 'file:' && ui.state.submissionsRevision === undefined) {
       loadingRequirement = true;
       try {
-        const { loadCalendarRequirement } = await import('../../calendar-client.js?v=20261125-deadline-sync');
+        const { loadCalendarRequirement } = await import('../../calendar-client.js?v=20261128-express');
         calendarRequirement = await loadCalendarRequirement(projectId, item.id);
       } catch (error) {
         ui.notify(error.message, true);
