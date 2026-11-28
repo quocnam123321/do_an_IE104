@@ -543,13 +543,17 @@
       input.dispatchEvent(new Event('input', { bubbles: true }));
     });
     group.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && popup.isOpen()) {
+      if (!popup.isOpen()) return;
+      if (event.key === 'Escape') {
         event.preventDefault();
         close();
+      } else if (event.key === 'Tab') {
+        // Safari can focus the containing dialog before clicking a calendar button.
+        // Let the native popover handle pointer dismissal and check focus after Tab.
+        requestAnimationFrame(() => {
+          if (!group.contains(document.activeElement)) popup.close();
+        });
       }
-    });
-    group.addEventListener('focusout', event => {
-      if (event.relatedTarget && !group.contains(event.relatedTarget)) popup.close();
     });
     if (grid) heading.addEventListener('click', () => {
       showMonths(jump.hidden);
