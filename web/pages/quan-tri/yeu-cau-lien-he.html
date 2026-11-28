@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../../assets/css/tong-quan-giang-vien.css">
   <link rel="stylesheet" href="../../assets/css/project-footer.css">
   <link rel="stylesheet" href="../../assets/css/admin-preview.css">
-  <link rel="stylesheet" href="../../assets/css/admin-contacts.css?v=20261129-list-heading">
+  <link rel="stylesheet" href="../../assets/css/admin-contacts.css?v=20261129-contact-detail">
   <script defer src="../../assets/js/i18n/en-shared.js"></script>
   <script defer src="../../assets/js/i18n/en-admin.js"></script>
   <script defer src="../../assets/js/shared/language.js"></script>
@@ -167,11 +167,13 @@
         </section>
         <div class="admin-field admin-contact-status">
           <label for="admin-contact-status">Trạng thái xử lý</label>
-          <select id="admin-contact-status">
-            <option value="new">Mới</option>
-            <option value="processing">Đang xử lý</option>
-            <option value="resolved">Đã xử lý</option>
-          </select>
+          <div class="admin-contact-status__select">
+            <select id="admin-contact-status">
+              <option value="new">Mới</option>
+              <option value="processing">Đang xử lý</option>
+              <option value="resolved">Đã xử lý</option>
+            </select>
+          </div>
         </div>
         <p id="admin-contact-save-error" class="admin-contact-error" role="alert" hidden></p>
       </div>
