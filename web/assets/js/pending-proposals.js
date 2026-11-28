@@ -228,4 +228,5 @@
   });
   store.subscribe(() => render());
   render('replace', true);
+  list.closest('.pending-proposals')?.removeAttribute('data-topic-results-pending');
 })();

@@ -66,6 +66,13 @@ h1, h2, h3 { overflow-wrap: anywhere; }
 ::placeholder { color: var(--color-muted-foreground); opacity: 1; }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 [hidden] { display: none !important; }
+
+@media (scripting: enabled) {
+  [data-topic-results-pending] :is(.topic-list, .topic-list-scroll, .pagination) {
+    visibility: hidden;
+  }
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

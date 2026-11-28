@@ -17,10 +17,6 @@
       const version = ++checkVersion;
       let session;
       try {
-        // Phiên đã được ghi nhận khi đăng nhập có thể giữ giao diện trong lúc xác minh.
-        if (!localStorage.getItem(roleSessionPrefix + expectedRole)) {
-          page.style.visibility = "hidden";
-        }
         const { getWebsiteSession } = await import("../website-session.js");
         session = await getWebsiteSession(expectedRole);
       } catch {

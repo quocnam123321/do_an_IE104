@@ -124,6 +124,7 @@
     window.addEventListener('ie104:published-topics-updated', applyFilters);
     form.dataset.topicsInitialized = 'true';
     applyFilters();
+    topics.removeAttribute('data-topic-results-pending');
   }
 
   app.ui.initTopicList = initTopicList;

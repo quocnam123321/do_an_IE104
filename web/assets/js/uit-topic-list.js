@@ -237,4 +237,5 @@
   document.addEventListener('ie104:topics-updated', () => render());
   window.addEventListener('pageshow', event => { if (event.persisted) render(); });
   render();
+  results.removeAttribute('data-topic-results-pending');
 })();
