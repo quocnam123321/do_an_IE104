@@ -67,7 +67,8 @@ const recipientAccounts = `
   WHERE a.role IN ('student','lecturer') AND a.status='active' AND NOT a.is_locked AND (NOT a.is_demo OR $1)
     AND ($2='both' OR a.role=$2)
 `;
-const directoryCode = (id) => `GV${id.replace("giang-vien-", "").padStart(3, "0")}`;
+// Directory-only codes use GV1xx, apart from existing account codes.
+const directoryCode = (id) => `GV${100 + Number(id.slice("giang-vien-".length))}`;
 
 async function noticeDirectory(rows) {
   const directory = await combineLecturerDirectory(rows.filter(({ type }) => type === "lecturer"));
