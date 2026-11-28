@@ -389,24 +389,49 @@
 }
 
 .admin-notice-picker-results {
-  display: grid;
-  max-block-size: 11rem;
-  padding: var(--space-1);
+  --notice-recipient-row-height: 4.75rem;
+  max-block-size: min(calc(4 * var(--notice-recipient-row-height) + 2px), 42dvb);
   overflow: auto;
   overscroll-behavior: contain;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
   background: var(--color-surface);
-  box-shadow: var(--shadow-floating);
 }
 
-.admin-notice-picker-results button,
-.admin-notice-recipient-directory {
-  min-block-size: var(--control-min-height);
-  padding: var(--space-2) var(--space-3);
+.admin-notice-recipient-row {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+  inline-size: 100%;
+  min-block-size: var(--notice-recipient-row-height);
+  padding: var(--space-3) var(--space-4);
   border: 0;
-  border-radius: var(--radius-control);
-  background: none;
+  border-block-end: 1px solid var(--color-border);
+  background: transparent;
   text-align: start;
+}
+
+.admin-notice-recipient-row:last-child {
+  border-block-end: 0;
+}
+
+.admin-notice-recipient-row::before {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border: 1.5px solid var(--color-control-border);
+  border-radius: 50%;
+  content: "";
+}
+
+.admin-notice-recipient-directory::before {
+  border-color: var(--color-border);
+}
+
+.admin-notice-recipient-row[aria-pressed="true"]::before {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  box-shadow: inset 0 0 0 3px var(--color-surface);
 }
 
 .admin-notice-recipient {
@@ -421,21 +446,26 @@
   font-weight: var(--font-weight-medium);
 }
 
+.admin-notice-recipient-row .admin-notice-recipient-name {
+  color: var(--color-heading);
+  font-weight: var(--font-weight-bold);
+}
+
 .admin-notice-recipient-code {
   color: var(--color-muted-foreground);
   font-size: var(--font-size-secondary);
 }
 
-.admin-notice-picker-results button:is(:hover, :focus-visible) {
+.admin-notice-recipient-row:is(button:hover, button:focus-visible, [aria-pressed="true"]) {
   background: var(--color-info-bg);
 }
 
-.admin-notice-picker-results button:focus-visible {
+.admin-notice-recipient-row:focus-visible {
   outline-offset: -2px;
 }
 
 .admin-notice-picker-results p {
-  padding: var(--space-2);
+  padding: var(--space-3) var(--space-4);
 }
 
 .admin-notice-chips {

@@ -214,14 +214,15 @@
     const matches = (account) => normalizeSearch(
       `${account.name} ${recipientCode(account) ?? ""} ${account.code ?? ""}`
     ).includes(query);
-    const availableResults = recipients.filter((account) => !selected.has(account.id) && matches(account)).map((account) =>
-      `<button type="button" data-recipient-id="${escapeHtml(account.id)}">${recipientIdentity(account)}</button>`
+    const accountResults = recipients.filter(matches).map((account) =>
+      `<button type="button" class="admin-notice-recipient-row" aria-pressed="${selected.has(account.id)}"
+        data-recipient-id="${escapeHtml(account.id)}">${recipientIdentity(account)}</button>`
     );
     const directoryResults = unlinkedLecturers.filter(matches).map((account) =>
-      `<div class="admin-notice-recipient-directory">${recipientIdentity(account, true)}</div>`
+      `<div class="admin-notice-recipient-row admin-notice-recipient-directory">${recipientIdentity(account, true)}</div>`
     );
-    pickerResults.innerHTML = !unavailable && (availableResults.length || directoryResults.length)
-      ? [...availableResults, ...directoryResults].join("")
+    pickerResults.innerHTML = !unavailable && (accountResults.length || directoryResults.length)
+      ? [...accountResults, ...directoryResults].join("")
       : `<p>${unavailable ? "Không thể đọc danh sách tài khoản. Hãy thử lại." : "Không tìm thấy người nhận phù hợp."}</p>`;
     selectedChips.innerHTML = recipients.filter(({ id }) => selected.has(id)).map((account) =>
       `<li><button type="button" data-remove-recipient="${escapeHtml(account.id)}">
@@ -493,7 +494,8 @@
   pickerResults.addEventListener("click", (event) => {
     const button = event.target.closest("[data-recipient-id]");
     if (!button) return;
-    selected.add(button.dataset.recipientId);
+    const id = button.dataset.recipientId;
+    if (!selected.delete(id)) selected.add(id);
     fields.recipientSearch.value = "";
     editorMessage("");
     fields.recipientSearch.focus();
