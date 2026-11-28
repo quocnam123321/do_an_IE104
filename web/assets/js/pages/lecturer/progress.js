@@ -58,7 +58,6 @@
     meter.textContent = `${summary.percent}%`;
     overview.querySelector('.progress-overview__percent').textContent = `${summary.percent}% hoàn thành`;
     fillStats(overview, summary, tasks, date);
-    return summary;
   }
 
   board.addEventListener('click', event => {
@@ -144,11 +143,9 @@
   const title = panel.querySelector('h2');
   const work = panel.querySelector('.progress-tasks');
   const message = el('p');
-  const summaryNote = el('p', 'Tính theo số công việc đã hoàn thành vì một số công việc chưa có phần trăm cụ thể.', 'progress-overview__note');
 
   work.querySelector('#task-board-help').textContent =
     'Các công việc được nhóm theo trạng thái. Cuộn dọc trong từng cột và cuộn ngang để xem các cột khác trên màn hình hẹp. Chọn thẻ để xem chi tiết.';
-  overview.append(summaryNote);
   panel.append(message);
 
   ui.subscribe(state => {
@@ -161,8 +158,7 @@
 
     title.textContent = `Tiến độ đề tài ${state.project.title}`;
     const date = today();
-    const summary = renderSummary(state.progress.tasks, date);
-    summaryNote.hidden = summary.method !== 'completed-ratio';
+    renderSummary(state.progress.tasks, date);
     renderWorkspaceTasks(state.progress, date);
   });
 })();

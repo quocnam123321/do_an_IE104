@@ -38,10 +38,7 @@
   const previewNote = element('p', 'task-editor__preview-note');
   previewNote.hidden = true;
   dialogs.add.querySelector('.task-editor__body').prepend(previewNote);
-  const summaryText = document.createElement('p');
   panel.querySelector('#overall-progress').setAttribute('aria-label', 'Tiến độ tổng thể');
-  summaryText.className = 'progress-overview__note';
-  panel.querySelector('.progress-overview__stats').after(summaryText);
   list.classList.add('task-board__columns');
   list.removeAttribute('tabindex');
   list.setAttribute('aria-label', 'Công việc theo trạng thái');
@@ -237,8 +234,6 @@
       panel.querySelector('#overall-progress').value = summary.percent;
       panel.querySelector('#overall-progress').textContent = `${summary.percent}%`;
       panel.querySelector('.progress-overview__percent').textContent = `${summary.percent}% hoàn thành`;
-      summaryText.hidden = summary.method !== 'completed-ratio';
-      summaryText.textContent = summaryText.hidden ? '' : 'Tính theo số công việc đã hoàn thành vì một số công việc chưa có phần trăm cụ thể.';
       fillStats(overview, summary, state.tasks, date);
       const members = memberIndex(state.team.members);
       popovers.replaceChildren(...Array.from(members.values(), renderMemberPopover));
