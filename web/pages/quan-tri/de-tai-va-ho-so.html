@@ -22,7 +22,8 @@
   <script defer src="../../assets/js/pages/admin/academic-store.js"></script>
   <script defer src="../../assets/js/pages/admin/common.js"></script>
   <script defer src="../../assets/js/shared/logout.js?v=20261128-admin-menu"></script>
-  <script defer src="../../assets/js/pages/admin/catalog.js"></script>
+  <script defer src="../../assets/js/pages/admin/catalog-data.js?v=20261128-synced-only"></script>
+  <script defer src="../../assets/js/pages/admin/catalog.js?v=20261128-synced-only"></script>
 </head>
 <body id="page-top" class="admin-preview lecturer-overview-page admin-catalog-page" tabindex="-1" data-admin-page="de-tai">
   <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
@@ -81,15 +82,9 @@
       </nav>
       <header class="admin-heading" id="admin-catalog-heading">
         <h1 class="page-header__title">Đề tài và hồ sơ</h1>
-        <p id="admin-demo" class="admin-demo">
-          <svg class="admin-action-icon" aria-hidden="true" viewBox="0 0 24 24">
-            <ellipse cx="12" cy="5" rx="8" ry="3"/>
-            <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/>
-          </svg>
-          <span>Dữ liệu mẫu</span>
-        </p>
       </header>
-      <noscript><p>Bật JavaScript để xem dữ liệu mẫu và sử dụng bộ lọc.</p></noscript>
+      <noscript><p>Bật JavaScript để xem đề tài và hồ sơ.</p></noscript>
+      <p id="admin-catalog-warning" class="admin-demo" role="status" hidden></p>
       <div id="admin-view" class="page-content" hidden>
         <nav class="admin-tabs" aria-label="Danh mục đề tài và hồ sơ">
           <a id="admin-catalog-topic-tab" href="de-tai-va-ho-so.html">Đề tài</a>

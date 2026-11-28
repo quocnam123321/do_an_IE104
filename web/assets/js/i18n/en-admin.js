@@ -216,6 +216,8 @@ Object.assign(globalThis.ie104English ??= {}, {
   "Học kỳ": "Term",
   "Dữ liệu mẫu": "Sample data",
   "Bật JavaScript để xem dữ liệu mẫu và sử dụng bộ lọc.": "Enable JavaScript to view sample data and use filters.",
+  "Bật JavaScript để xem đề tài và hồ sơ.": "Enable JavaScript to view topics and requests.",
+  "Chưa tải được dữ liệu đồng bộ. Hãy tải lại trang trên website.": "The shared data could not be loaded. Reload this page on the website.",
   "Số liệu theo học kỳ": "Term metrics",
   "Đợt đang mở": "Open registration periods",
   "Hồ sơ chờ duyệt": "Pending requests",

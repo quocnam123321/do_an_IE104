@@ -2,7 +2,7 @@ import express from "express";
 import { pool } from "./db.js";
 import { addAcademicTerm, saveAcademicRound } from "./academic-data.js";
 import { listContactRequests, updateContactRequest } from "./contact-requests.js";
-import { readAdminProposalFile } from "./admin-catalog-data.js";
+import { readAdminCatalog, readAdminProposalFile } from "./admin-catalog-data.js";
 import { sendFile } from "./shared-files.js";
 import {
   AuthError, createToken, fingerprint, hashPassword, isUuid, normalizeUsername, requiredRole,
@@ -27,6 +27,9 @@ adminRouter.get("/contacts", async (_request, response) => {
 adminRouter.patch("/contacts/:id", async (request, response) => {
   await updateContactRequest(request.params.id, request.body ?? {});
   response.status(204).end();
+});
+adminRouter.get("/catalog", async (_request, response) => {
+  response.set("Cache-Control", "no-store").json(await readAdminCatalog());
 });
 adminRouter.get("/catalog/proposals/:id/file", async (request, response) => {
   sendFile(response, await readAdminProposalFile(request.params.id));

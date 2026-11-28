@@ -171,7 +171,7 @@
   }
 
   function recordCell(definition, item) {
-    const label = `<span${item.source ? '' : ' translate="no"'}>${escapeHtml(item.name)}</span><span class="admin-code" translate="no">${escapeHtml(item.id)}</span>`;
+    const label = `<span${item.source ? '' : ' translate="no"'}>${escapeHtml(item.name)}</span><span class="admin-code" translate="no">${escapeHtml(item.code ?? item.id)}</span>`;
     return `<span class="${definition.recordClass ?? "admin-catalog-record"}">${label}</span>`;
   }
 
