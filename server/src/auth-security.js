@@ -81,14 +81,14 @@ function requestedRole(request) {
   return sessionRoles.includes(role) ? role : undefined;
 }
 
-export async function activeAccount(request, role) {
+export async function activeAccount(request, role, { client = pool, lock = false } = {}) {
   const selectedRole = systemDemoEnabled && sessionRoles.includes(role) ? role : null;
   const names = selectedRole ? [roleCookie(selectedRole), sessionCookie] : [sessionCookie];
   if (systemDemoEnabled && !selectedRole) names.push(...sessionRoles.map(roleCookie));
   const tokens = [...new Set(names.map(name => readCookie(request, name)).filter(isToken))].map(fingerprint);
   if (!tokens.length) return null;
 
-  const result = await pool.query(`
+  const result = await client.query(`
     SELECT accounts.*, sessions.token_hash AS session_token_hash,
       (google_identities.account_id IS NOT NULL) AS google_linked
     FROM sessions
@@ -100,6 +100,7 @@ export async function activeAccount(request, role) {
       AND (NOT accounts.is_demo OR accounts.role <> 'admin' OR $4)
     ORDER BY array_position($1::text[], sessions.token_hash)
     LIMIT 1
+    ${lock ? "FOR SHARE OF accounts, sessions" : ""}
   `, [tokens, systemDemoEnabled, selectedRole, adminDemoEnabled]);
   return result.rows[0] ?? null;
 }

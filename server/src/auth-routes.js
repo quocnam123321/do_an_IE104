@@ -3,7 +3,7 @@ import { rateLimit } from "express-rate-limit";
 import { OAuth2Client } from "google-auth-library";
 import { pool } from "./db.js";
 import {
-  AuthError, adminDemoEnabled, cookieOptions, createToken, endSession, fingerprint, hashPassword, isToken,
+  AuthError, activeAccount, adminDemoEnabled, cookieOptions, createToken, endSession, fingerprint, hashPassword, isToken,
   normalizeUsername, publicAccount, readCookie, requiredRole, requireValidPassword,
   startSession, systemDemoEnabled, transaction, validUsername, verifyPassword,
 } from "./auth-security.js";
@@ -302,6 +302,14 @@ authRouter.post("/google", authRateLimit(30), async (request, response) => {
         LIMIT 1
     `, [email]);
     if (match.rowCount) {
+      const current = selectedRole === undefined && verifiedEmail
+        ? await activeAccount(request, undefined, { client, lock: true })
+        : null;
+      if (current && !current.is_demo && current.role !== "admin" && !current.google_linked &&
+        current.email?.trim().toLowerCase() === verifiedEmail) {
+        await linkGoogleIdentity(client, profile, current.id);
+        return { account: current, created: false };
+      }
       // Rolling back leaves the verified challenge available for password confirmation.
       throw new AuthError(409, "Email này đã có tài khoản IE104. Hãy xác nhận tên đăng nhập và mật khẩu IE104 trên trang Đăng nhập để liên kết Google.", "google-link-required");
     }

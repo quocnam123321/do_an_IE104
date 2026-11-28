@@ -61,8 +61,10 @@ test("Google sign-in creates one student account and keeps existing permissions"
       const { nonce } = await challenge.json();
       const credential = randomUUID();
       tokens.set(credential, { nonce, email_verified: true, ...profile });
-      return (route = "google", fields = {}) =>
-        post(route, { credential, ...body, ...fields }, "ie104_google_nonce=" + nonce);
+      return (route = "google", fields = {}, sessionCookie) =>
+        post(route, { credential, ...body, ...fields }, [
+          "ie104_google_nonce=" + nonce, sessionCookie,
+        ].filter(Boolean).join("; "));
     }
 
     const student = { sub: "new-student", email: "student@gmail.com" };
@@ -121,6 +123,44 @@ test("Google sign-in creates one student account and keeps existing permissions"
     assert.equal((await passwordLogin.json()).account.id, manual.id);
     const duplicates = await setup.query("SELECT 1 FROM accounts WHERE lower(email) = $1", ["existing@gmail.com"]);
     assert.equal(duplicates.rowCount, 1);
+
+    const sessionOwner = await post("register", {
+      username: "session-owner", email: "Session@Gmail.com", password, role: "lecturer",
+    });
+    assert.equal(sessionOwner.status, 201);
+    const { account: sessionAccount } = await sessionOwner.json();
+    const otherOwner = await post("register", {
+      username: "other-session", email: "session@gmail.com", password, role: "student",
+    });
+    assert.equal(otherOwner.status, 201);
+    const { account: otherAccount } = await otherOwner.json();
+    const sessionLogin = await post("login", { username: sessionAccount.username, password });
+    assert.equal(sessionLogin.status, 200);
+    const currentCookie = sessionLogin.headers.getSetCookie().find(header => header.startsWith("ie104_session=")).split(";")[0];
+    const sessionGoogle = { sub: "session-owner-google", email: "session@gmail.com" };
+    const getGoogleOwner = () => setup.query("SELECT account_id FROM google_identities WHERE google_sub = $1", [sessionGoogle.sub]);
+
+    const matchingSession = await prepare(sessionGoogle);
+    const unrelatedSession = await matchingSession("google", {}, linkedCookie);
+    assert.equal(unrelatedSession.status, 409);
+    assert.equal((await getGoogleOwner()).rowCount, 0);
+
+    const withoutSession = await matchingSession();
+    assert.equal(withoutSession.status, 409);
+    assert.equal((await withoutSession.json()).code, "google-link-required");
+    assert.equal((await getGoogleOwner()).rowCount, 0);
+
+    const linkedFromSession = await matchingSession("google", {}, currentCookie);
+    assert.equal(linkedFromSession.status, 200);
+    const directAccount = (await linkedFromSession.json()).account;
+    assert.equal(directAccount.id, sessionAccount.id);
+    assert.equal(directAccount.role, "lecturer");
+    assert.notEqual(directAccount.id, otherAccount.id);
+    assert.deepEqual((await getGoogleOwner()).rows, [{ account_id: sessionAccount.id }]);
+    assert.equal((await matchingSession("google", {}, currentCookie)).status, 401);
+    const nextGoogleLogin = await (await prepare(sessionGoogle))();
+    assert.equal(nextGoogleLogin.status, 200);
+    assert.equal((await nextGoogleLogin.json()).account.id, sessionAccount.id);
 
     const lecturer = { sub: "lecturer", email: "lecturer@gmail.com" };
     const signup = await prepare(lecturer, { role: "lecturer" });
