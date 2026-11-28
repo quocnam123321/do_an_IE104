@@ -235,6 +235,7 @@
     fields.title.value = item?.name ?? "";
     fields.body.value = item?.body ?? "";
     fields.category.value = item?.type ?? "";
+    categoryPicker?.sync();
     showPicker(false);
     if (system) renderPicker();
     else {
@@ -286,7 +287,9 @@
   }
 
   function showDraftError(result) {
-    let control = fields[result.field];
+    let control = result.field === "category"
+      ? categoryPicker?.trigger ?? fields.category
+      : fields[result.field];
     if (result.field === "body" && !system) control = composer.element;
     if (result.field === "attachment") control = chooseFile;
     editorMessage(result.error, control);
@@ -371,7 +374,10 @@
   }
 
   editor.addEventListener("close", () => {
-    if (!system && !editor.open) composer.reset();
+    if (!system && !editor.open) {
+      categoryPicker?.close();
+      composer.reset();
+    }
   });
   detail.addEventListener("close", () => {
     for (const url of detailUrls) URL.revokeObjectURL(url);
@@ -498,11 +504,12 @@
   fillSelect(state, system ? "Tất cả đối tượng" : "Tất cả trạng thái",
     system ? { student: roles.student, lecturer: roles.lecturer } : states);
   if (!system && Object.hasOwn(states, params.get("status"))) state.value = params.get("status");
-  const fallbackPickers = globalThis.IE104?.ui?.proposalPickers;
-  if (fallbackPickers && !CSS.supports("(appearance: base-select) and selector(select::picker(select))")) {
-    fallbackPickers.enhanceSelect(type);
-    fallbackPickers.enhanceSelect(state);
-  }
+  const fallbackPickers = CSS.supports("(appearance: base-select) and selector(select::picker(select))")
+    ? undefined
+    : globalThis.IE104?.ui?.proposalPickers;
+  fallbackPickers?.enhanceSelect(type);
+  fallbackPickers?.enhanceSelect(state);
+  const categoryPicker = system ? undefined : fallbackPickers?.enhanceSelect(fields.category);
   if (showSavedDrafts) draftsPanel.open = true;
   [search, type, state].forEach((control) => control.addEventListener("input", render));
   window.addEventListener("pageshow", (event) => {

@@ -118,55 +118,55 @@
   cursor: not-allowed;
 }
 
-:is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters) .proposal-picker-trigger {
+:is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters, .admin-notice-dialog) .proposal-picker-trigger {
   font-size: inherit;
 }
 
-:is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters) .proposal-picker-trigger:is(:hover:not(:disabled), [aria-expanded="true"]) {
+:is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters, .admin-notice-dialog) .proposal-picker-trigger:is(:hover:not(:disabled), [aria-expanded="true"]) {
   border-color: var(--admin-select-accent);
 }
 
-:is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters) .proposal-picker-trigger[aria-expanded="true"] {
+:is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters, .admin-notice-dialog) .proposal-picker-trigger[aria-expanded="true"] {
   box-shadow: inset 0 0 0 1px var(--admin-select-accent);
 }
 
-:is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters) .proposal-picker-trigger:focus-visible {
+:is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters, .admin-notice-dialog) .proposal-picker-trigger:focus-visible {
   outline-color: var(--admin-select-accent);
   outline-offset: -2px;
 }
 
-:is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters) .proposal-picker-trigger > svg {
+:is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters, .admin-notice-dialog) .proposal-picker-trigger > svg {
   inline-size: 1rem;
   block-size: 1rem;
   color: var(--admin-select-accent);
 }
 
-:is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters) .proposal-select-popup {
+:is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters, .admin-notice-dialog) .proposal-select-popup {
   border: 0;
   border-radius: var(--radius-control);
 }
 
-:is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters) .proposal-select-option {
+:is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters, .admin-notice-dialog) .proposal-select-option {
   padding-inline: var(--space-3);
 }
 
-:is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters) .proposal-select-option[aria-selected="true"] {
+:is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters, .admin-notice-dialog) .proposal-select-option[aria-selected="true"] {
   background: var(--color-info-hover-bg);
   color: var(--color-info-fg);
 }
 
-:is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters) .proposal-select-option:not([aria-selected="true"]):is(.is-active, :hover) {
+:is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters, .admin-notice-dialog) .proposal-select-option:not([aria-selected="true"]):is(.is-active, :hover) {
   background: var(--color-neutral-bg);
   color: var(--color-primary);
 }
 
-:is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters) .proposal-picker-trigger:focus-visible + .proposal-select-popup .proposal-select-option.is-active:not(:hover) {
+:is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters, .admin-notice-dialog) .proposal-picker-trigger:focus-visible + .proposal-select-popup .proposal-select-option.is-active:not(:hover) {
   outline-color: transparent;
   text-decoration: underline;
 }
 
 @media (forced-colors: active) {
-  :is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters) .proposal-select-option[aria-selected="true"] {
+  :is(.admin-round-filters, .admin-academic-form, .admin-account-filters, .admin-account-fields, .admin-notice-filters, .admin-notice-dialog) .proposal-select-option[aria-selected="true"] {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
