@@ -123,7 +123,8 @@ export async function readAdminCatalog() {
       attachmentName: row.attachment?.name ?? row.content.attachmentName,
     })),
     ...registrations.rows.map(row => ({
-      id: "DK-" + row.id, name: row.topic_snapshot.title ?? row.title, type: "registration", status: "registered",
+      id: "DK-" + row.id, code: row.topic_code, name: row.topic_snapshot.title ?? row.title,
+      type: "registration", status: "registered",
       sender: row.sender ?? unknown, senderCode: row.sender_code, lecturer: row.lecturer ?? unknown,
       term: academicTermId(row.topic_snapshot.academicYear, row.topic_snapshot.semester),
       date: vietnamMinute(row.created_at), topicId: row.topic_code, roundId: row.registration_round_id, message: row.message,
