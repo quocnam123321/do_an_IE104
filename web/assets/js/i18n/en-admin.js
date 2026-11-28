@@ -134,6 +134,7 @@ Object.assign(globalThis.ie104English ??= {}, {
   "Tìm theo tên, MSSV hoặc mã giảng viên": "Find recipients by name or ID",
   "Danh sách người nhận": "Recipient list",
   "Người nhận đã chọn": "Selected recipients",
+  "Chưa có tài khoản nhận": "No recipient account",
   "Không tìm thấy người nhận phù hợp.": "No matching recipients.",
   "Bỏ chọn": "Remove",
   "Bản mẫu lưu thông báo trên trình duyệt này.": "This demo saves notifications in this browser.",

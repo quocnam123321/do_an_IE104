@@ -181,8 +181,19 @@
     pickerToggle.setAttribute("aria-expanded", String(open));
   }
 
-  function recipientLabel(account) {
-    return `${account.name} · ${account.code}`;
+  function recipientCode({ code, type }) {
+    return type === "lecturer" ? (code ?? "").replace(/^GV-(?=\d)/i, "GV") : code;
+  }
+
+  function recipientIdentity(account, unlinked = false) {
+    const code = recipientCode(account);
+    const metadata = code ? `<span class="admin-notice-recipient-code">
+      ${localText(code)}${unlinked ? ' · <span>Chưa có tài khoản nhận</span>' : ""}
+    </span>` : "";
+    return `<span class="admin-notice-recipient">
+      <span class="admin-notice-recipient-name" translate="no">${escapeHtml(account.name)}</span>
+      ${metadata}
+    </span>`;
   }
 
   function renderPicker() {
@@ -195,20 +206,26 @@
       lecturer: "Tìm giảng viên theo tên hoặc mã",
       both: "Tìm theo tên, MSSV hoặc mã giảng viên",
     }[audience];
-    const { recipients, unavailable } = store.eligibleRecipients(audience);
+    const { recipients, unavailable, unlinkedLecturers = [] } = store.eligibleRecipients(audience);
     const available = new Set(recipients.map(({ id }) => id));
     for (const id of selected) if (!available.has(id)) selected.delete(id);
 
     const query = normalizeSearch(fields.recipientSearch.value);
-    const visible = recipients.filter((account) =>
-      !selected.has(account.id) && normalizeSearch(recipientLabel(account)).includes(query)
+    const matches = (account) => normalizeSearch(
+      `${account.name} ${recipientCode(account) ?? ""} ${account.code ?? ""}`
+    ).includes(query);
+    const availableResults = recipients.filter((account) => !selected.has(account.id) && matches(account)).map((account) =>
+      `<button type="button" data-recipient-id="${escapeHtml(account.id)}">${recipientIdentity(account)}</button>`
     );
-    pickerResults.innerHTML = visible.length && !unavailable ? visible.map((account) =>
-      `<button type="button" data-recipient-id="${escapeHtml(account.id)}">${localText(recipientLabel(account))}</button>`
-    ).join("") : `<p>${unavailable ? "Không thể đọc danh sách tài khoản. Hãy thử lại." : "Không tìm thấy người nhận phù hợp."}</p>`;
+    const directoryResults = unlinkedLecturers.filter(matches).map((account) =>
+      `<div class="admin-notice-recipient-directory">${recipientIdentity(account, true)}</div>`
+    );
+    pickerResults.innerHTML = !unavailable && (availableResults.length || directoryResults.length)
+      ? [...availableResults, ...directoryResults].join("")
+      : `<p>${unavailable ? "Không thể đọc danh sách tài khoản. Hãy thử lại." : "Không tìm thấy người nhận phù hợp."}</p>`;
     selectedChips.innerHTML = recipients.filter(({ id }) => selected.has(id)).map((account) =>
       `<li><button type="button" data-remove-recipient="${escapeHtml(account.id)}">
-        ${localText(recipientLabel(account))} <span aria-hidden="true">×</span>
+        ${recipientIdentity(account)} <span aria-hidden="true">×</span>
         <span class="visually-hidden">Bỏ chọn</span></button></li>`
     ).join("");
   }
@@ -465,6 +482,10 @@
       renderPicker();
       showPicker(true);
     }
+  });
+  picker.addEventListener("mousedown", (event) => {
+    // Keep the search focused until Safari delivers the click on a result.
+    if (event.button === 0 && event.target.closest("button")) event.preventDefault();
   });
   picker.addEventListener("focusout", (event) => {
     if (!picker.contains(event.relatedTarget)) showPicker(false);

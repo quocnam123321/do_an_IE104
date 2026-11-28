@@ -4,6 +4,7 @@ import { pool } from "./db.js";
 import { AuthError, activeAccount, isUuid, requiredRole, systemDemoEnabled, transaction } from "./auth-security.js";
 import { assertWebsiteOrigin, sameOrigin } from "./auth-routes.js";
 import { vietnamMinute } from "./academic-data.js";
+import { combineLecturerDirectory } from "./lecturer-directory.js";
 import { fileMetadata, insertFile, readFileContent, readImage, sendFile } from "./shared-files.js";
 import { readMultipartForm, uploadedAttachment } from "./multipart-upload.js";
 
@@ -57,22 +58,41 @@ function noticeView(row) {
   };
 }
 
-const recipientRows = `
+const recipientFields = `
   SELECT a.id,COALESCE(p.full_name,a.display_name,a.username,a.email,'Chưa có thông tin') AS name,
     COALESCE(a.account_code,'') AS code,a.role AS type
+`;
+const recipientAccounts = `
   FROM accounts a LEFT JOIN account_profiles p ON p.account_id=a.id
   WHERE a.role IN ('student','lecturer') AND a.status='active' AND NOT a.is_locked AND (NOT a.is_demo OR $1)
     AND ($2='both' OR a.role=$2)
 `;
+const directoryCode = (id) => `GV${id.replace("giang-vien-", "").padStart(3, "0")}`;
+
+async function noticeDirectory(rows) {
+  const directory = await combineLecturerDirectory(rows.filter(({ type }) => type === "lecturer"));
+  const linkedProfiles = new Map(directory.filter(({ directoryId }) => directoryId).map(profile => [profile.id, profile]));
+  const recipients = rows.map(({ authoritative_email, ...account }) => {
+    const profile = linkedProfiles.get(account.id);
+    return profile ? { ...account, name: profile.name, code: account.code || directoryCode(profile.directoryId) } : account;
+  });
+  const unlinkedLecturers = directory.filter(({ canReceive }) => !canReceive).map(({ id, name }) => ({
+    id, name, code: directoryCode(id), type: "lecturer",
+  }));
+  return { recipients, unlinkedLecturers };
+}
+
 const changed = () => new AuthError(409, "Thông báo đã thay đổi. Hãy mở lại và thử lại.");
 const revision = value => Number.isInteger(value) && value >= 0 && value < 2147483647 ? value : -1;
 
 manage.get("/", async (_request, response) => {
   const [notices, recipients] = await Promise.all([
     pool.query(readRows + " ORDER BY n.changed_at DESC,n.id"),
-    pool.query(recipientRows + " ORDER BY name,a.id", [systemDemoEnabled, "both"]),
+    pool.query(recipientFields + `,
+      (SELECT g.authoritative_email FROM google_identities g WHERE g.account_id=a.id) AS authoritative_email
+    ` + recipientAccounts + " ORDER BY name,a.id", [systemDemoEnabled, "both"]),
   ]);
-  response.json({ records: notices.rows.map(noticeView), recipients: recipients.rows });
+  response.json({ records: notices.rows.map(noticeView), ...await noticeDirectory(recipients.rows) });
 });
 
 function validateText(input, hasImage = false) {
@@ -221,7 +241,7 @@ manage.post("/system", json, async (request, response) => {
     throw new AuthError(400, "Hãy chọn ít nhất một người nhận hợp lệ.");
   }
   const row = await transaction(async client => {
-    const { rows } = await client.query(recipientRows + " AND ($3::uuid[] IS NULL OR a.id=ANY($3)) FOR SHARE OF a",
+    const { rows } = await client.query(recipientFields + recipientAccounts + " AND ($3::uuid[] IS NULL OR a.id=ANY($3)) FOR SHARE OF a",
       [systemDemoEnabled, audience, scope === "specific" ? ids : null]);
     if (!rows.length || (scope === "specific" && rows.length !== ids.length)) {
       throw new AuthError(409, "Người nhận đã thay đổi. Hãy chọn lại người nhận.");

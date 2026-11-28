@@ -8,6 +8,7 @@
   const connected = Boolean(document.querySelector('meta[name="ie104-website-db"]'));
   const remote = async (path = "", options) => (await import("../../services/website-data-api.js")).websiteData("notices/manage" + path, options);
   let recipientsFromServer;
+  let unlinkedLecturers = [];
   const failure = "Không thể lưu thông báo trên trình duyệt. Hãy thử lại.";
   const seeds = [
     ...notices.map((notice) => ({ ...notice, kind: "academic", revision: 0 })),
@@ -62,8 +63,11 @@
   }
 
   function eligibleRecipients(audience) {
-    if (connected) return { unavailable: !recipientsFromServer, recipients: (recipientsFromServer || [])
-      .filter(({ type }) => audience === "both" || type === audience) };
+    if (connected) return {
+      unavailable: !recipientsFromServer,
+      recipients: (recipientsFromServer ?? []).filter(({ type }) => audience === "both" || type === audience),
+      unlinkedLecturers: audience === "student" ? [] : unlinkedLecturers,
+    };
     const snapshot = accounts.snapshot();
     return {
       unavailable: snapshot.unavailable,
@@ -196,12 +200,14 @@
       if (connected) {
         const data = await remote();
         recipientsFromServer = data.recipients;
+        unlinkedLecturers = data.unlinkedLecturers ?? [];
         return { records: data.records };
       }
       return { records: await transaction("readonly") };
     } catch {
       if (connected) {
         recipientsFromServer = undefined;
+        unlinkedLecturers = [];
         return { records: [], unavailable: true };
       }
       return { records: seeds, unavailable: true };
