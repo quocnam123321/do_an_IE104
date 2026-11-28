@@ -279,12 +279,9 @@
 
 .proposal-calendar:popover-open {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, max-content) auto;
+  align-content: start;
   overflow: hidden;
-}
-
-.proposal-calendar--with-time:popover-open {
-  grid-template-rows: auto minmax(0, 1fr) auto auto;
 }
 
 .proposal-calendar__body {
@@ -501,7 +498,7 @@
   }
 
   .proposal-calendar--with-time:popover-open {
-    grid-template: "header time" auto "days time" minmax(0, 1fr) "footer footer" auto / minmax(0, 1fr) 8rem;
+    grid-template: "header time" auto "days time" minmax(0, max-content) "footer footer" auto / minmax(0, 1fr) 8rem;
     column-gap: var(--space-3);
   }
 
