@@ -48,7 +48,7 @@ test("Google sign-in creates one student account and keeps existing permissions"
     ({ pool } = await import("../src/db.js"));
     const { authRouter } = await import("../src/auth-routes.js");
     app.use("/api/auth", authRouter);
-    app.use((error, _request, response, _next) => response.status(error.status ?? 500).json({ error: error.message }));
+    app.use((error, _request, response, _next) => response.status(error.status ?? 500).json({ error: error.message, code: error.code }));
 
     const endpoint = origin + "/api/auth/";
     const headers = { Origin: origin, "Content-Type": "application/json" };
@@ -61,7 +61,8 @@ test("Google sign-in creates one student account and keeps existing permissions"
       const { nonce } = await challenge.json();
       const credential = randomUUID();
       tokens.set(credential, { nonce, email_verified: true, ...profile });
-      return () => post("google", { credential, ...body }, "ie104_google_nonce=" + nonce);
+      return (route = "google", fields = {}) =>
+        post(route, { credential, ...body, ...fields }, "ie104_google_nonce=" + nonce);
     }
 
     const student = { sub: "new-student", email: "student@gmail.com" };
@@ -85,10 +86,39 @@ test("Google sign-in creates one student account and keeps existing permissions"
     const missingEmailAccount = await setup.query("SELECT 1 FROM accounts WHERE email = $1", ["unverified@gmail.com"]);
     assert.equal(missingEmailAccount.rowCount, 0);
 
-    await setup.query("INSERT INTO accounts (username, email, role, status) VALUES ('existing', $1, 'student', 'active')",
-      ["Existing@Gmail.com"]);
-    const collision = await prepare({ sub: "other-student", email: "existing@gmail.com" });
-    assert.equal((await collision()).status, 409);
+    const password = "Test-existing-account-2026";
+    const registered = await post("register", {
+      username: "existing", email: "Existing@Gmail.com", password, role: "lecturer",
+    });
+    assert.equal(registered.status, 201);
+    const manual = (await registered.json()).account;
+    const matchingGoogle = { sub: "existing-lecturer", email: "existing@gmail.com" };
+    const collision = await prepare(matchingGoogle);
+    const interrupted = await collision();
+    assert.equal(interrupted.status, 409);
+    assert.equal((await interrupted.json()).code, "google-link-required");
+    assert.equal((await (await prepare(matchingGoogle, { role: "student" }))()).status, 409);
+    assert.equal((await collision("google/link-password", { username: "existing", password: "wrong" })).status, 401);
+    const mismatched = await prepare({ sub: "different-google", email: "different@gmail.com" });
+    assert.equal((await mismatched("google/link-password", { username: "existing", password })).status, 401);
+    assert.equal((await setup.query("SELECT 1 FROM google_identities WHERE account_id = $1", [manual.id])).rowCount, 0);
+
+    const link = () => collision("google/link-password", { username: "existing", password });
+    const linkResponses = await Promise.all([link(), link()]);
+    assert.deepEqual(linkResponses.map(response => response.status).sort(), [200, 401]);
+    const linked = linkResponses.find(response => response.status === 200);
+    const linkedAccount = (await linked.json()).account;
+    assert.equal(linkedAccount.id, manual.id);
+    assert.equal(linkedAccount.role, "lecturer");
+    const linkedCookie = linked.headers.getSetCookie().find(header => header.startsWith("ie104_session=")).split(";")[0];
+    const linkedSession = await fetch(endpoint + "session", { headers: { Cookie: linkedCookie } });
+    assert.equal((await linkedSession.json()).account.googleLinked, true);
+    const linkedLogin = await (await prepare(matchingGoogle))();
+    assert.equal(linkedLogin.status, 200);
+    assert.equal((await linkedLogin.json()).account.id, manual.id);
+    const passwordLogin = await post("login", { username: "existing", password });
+    assert.equal(passwordLogin.status, 200);
+    assert.equal((await passwordLogin.json()).account.id, manual.id);
     const duplicates = await setup.query("SELECT 1 FROM accounts WHERE lower(email) = $1", ["existing@gmail.com"]);
     assert.equal(duplicates.rowCount, 1);
 

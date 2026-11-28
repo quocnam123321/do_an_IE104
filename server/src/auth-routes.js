@@ -228,7 +228,7 @@ authRouter.post("/google/challenge", authRateLimit(40), async (request, response
   response.json({ nonce });
 });
 
-async function googleProfile(request, response) {
+async function googleProfile(request) {
   requireGoogle();
   const credential = request.body?.credential;
   const nonce = readCookie(request, googleCookie);
@@ -248,20 +248,31 @@ async function googleProfile(request, response) {
       payload.email_verified !== true || payload.nonce !== nonce) {
     throw new AuthError(401, "Không xác minh được tài khoản Google.");
   }
-  const consumed = await pool.query(`
-    DELETE FROM google_auth_challenges WHERE nonce_hash = $1 AND expires_at > now()
-  `, [fingerprint(nonce)]);
-  response.clearCookie(googleCookie, cookieOptions(request));
-  if (!consumed.rowCount) throw new AuthError(401, "Phiên xác thực Google đã hết hạn. Hãy thử lại.");
   return payload;
 }
 
+async function consumeGoogleChallenge(client, nonce) {
+  const consumed = await client.query(`
+    DELETE FROM google_auth_challenges WHERE nonce_hash = $1 AND expires_at > now()
+  `, [fingerprint(nonce)]);
+  if (!consumed.rowCount) throw new AuthError(401, "Phiên xác thực Google đã hết hạn. Hãy thử lại.");
+}
+
+async function linkGoogleIdentity(client, profile, accountId) {
+  const linked = await client.query(`
+    INSERT INTO google_identities (google_sub, account_id, authoritative_email)
+    VALUES ($1, $2, $3) ON CONFLICT DO NOTHING
+  `, [profile.sub, accountId, authoritativeEmail(profile)]);
+  if (!linked.rowCount) throw new AuthError(409, "Google đã được liên kết với một tài khoản hoặc tài khoản này đã liên kết Google.");
+}
+
 authRouter.post("/google", authRateLimit(30), async (request, response) => {
-  const profile = await googleProfile(request, response);
+  const profile = await googleProfile(request);
   const selectedRole = request.body?.role;
   const verifiedEmail = authoritativeEmail(profile);
 
   const { account, created } = await transaction(async (client) => {
+    await consumeGoogleChallenge(client, profile.nonce);
     // Serialize concurrent first sign-ins for the same Google identity.
     await client.query("SELECT pg_advisory_xact_lock(hashtextextended($1, 104))", ["google-login:" + profile.sub]);
     const { rows: [existing] } = await client.query(`
@@ -282,19 +293,17 @@ authRouter.post("/google", authRateLimit(30), async (request, response) => {
       return { account: existing, created: false };
     }
 
-    const firstSignIn = selectedRole === undefined;
-    const role = firstSignIn ? "student" : roleForSignup(selectedRole);
-    if (firstSignIn) {
-      const email = profile.email.trim().toLowerCase();
-      await client.query("SELECT pg_advisory_xact_lock(hashtextextended($1, 104))", ["google-login-email:" + email]);
-      const match = await client.query(`
+    const role = selectedRole === undefined ? "student" : roleForSignup(selectedRole);
+    const email = profile.email.trim().toLowerCase();
+    await client.query("SELECT pg_advisory_xact_lock(hashtextextended($1, 104))", ["google-login-email:" + email]);
+    const match = await client.query(`
         SELECT 1 FROM accounts WHERE lower(btrim(email)) = $1
         UNION ALL SELECT 1 FROM google_identities WHERE authoritative_email = $1
         LIMIT 1
-      `, [email]);
-      if (match.rowCount) {
-        throw new AuthError(409, "Email này đã có tài khoản IE104. Hãy dùng cách đăng nhập đã thiết lập cho tài khoản đó.");
-      }
+    `, [email]);
+    if (match.rowCount) {
+      // Rolling back leaves the verified challenge available for password confirmation.
+      throw new AuthError(409, "Email này đã có tài khoản IE104. Hãy xác nhận tên đăng nhập và mật khẩu IE104 trên trang Đăng nhập để liên kết Google.", "google-link-required");
     }
 
     const { rows: [account] } = await client.query(`
@@ -314,20 +323,47 @@ authRouter.post("/google", authRateLimit(30), async (request, response) => {
     return { account, created: true };
   });
 
+  response.clearCookie(googleCookie, cookieOptions(request));
   await startSession(request, response, account);
   response.status(created ? 201 : 200).json({ account: publicAccount(account) });
+});
+
+authRouter.post("/google/link-password", authRateLimit(20), async (request, response) => {
+  const { username: rawUsername, password } = request.body ?? {};
+  const username = normalizeUsername(rawUsername);
+  const invalidLogin = "Tên đăng nhập hoặc mật khẩu không đúng.";
+  if (!validUsername(username) || typeof password !== "string" || !password || password.length > 128) {
+    throw new AuthError(401, invalidLogin);
+  }
+  const profile = await googleProfile(request);
+  const email = profile.email.trim().toLowerCase();
+  const account = await transaction(async (client) => {
+    await consumeGoogleChallenge(client, profile.nonce);
+    const { rows: [existing] } = await client.query(`
+      SELECT * FROM accounts WHERE username = $1 AND lower(btrim(email)) = $2 FOR UPDATE
+    `, [username, email]);
+    if (!await verifyPassword(password, existing?.password_hash) || !existing?.password_hash) {
+      throw new AuthError(401, invalidLogin);
+    }
+    rejectInactive(existing);
+    if (existing.is_demo || existing.role === "admin") {
+      throw new AuthError(403, "Tài khoản này dùng tên đăng nhập và mật khẩu IE104.");
+    }
+    await linkGoogleIdentity(client, profile, existing.id);
+    return existing;
+  });
+  response.clearCookie(googleCookie, cookieOptions(request));
+  await startSession(request, response, account, account.password_hash);
+  response.json({ account: publicAccount(account) });
 });
 
 authRouter.post("/google/link", authRateLimit(30), requiredRole(), async (request, response) => {
   const account = response.locals.account;
   if (account.is_demo) throw new AuthError(403, "Tài khoản minh họa dùng phiên đăng nhập riêng cho demo.");
   if (account.role === "admin") throw new AuthError(403, "Quản trị viên đăng nhập bằng tài khoản do nhóm cấp.");
-  const profile = await googleProfile(request, response);
-
-  const result = await pool.query(`
-    INSERT INTO google_identities (google_sub, account_id, authoritative_email)
-    VALUES ($1, $2, $3) ON CONFLICT DO NOTHING
-  `, [profile.sub, account.id, authoritativeEmail(profile)]);
-  if (!result.rowCount) throw new AuthError(409, "Google đã được liên kết với một tài khoản hoặc tài khoản này đã liên kết Google.");
+  const profile = await googleProfile(request);
+  await consumeGoogleChallenge(pool, profile.nonce);
+  response.clearCookie(googleCookie, cookieOptions(request));
+  await linkGoogleIdentity(pool, profile, account.id);
   response.status(204).end();
 });

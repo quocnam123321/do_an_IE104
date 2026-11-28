@@ -122,7 +122,7 @@ app.use("/pages/chung", express.static(webPath("pages/chung")));
 app.use((error, request, response, next) => {
   if (response.headersSent) return next(error);
   if (error instanceof AuthError) {
-    return response.status(error.status).json({ error: error.message, field: error.field });
+    return response.status(error.status).json({ error: error.message, field: error.field, code: error.code });
   }
   if (error.type === "entity.parse.failed" || error.type === "entity.too.large") {
     return response.status(error.status).json({ error: "Nội dung yêu cầu không hợp lệ." });

@@ -17,9 +17,10 @@ const passwordSettings = { type: argon2.argon2id, memoryCost: 19456, timeCost: 2
 const passwordMin = 6;
 
 export class AuthError extends Error {
-  constructor(status, message) {
+  constructor(status, message, code) {
     super(message);
     this.status = status;
+    this.code = code;
   }
 }
 

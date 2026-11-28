@@ -177,17 +177,54 @@ function login(config) {
   const username = byId("username");
   username.labels[0].textContent = config.systemDemo ? "Tên đăng nhập hoặc email demo" : "Tên đăng nhập";
   username.placeholder = config.systemDemo ? "Nhập tên đăng nhập hoặc email demo" : "Nhập tên đăng nhập";
-  form.setAttribute("aria-describedby", "invitation-login-context login-error");
-  bindForm(form, byId("login-error"), async (fields) => {
-    const result = await authRequest("login", {
-      method: "POST",
-      body: { username: fields["tai-khoan"], password: fields["mat-khau"] },
-    });
-    openAccount(result.account);
+  const error = byId("login-error");
+  const linkHint = byId("login-google-link-hint");
+  const cancel = byId("database-google-link-cancel");
+  const retry = byId("database-google-retry");
+  const submit = form.querySelector('button[type="submit"]');
+  let credentialToLink;
+  const description = "invitation-login-context login-error";
+  form.setAttribute("aria-describedby", description);
+
+  function setLinking(credential) {
+    credentialToLink = credential;
+    linkHint.hidden = cancel.hidden = !credential;
+    form.setAttribute("aria-describedby", credential ? description + " login-google-link-hint" : description);
+    submit.textContent = credential ? "Đăng nhập và liên kết Google" : "Đăng nhập";
+    error.textContent = "";
+  }
+
+  retry.addEventListener("click", () => {
+    if (credentialToLink) setLinking(undefined);
+  });
+  cancel.addEventListener("click", () => {
+    retry.click();
+    username.focus();
+  });
+  bindForm(form, error, async (fields) => {
+    const credential = credentialToLink;
+    const body = { username: fields["tai-khoan"], password: fields["mat-khau"] };
+    retry.disabled = cancel.disabled = true;
+    try {
+      const result = await authRequest(credential ? "google/link-password" : "login", {
+        method: "POST",
+        body: credential ? { ...body, credential } : body,
+      });
+      openAccount(result.account);
+    } finally {
+      retry.disabled = cancel.disabled = false;
+    }
   });
   void showGoogle(config, async (credential) => {
-    const result = await authRequest("google", { method: "POST", body: { credential } });
-    openAccount(result.account);
+    try {
+      const result = await authRequest("google", { method: "POST", body: { credential } });
+      openAccount(result.account);
+    } catch (failure) {
+      if (failure.code !== "google-link-required") throw failure;
+      setLinking(credential);
+      retry.hidden = false;
+      username.focus();
+    }
   }, "signin_with");
 }
 

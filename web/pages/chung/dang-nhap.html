@@ -10,7 +10,7 @@
     />
     <title>Đăng nhập | Quản lý đồ án và khóa luận</title>
     <script src="../../assets/js/shared/theme.js?v=20261123-language"></script>
-    <script defer src="../../assets/js/i18n/en-public.js?v=20261128-demo-password"></script>
+    <script defer src="../../assets/js/i18n/en-public.js?v=20261129-google-link"></script>
     <script defer src="../../assets/js/i18n/en-shared.js?v=20261128-profile"></script>
     <script defer src="../../assets/js/shared/language.js"></script>
     <link rel="stylesheet" href="../../assets/css/tokens.css?v=20261123-theme" />
@@ -24,7 +24,7 @@
     <script src="../../assets/js/services/account-password.js?v=20261128-default-password" defer></script>
     <link rel="stylesheet" href="../../assets/css/database-auth.css?v=20261129-google-button" />
     <script defer src="../../assets/js/auth-file-fallback.js" data-scripts="demo-login.js?v=20261128-express"></script>
-    <script type="module" src="../../assets/js/auth-pages.js?v=20261129-google-button"></script>
+    <script type="module" src="../../assets/js/auth-pages.js?v=20261129-google-link"></script>
   </head>
   <body id="page-top" tabindex="-1" class="common-page">
     <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
@@ -428,6 +428,7 @@
                 <a href="quen-mat-khau.html">Quên mật khẩu?</a>
               </p>
 
+              <p id="login-google-link-hint" class="login-form__help" role="status" hidden>Email này đã có tài khoản IE104. Nhập tên đăng nhập và mật khẩu IE104 để liên kết Google vào tài khoản đó.</p>
               <p id="login-error" class="form-error login-error" role="alert"></p>
 
               <button class="login-form__submit" type="submit" disabled>
@@ -455,6 +456,7 @@
               <p class="database-google__hint" id="database-google-hint" role="status"></p>
               <p class="form-error" id="database-google-error" role="alert"></p>
               <button id="database-google-retry" type="button" hidden>Thử lại với Google</button>
+              <button id="database-google-link-cancel" type="button" hidden>Hủy liên kết Google</button>
             </div>
             <p class="database-auth-links" id="database-login-links" hidden>
               Chưa có tài khoản? <a href="dang-ky.html" id="database-signup-link">Tạo tài khoản</a>
