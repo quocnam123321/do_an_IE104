@@ -32,6 +32,7 @@
   const memberName = document.getElementById('registration-member-name');
   const memberCode = document.getElementById('registration-member-code');
   const memberRole = document.getElementById('registration-member-role');
+  const memberRoleField = memberRole.closest('.registration-member-role-field');
   const rolePicker = app.ui?.proposalPickers?.enhanceSelect(memberRole);
   const memberError = document.getElementById('registration-member-error');
   let editingCard = null;
@@ -284,6 +285,8 @@
     editingCard = card;
     memberOpener = opener;
     memberForm.reset();
+    memberRoleField.hidden = !card;
+    memberRole.disabled = !card;
     memberRole.querySelector('option[value="nhom-truong"]').disabled = databaseTopic;
     memberRole.value = card ? card.querySelector('select').value : 'thanh-vien';
     memberError.hidden = true;
@@ -308,7 +311,7 @@
     event.preventDefault();
     const value = readValue();
     const index = editingCard ? cards().indexOf(editingCard) : value.members.length;
-    const candidate = { name: memberName.value, code: memberCode.value, role: memberRole.value };
+    const candidate = { name: memberName.value, code: memberCode.value, role: editingCard ? memberRole.value : 'thanh-vien' };
     if (editingCard) value.members[index] = candidate;
     else value.members.push(candidate);
     if (candidate.role === 'nhom-truong') value.members.forEach((member, other) => { if (other !== index) member.role = 'thanh-vien'; });
@@ -358,7 +361,9 @@
   extra.addEventListener('click', event => {
     const button = event.target.closest('.remove-member');
     if (!button) return;
-    button.closest('.member-card').remove();
+    const card = button.closest('.member-card');
+    if (card.querySelector('select').value === 'nhom-truong') studentRole.value = 'nhom-truong';
+    card.remove();
     clearErrors();
     refreshMembers();
     app.ui.studentSuccess('Xóa thành viên thành công', 'Thành viên đã được xóa khỏi biểu mẫu đăng ký.', { returnTo: add.disabled ? form.querySelector('.submit-registration') : add });

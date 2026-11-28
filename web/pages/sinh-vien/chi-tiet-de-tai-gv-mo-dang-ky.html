@@ -62,12 +62,12 @@
 <script src="../../assets/js/services/profile-service.js" defer></script>
 <link rel="stylesheet" href="../../assets/css/proposal-pickers.css?v=20261128-label-alignment">
 <script src="../../assets/js/pages/student/proposal-pickers.js?v=20261125-registration-role" defer></script>
-<script src="../../assets/js/pages/student/topic-enrollment.js?v=20261128-student-dialogs-r2" defer></script>
+<script src="../../assets/js/pages/student/topic-enrollment.js?v=20261129-add-member" defer></script>
 <script src="../../assets/js/pages/student/published-topic-media.js?v=20261124-topic-attachment" defer></script>
 <link rel="stylesheet" href="../../assets/css/topic-media-shared.css">
   <link rel="stylesheet" href="../../assets/css/project-footer.css" />
     <script src="../../assets/js/shared/logout.js?v=20261125-direct-logout" defer></script>
-    <link rel="stylesheet" href="../../assets/css/registration-detail.css?v=20261125-registration-role" />
+    <link rel="stylesheet" href="../../assets/css/registration-detail.css?v=20261129-add-member" />
       <link rel="stylesheet" href="../../assets/css/student-operation-feedback.css?v=20261128-student-dialogs" />
     <script src="../../assets/js/shared/student-operation-feedback.js?v=20261128-student-dialogs" defer></script>
     <link rel="stylesheet" href="../../assets/css/student-dialog-close.css?v=20261128-close-icon">
@@ -496,7 +496,7 @@
         <div class="registration-member-dialog__body">
           <div><label for="registration-member-name">Họ tên</label><input id="registration-member-name" placeholder="Nhập họ tên sinh viên" maxlength="100" required autofocus></div>
           <div><label for="registration-member-code">Mã số sinh viên</label><input id="registration-member-code" placeholder="Nhập mã số sinh viên" maxlength="20" required></div>
-          <div><label for="registration-member-role">Vai trò</label><select id="registration-member-role"><option value="thanh-vien">Thành viên</option><option value="nhom-truong">Nhóm trưởng</option></select></div>
+          <div class="registration-member-role-field" hidden><label for="registration-member-role">Vai trò</label><select id="registration-member-role"><option value="thanh-vien">Thành viên</option><option value="nhom-truong">Nhóm trưởng</option></select></div>
           <p id="registration-member-error" class="form-error" role="alert" hidden></p>
         </div>
         <footer><button type="submit" class="registration-member-save">Thêm thành viên</button></footer>
