@@ -39,19 +39,20 @@ const readRows = `
   SELECT n.*, COALESCE((SELECT jsonb_object_agg(nf.slot,${fileMetadata("f")})
     FROM admin_notice_files nf JOIN files f ON f.id=nf.file_id WHERE nf.notice_id=n.id),'{}') AS slots,
     COALESCE((SELECT jsonb_agg(jsonb_build_object('id',nr.account_id,'name',nr.name,'code',nr.code,'type',nr.role)
-      ORDER BY nr.name,nr.account_id) FROM admin_notice_recipients nr WHERE nr.notice_id=n.id),'[]') AS recipients
+      ORDER BY nr.name,nr.account_id) FROM admin_notice_recipients nr WHERE nr.notice_id=n.id),n.sample_recipients,'[]') AS recipients
   FROM admin_notices n
 `;
 
 function noticeView(row) {
+  const kind = row.kind.replace(/_sample$/, "");
   const files = Object.entries(row.slots).map(([slot, file]) => ({
     id: slot, file: { ...file, url: `/api/notices/${row.id}/files/${slot}` },
   }));
   return {
-    id: row.id, kind: row.kind, name: row.name, body: row.body, html: row.html,
+    id: row.id, kind, name: row.name, body: row.body, html: row.html,
     type: row.type, status: row.status, audience: row.audience, scope: row.scope, revision: row.revision,
     date: vietnamMinute(row.changed_at), publishedAt: row.published_at,
-    sentAt: row.kind === "system" ? row.created_at : undefined, recipients: row.recipients,
+    sentAt: kind === "system" ? row.created_at : undefined, recipients: row.recipients,
     images: files.filter(({ id }) => id !== "attachment"), attachment: files.find(({ id }) => id === "attachment")?.file,
   };
 }
@@ -146,13 +147,17 @@ async function saveAcademic(request, response) {
   const notice = await transaction(async client => {
     const existingFiles = new Map();
     if (id) {
-      const saved = await client.query("SELECT 1 FROM admin_notices WHERE id=$1 AND kind='academic' AND status='draft' AND revision=$2 FOR UPDATE", [id, revision(input.revision)]);
+      const saved = await client.query(`
+        SELECT 1 FROM admin_notices WHERE id=$1 AND kind IN ('academic','academic_sample')
+          AND status='draft' AND revision=$2 FOR UPDATE
+      `, [id, revision(input.revision)]);
       if (!saved.rowCount) throw changed();
       const { rows } = await client.query("SELECT slot,file_id FROM admin_notice_files WHERE notice_id=$1", [id]);
       for (const row of rows) existingFiles.set(row.slot, row.file_id);
       await client.query(`
         UPDATE admin_notices SET name=$2,body=$3,html=$4,type=$5,status=$6,changed_at=now(),
-          published_at=CASE WHEN $6='published' THEN now() END,revision=revision+1 WHERE id=$1
+          published_at=CASE WHEN $6='published' THEN now() END,
+          kind=CASE WHEN $6='published' THEN 'academic' ELSE kind END,revision=revision+1 WHERE id=$1
       `, [id, name, body, html, input.category, input.status]);
     } else {
       id = await newId(client, "academic");
@@ -183,7 +188,7 @@ manage.patch("/academic/:id/withdraw", json, async (request, response) => {
   const { id } = request.params;
   const result = await pool.query(`
     UPDATE admin_notices SET status='withdrawn',changed_at=now(),revision=revision+1
-    WHERE id=$1 AND kind='academic' AND status='published' AND revision=$2
+    WHERE id=$1 AND kind IN ('academic','academic_sample') AND status='published' AND revision=$2
   `, [id, revision(request.body?.revision)]);
   if (!result.rowCount) throw changed();
   response.json({ record: { id, status: "withdrawn" } });
@@ -192,8 +197,10 @@ manage.patch("/academic/:id/withdraw", json, async (request, response) => {
 manage.delete("/academic/:id", json, async (request, response) => {
   const { id } = request.params;
   await transaction(async client => {
-    const target = await client.query("SELECT 1 FROM admin_notices WHERE id=$1 AND kind='academic' AND status='draft' AND revision=$2 FOR UPDATE",
-      [id, revision(request.body?.revision)]);
+    const target = await client.query(`
+      SELECT 1 FROM admin_notices WHERE id=$1 AND kind IN ('academic','academic_sample')
+        AND status='draft' AND revision=$2 FOR UPDATE
+    `, [id, revision(request.body?.revision)]);
     if (!target.rowCount) throw changed();
     const { rows } = await client.query("DELETE FROM admin_notice_files WHERE notice_id=$1 RETURNING file_id", [id]);
     await client.query("DELETE FROM admin_notices WHERE id=$1", [id]);
@@ -250,10 +257,10 @@ noticesRouter.get("/:id/files/:slot", async (request, response) => {
   const { id, slot } = request.params;
   if (!academicId.test(id) || !imageId.test(slot)) throw new AuthError(404, "Không tìm thấy tệp.");
   const { rows: [row] } = await pool.query(`
-    SELECT n.status,f.file_id FROM admin_notices n JOIN admin_notice_files f ON f.notice_id=n.id
-    WHERE n.id=$1 AND n.kind='academic' AND f.slot=$2
+    SELECT n.kind,n.status,f.file_id FROM admin_notices n JOIN admin_notice_files f ON f.notice_id=n.id
+    WHERE n.id=$1 AND n.kind IN ('academic','academic_sample') AND f.slot=$2
   `, [id, slot]);
-  if (!row || (row.status !== "published" && (await activeAccount(request, "admin"))?.role !== "admin")) {
+  if (!row || ((row.kind !== "academic" || row.status !== "published") && (await activeAccount(request, "admin"))?.role !== "admin")) {
     throw new AuthError(404, "Không tìm thấy tệp.");
   }
   sendFile(response, await readFileContent(row.file_id), { inline: slot !== "attachment" });

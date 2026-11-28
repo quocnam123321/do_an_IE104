@@ -37,6 +37,23 @@
   outline-offset: -2px;
 }
 
+.admin-notice-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.admin-notice-list-heading h2 {
+  font-size: var(--font-size-section-title);
+}
+
+.admin-notice-list-heading p {
+  color: var(--color-muted-foreground);
+  font-size: var(--font-size-secondary);
+}
+
 .admin-notice-table {
   min-inline-size: 55rem;
 }
