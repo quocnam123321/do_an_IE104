@@ -80,6 +80,8 @@ Object.assign(globalThis.ie104English ??= {}, {
   "Điều khoản và quy chế": "Terms and Policies",
   "Điều khoản sử dụng": "Terms of Use",
   "Quy chế, chính sách bảo mật": "Regulations and Privacy Policy",
+  "Quy chế học vụ": "Academic Regulations",
+  "Chính sách bảo mật": "Privacy Policy",
   "Tài nguyên UIT": "UIT Resources",
   "Khoa Khoa học và Kỹ thuật Thông tin": "Faculty of Information Science and Engineering",
   "Cổng thông tin UIT": "UIT Portal",
