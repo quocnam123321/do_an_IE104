@@ -14,6 +14,7 @@ const imageTypes = ["image/jpeg", "image/png", "image/gif", "image/webp", "image
 const imageId = /^[A-Za-z0-9_-]{1,80}$/;
 const academicId = /^TB-\d{3,}$/;
 const systemId = /^HT-\d{3,}$/;
+const lecturerDirectoryId = /^giang-vien-\d+$/;
 const maxFile = 10 * 1024 * 1024;
 const safeTags = new Set(["b", "strong", "i", "em", "u", "div", "p", "br", "ul", "ol", "li"]);
 const ignoredTags = new Set(["script", "style", "template"]);
@@ -39,8 +40,8 @@ const raw = [
 const readRows = `
   SELECT n.*, COALESCE((SELECT jsonb_object_agg(nf.slot,${fileMetadata("f")})
     FROM admin_notice_files nf JOIN files f ON f.id=nf.file_id WHERE nf.notice_id=n.id),'{}') AS slots,
-    COALESCE((SELECT jsonb_agg(jsonb_build_object('id',nr.account_id,'name',nr.name,'code',nr.code,'type',nr.role)
-      ORDER BY nr.name,nr.account_id) FROM admin_notice_recipients nr WHERE nr.notice_id=n.id),n.sample_recipients,'[]') AS recipients
+    COALESCE(n.sample_recipients,(SELECT jsonb_agg(jsonb_build_object('id',nr.account_id,'name',nr.name,'code',nr.code,'type',nr.role)
+      ORDER BY nr.name,nr.account_id) FROM admin_notice_recipients nr WHERE nr.notice_id=n.id),'[]') AS recipients
   FROM admin_notices n
 `;
 
@@ -67,20 +68,26 @@ const recipientAccounts = `
   WHERE a.role IN ('student','lecturer') AND a.status='active' AND NOT a.is_locked AND (NOT a.is_demo OR $1)
     AND ($2='both' OR a.role=$2)
 `;
-// Directory-only codes use GV1xx, apart from existing account codes.
 const directoryCode = (id) => `GV${100 + Number(id.slice("giang-vien-".length))}`;
 
-async function noticeDirectory(rows) {
-  const directory = await combineLecturerDirectory(rows.filter(({ type }) => type === "lecturer"));
+async function noticeDirectory(database, audience) {
+  const { rows } = await database.query(recipientFields + `,
+    (SELECT g.authoritative_email FROM google_identities g WHERE g.account_id=a.id) AS authoritative_email
+  ` + recipientAccounts + " ORDER BY name,a.id", [systemDemoEnabled, audience]);
+  const lecturers = rows.filter(({ type }) => type === "lecturer");
+  const directory = audience === "student" ? [] : await combineLecturerDirectory(lecturers);
   const linkedProfiles = new Map(directory.filter(({ directoryId }) => directoryId).map(profile => [profile.id, profile]));
   const recipients = rows.map(({ authoritative_email, ...account }) => {
     const profile = linkedProfiles.get(account.id);
-    return profile ? { ...account, name: profile.name, code: account.code || directoryCode(profile.directoryId) } : account;
+    if (profile) return { ...account, name: profile.name, code: account.code || directoryCode(profile.directoryId) };
+    return account.type === "student" ? { ...account, name: account.name.replace(/\s*\(mẫu\)$/i, "") } : account;
   });
-  const unlinkedLecturers = directory.filter(({ canReceive }) => !canReceive).map(({ id, name }) => ({
-    id, name, code: directoryCode(id), type: "lecturer",
-  }));
-  return { recipients, unlinkedLecturers };
+  if (systemDemoEnabled) {
+    recipients.push(...directory.filter(({ canReceive }) => !canReceive).map(({ id, name }) => ({
+      id, name, code: directoryCode(id), type: "lecturer",
+    })));
+  }
+  return recipients;
 }
 
 const changed = () => new AuthError(409, "Thông báo đã thay đổi. Hãy mở lại và thử lại.");
@@ -89,11 +96,9 @@ const revision = value => Number.isInteger(value) && value >= 0 && value < 21474
 manage.get("/", async (_request, response) => {
   const [notices, recipients] = await Promise.all([
     pool.query(readRows + " ORDER BY n.changed_at DESC,n.id"),
-    pool.query(recipientFields + `,
-      (SELECT g.authoritative_email FROM google_identities g WHERE g.account_id=a.id) AS authoritative_email
-    ` + recipientAccounts + " ORDER BY name,a.id", [systemDemoEnabled, "both"]),
+    noticeDirectory(pool, "both"),
   ]);
-  response.json({ records: notices.rows.map(noticeView), ...await noticeDirectory(recipients.rows) });
+  response.json({ records: notices.rows.map(noticeView), recipients, systemDemo: systemDemoEnabled });
 });
 
 function validateText(input, hasImage = false) {
@@ -238,24 +243,50 @@ manage.post("/system", json, async (request, response) => {
     throw new AuthError(400, "Hãy chọn đối tượng và phạm vi gửi.");
   }
   const ids = Array.isArray(input.ids) ? [...new Set(input.ids)] : [];
-  if (scope === "specific" && (!ids.length || ids.length > 1000 || ids.some(id => !isUuid(id)))) {
+  const specific = scope === "specific";
+  if (specific && (!ids.length || ids.length > 1000 || ids.some(id =>
+    !isUuid(id) && !(systemDemoEnabled && typeof id === "string" && lecturerDirectoryId.test(id))
+  ))) {
     throw new AuthError(400, "Hãy chọn ít nhất một người nhận hợp lệ.");
   }
   const row = await transaction(async client => {
-    const { rows } = await client.query(recipientFields + recipientAccounts + " AND ($3::uuid[] IS NULL OR a.id=ANY($3)) FOR SHARE OF a",
-      [systemDemoEnabled, audience, scope === "specific" ? ids : null]);
-    if (!rows.length || (scope === "specific" && rows.length !== ids.length)) {
+    let selected;
+    if (systemDemoEnabled) {
+      const directory = await noticeDirectory(client, audience);
+      const selectedIds = new Set(specific ? ids.map(id => id.toLowerCase()) : []);
+      selected = specific ? directory.filter(({ id }) => selectedIds.has(id)) : directory;
+    } else {
+      ({ rows: selected } = await client.query(
+        recipientFields + recipientAccounts + " AND ($3::uuid[] IS NULL OR a.id=ANY($3)) FOR SHARE OF a",
+        [false, audience, specific ? ids : null],
+      ));
+    }
+    if (!selected.length || (specific && selected.length !== ids.length)) {
       throw new AuthError(409, "Người nhận đã thay đổi. Hãy chọn lại người nhận.");
+    }
+
+    // In demo mode, keep the selected names in history and deliver once per role.
+    let deliveries = selected;
+    if (systemDemoEnabled) {
+      const roles = specific ? [...new Set(selected.map(({ type }) => type))] :
+        audience === "both" ? ["student", "lecturer"] : [audience];
+      ({ rows: deliveries } = await client.query(
+        recipientFields + recipientAccounts + " AND a.is_demo AND a.role=ANY($3::text[]) FOR SHARE OF a",
+        [true, audience, roles],
+      ));
+      if (deliveries.length !== roles.length) {
+        throw new AuthError(409, "Tài khoản nhận thông báo demo chưa khả dụng. Hãy thử lại.");
+      }
     }
     const id = await newId(client, "system");
     await client.query(`
-      INSERT INTO admin_notices (id,kind,name,body,type,status,audience,scope,created_by)
-      VALUES ($1,'system',$2,$3,'manual','sent',$4,$5,$6)
-    `, [id, name, body, audience, scope, response.locals.account.id]);
+      INSERT INTO admin_notices (id,kind,name,body,type,status,audience,scope,created_by,sample_recipients)
+      VALUES ($1,'system',$2,$3,'manual','sent',$4,$5,$6,$7)
+    `, [id, name, body, audience, scope, response.locals.account.id, systemDemoEnabled ? JSON.stringify(selected) : null]);
     await client.query(`
       INSERT INTO admin_notice_recipients (notice_id,account_id,name,code,role)
       SELECT $1,id,name,code,type FROM jsonb_to_recordset($2::jsonb) AS r(id uuid,name text,code text,type text)
-    `, [id, JSON.stringify(rows)]);
+    `, [id, JSON.stringify(deliveries)]);
     return (await client.query(readRows + " WHERE n.id=$1", [id])).rows[0];
   });
   response.status(201).json({ record: noticeView(row) });

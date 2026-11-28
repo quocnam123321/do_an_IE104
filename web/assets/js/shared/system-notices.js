@@ -20,7 +20,8 @@
           const notices = messages.result.flatMap((message) => {
             if (message.deleted || !message.body ||
                 (message.audience !== "both" && message.audience !== account.type) ||
-                !message.recipients?.some(({ id, type }) => id === account.id && type === account.type)) return [];
+                !(message.inboxRecipients ?? message.recipients)?.some(({ id, type }) =>
+                  id === account.id && type === account.type)) return [];
             const date = message.sentAt ?? message.date + "+07:00";
             if (!Number.isFinite(Date.parse(date))) return [];
             return [{

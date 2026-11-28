@@ -424,10 +424,6 @@
   content: "";
 }
 
-.admin-notice-recipient-directory::before {
-  border-color: var(--color-border);
-}
-
 .admin-notice-recipient-row[aria-pressed="true"]::before {
   border-color: var(--color-primary);
   background: var(--color-primary);

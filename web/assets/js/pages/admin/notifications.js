@@ -185,11 +185,9 @@
     return type === "lecturer" ? (code ?? "").replace(/^GV-(?=\d)/i, "GV") : code;
   }
 
-  function recipientIdentity(account, unlinked = false) {
+  function recipientIdentity(account) {
     const code = recipientCode(account);
-    const metadata = code ? `<span class="admin-notice-recipient-code">
-      ${localText(code)}${unlinked ? ' · <span>Chưa có tài khoản nhận</span>' : ""}
-    </span>` : "";
+    const metadata = code ? `<span class="admin-notice-recipient-code">${localText(code)}</span>` : "";
     return `<span class="admin-notice-recipient">
       <span class="admin-notice-recipient-name" translate="no">${escapeHtml(account.name)}</span>
       ${metadata}
@@ -206,7 +204,7 @@
       lecturer: "Tìm giảng viên theo tên hoặc mã",
       both: "Tìm theo tên, MSSV hoặc mã giảng viên",
     }[audience];
-    const { recipients, unavailable, unlinkedLecturers = [] } = store.eligibleRecipients(audience);
+    const { recipients, unavailable } = store.eligibleRecipients(audience);
     const available = new Set(recipients.map(({ id }) => id));
     for (const id of selected) if (!available.has(id)) selected.delete(id);
 
@@ -218,11 +216,8 @@
       `<button type="button" class="admin-notice-recipient-row" aria-pressed="${selected.has(account.id)}"
         data-recipient-id="${escapeHtml(account.id)}">${recipientIdentity(account)}</button>`
     );
-    const directoryResults = unlinkedLecturers.filter(matches).map((account) =>
-      `<div class="admin-notice-recipient-row admin-notice-recipient-directory">${recipientIdentity(account, true)}</div>`
-    );
-    pickerResults.innerHTML = !unavailable && (accountResults.length || directoryResults.length)
-      ? [...accountResults, ...directoryResults].join("")
+    pickerResults.innerHTML = !unavailable && accountResults.length
+      ? accountResults.join("")
       : `<p>${unavailable ? "Không thể đọc danh sách tài khoản. Hãy thử lại." : "Không tìm thấy người nhận phù hợp."}</p>`;
     selectedChips.innerHTML = recipients.filter(({ id }) => selected.has(id)).map((account) =>
       `<li><button type="button" data-remove-recipient="${escapeHtml(account.id)}">
@@ -249,7 +244,11 @@
     byId("admin-notice-editor-title").textContent = system ? "Tạo thông báo" : item ? "Chỉnh sửa thông báo" : "Soạn thông báo";
     byId("admin-notice-academic-fields").hidden = system;
     byId("admin-notice-system-fields").hidden = !system;
-    if (store.connected) byId("admin-notice-system-help").textContent = "Người nhận xem thông báo khi đăng nhập vào tài khoản của mình.";
+    if (store.connected) {
+      byId("admin-notice-system-help").textContent = store.systemDemo
+        ? "Thông báo xuất hiện ở chuông của tài khoản demo theo vai trò."
+        : "Người nhận xem thông báo khi đăng nhập vào tài khoản của mình.";
+    }
     fields.title.value = item?.name ?? "";
     fields.body.value = item?.body ?? "";
     fields.category.value = item?.type ?? "";

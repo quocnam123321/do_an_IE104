@@ -1,5 +1,5 @@
 (() => {
-  const { notices } = globalThis.IE104AdminSampleData;
+  const { notices, accounts: sampleAccounts } = globalThis.IE104AdminSampleData;
   const accounts = globalThis.IE104AdminAccounts;
   const { categories, openDatabase, storeName, vietnamDateTime, notifyPublicationChange } = globalThis.IE104AcademicNotices;
   const audiences = ["student", "lecturer", "both"];
@@ -8,7 +8,7 @@
   const connected = Boolean(document.querySelector('meta[name="ie104-website-db"]'));
   const remote = async (path = "", options) => (await import("../../services/website-data-api.js")).websiteData("notices/manage" + path, options);
   let recipientsFromServer;
-  let unlinkedLecturers = [];
+  let systemDemo = false;
   const failure = "Không thể lưu thông báo trên trình duyệt. Hãy thử lại.";
   const seeds = [
     ...notices.map((notice) => ({ ...notice, kind: "academic", revision: 0 })),
@@ -66,7 +66,6 @@
     if (connected) return {
       unavailable: !recipientsFromServer,
       recipients: (recipientsFromServer ?? []).filter(({ type }) => audience === "both" || type === audience),
-      unlinkedLecturers: audience === "student" ? [] : unlinkedLecturers,
     };
     const snapshot = accounts.snapshot();
     return {
@@ -186,11 +185,17 @@
         return { error: "Người nhận đã thay đổi. Hãy chọn lại người nhận.", field: "recipientSearch" };
       }
       if (!selected.length) return { error: "Hãy chọn ít nhất một người nhận hợp lệ.", field: "recipientSearch" };
+      const roles = new Set(selected.map(({ type }) => type));
+      const inboxRecipients = [...roles].map((role) => {
+        const { id } = sampleAccounts.find(({ type }) => type === role);
+        return { id, type: role };
+      });
       const now = new Date();
       return { record: {
         id: nextId(entries, "HT-"), kind: "system", name, body, type: "manual",
         audience: fields.audience, scope: fields.scope, date: currentDateTime(now), sentAt: now.toISOString(),
         recipients: selected.map(({ id, name, code, type }) => ({ id, name, code, type })),
+        inboxRecipients,
       } };
     });
   }
@@ -200,14 +205,14 @@
       if (connected) {
         const data = await remote();
         recipientsFromServer = data.recipients;
-        unlinkedLecturers = data.unlinkedLecturers ?? [];
+        systemDemo = data.systemDemo === true;
         return { records: data.records };
       }
       return { records: await transaction("readonly") };
     } catch {
       if (connected) {
         recipientsFromServer = undefined;
-        unlinkedLecturers = [];
+        systemDemo = false;
         return { records: [], unavailable: true };
       }
       return { records: seeds, unavailable: true };
@@ -217,5 +222,6 @@
   globalThis.IE104AdminNotices = {
     audiences, eligibleRecipients, snapshot, publishAcademic, deleteDraft, validateAcademic, validateImage, connected,
     withdrawAcademic, createSystem,
+    get systemDemo() { return systemDemo; },
   };
 })();

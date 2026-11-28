@@ -17,7 +17,7 @@ WITH samples (code, name) AS (
 )
 INSERT INTO accounts (id, display_name, account_code, role, status)
 SELECT md5('ie104:notice-student-sample:' || code)::uuid,
-  name || ' (mẫu)', code, 'student', 'active'
+  name, code, 'student', 'active'
 FROM samples
 ON CONFLICT DO NOTHING
 RETURNING account_code;
