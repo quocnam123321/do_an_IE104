@@ -339,6 +339,14 @@
   background: var(--color-danger-fg);
 }
 
+.admin-preview .admin-donut circle:nth-of-type(6) {
+  stroke: var(--color-neutral-fg);
+}
+
+.admin-preview .topic-status__legend > div:nth-child(6)::before {
+  background: var(--color-neutral-fg);
+}
+
 .admin-preview .admin-donut text.topic-status__percent {
   fill: var(--color-on-primary);
 }

@@ -62,8 +62,8 @@
   syncMenu(compactMenu);
   compactMenu.addEventListener("change", syncMenu);
 
-  function forTerm(items) {
-    return items.filter((item) => !term?.value || (!liveCatalog && !item.term) || item.term === term.value);
+  function forTerm(items, selectedTerm = term?.value) {
+    return items.filter((item) => !selectedTerm || (!liveCatalog && !item.term) || item.term === selectedTerm);
   }
 
   function displayDate(value) {
@@ -167,8 +167,8 @@
     return key === "date" ? displayDate(item[key]) : item[key];
   }
 
-  function roundUrl(item) {
-    return pageUrl("chi-tiet-dot-dang-ky.html", { id: item.id, term: term?.value });
+  function roundUrl(item, selectedTerm = term?.value) {
+    return pageUrl("chi-tiet-dot-dang-ky.html", { id: item.id, term: selectedTerm });
   }
 
   function recordCell(definition, item) {

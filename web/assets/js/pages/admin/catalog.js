@@ -1,12 +1,11 @@
 (() => {
-  const catalogData = globalThis.IE104AdminCatalogData;
+  const { topicStatuses, unavailableMessage, watch } = globalThis.IE104AdminCatalogData;
   const {
     academic, arrow, badge, dataTable, displayDate, escapeHtml,
     forTerm, labels, normalizeSearch, pageUrl, params, rememberTerm, term, view,
   } = globalThis.IE104Admin;
 
   const catalogFile = "de-tai-va-ho-so.html";
-  const topicStatuses = ["active", "completed", "open", "upcoming", "closed", "registered"];
   const requestStatuses = ["pending", "approved", "rejected", "withdrawn", "registered"];
   const topicTypes = ["course", "graduation", "thesis"];
   const requestTypes = { registration: "Đăng ký đề tài", proposal: "Đề xuất đề tài" };
@@ -18,10 +17,7 @@
   const backLabel = isRequest ? "Quay lại danh sách hồ sơ" : "Quay lại danh sách đề tài";
   const topicStatus = topicStatuses.includes(params.get("status")) ? params.get("status") : null;
   const warning = document.querySelector("#admin-catalog-warning");
-  const initialCatalog = document.querySelector("#ie104-admin-catalog-data");
-  let remote = initialCatalog ? JSON.parse(initialCatalog.textContent) : null;
-  let remoteError = "";
-  let state = catalogData.snapshot(remote);
+  let state;
 
   const calendar = `<svg class="admin-action-icon" aria-hidden="true" viewBox="0 0 24 24">
     <path d="M8 2v4m8-4v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/>
@@ -266,38 +262,11 @@
   }
 
   const render = params.has("id") ? showDetail(params.get("id")) : showList();
-  function refreshView() {
-    state = catalogData.snapshot(remote);
-    warning.textContent = remoteError || (remote ? "" : "Chưa tải được dữ liệu đồng bộ. Hãy tải lại trang trên website.");
+  watch((data, errorMessage) => {
+    state = data;
+    warning.textContent = errorMessage || (data ? "" : unavailableMessage);
     warning.hidden = !warning.textContent;
-    view.hidden = !remote;
-    if (remote) render();
-  }
-  refreshView();
-
-  let refreshing;
-  function refresh() {
-    if (location.protocol === "file:") return;
-    refreshing ||= (async () => {
-      try {
-        const { authConfig, authRequest } = await import("../../auth-api.js");
-        if (!await authConfig()) return;
-        remote = await authRequest("admin/catalog", { role: "admin" });
-        remoteError = "";
-      } catch (error) {
-        remoteError = error.message;
-      } finally {
-        refreshing = undefined;
-        refreshView();
-      }
-    })();
-  }
-
-  window.addEventListener("pageshow", (event) => { if (event.persisted) refresh(); });
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
-  if (typeof BroadcastChannel === "function") {
-    const channel = new BroadcastChannel("ie104-proposals");
-    channel.addEventListener("message", refresh);
-  }
-  refresh();
+    view.hidden = !data;
+    if (data) render();
+  });
 })();
