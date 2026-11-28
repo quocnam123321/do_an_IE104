@@ -9,6 +9,7 @@ import {
 } from "./auth-security.js";
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID?.trim() || "";
+const adminDemoUsername = normalizeUsername(process.env.IE104_DEMO_ADMIN_USERNAME);
 const google = new OAuth2Client(googleClientId);
 const googleCookie = "ie104_google_nonce";
 const demoRecoveryCookie = "ie104_demo_recovery";
@@ -77,6 +78,7 @@ authRouter.use(sameOrigin, express.json({ limit: "16kb" }));
 
 authRouter.get("/config", (_request, response) => response.json({
   mode: "database", googleClientId: googleClientId || null, systemDemo: systemDemoEnabled, adminDemo: adminDemoEnabled,
+  adminDemoUsername: systemDemoEnabled && validUsername(adminDemoUsername) ? adminDemoUsername : null,
 }));
 
 authRouter.post("/demo/login", authRateLimit(30), async (request, response) => {

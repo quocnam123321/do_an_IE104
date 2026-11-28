@@ -194,6 +194,21 @@ function login(config) {
     error.textContent = "";
   }
 
+  if (config.systemDemo && config.adminDemoUsername) {
+    const adminShortcut = byId("admin-demo-login");
+    const password = byId("password");
+    byId("admin-demo-username").textContent = config.adminDemoUsername;
+    byId("admin-demo-login-hint").hidden = false;
+    adminShortcut.hidden = false;
+    adminShortcut.addEventListener("click", () => {
+      if (submit.disabled) return;
+      setLinking(undefined);
+      if (username.value !== config.adminDemoUsername) password.value = "";
+      username.value = config.adminDemoUsername;
+      password.focus();
+    });
+  }
+
   retry.addEventListener("click", () => {
     if (credentialToLink) setLinking(undefined);
   });

@@ -7,6 +7,7 @@ Website giúp sinh viên và giảng viên quản lý đề tài từ lúc đăn
 
 Mở [trang đăng nhập của bản demo](https://quanlydoanvakhoaluan.onrender.com/pages/chung/dang-nhap.html).
 Trong mục **Tài khoản minh họa**, chọn **Sinh viên** hoặc **Giảng viên** để vào thẳng trang tổng quan. Dữ liệu của bản demo được dùng chung.
+Thành viên nhóm học phần chọn **Quản trị viên** để điền sẵn `quantrivien`, rồi nhập mật khẩu được chia sẻ trong nhóm.
 
 | Vai trò | Cách sử dụng |
 | --- | --- |
@@ -51,6 +52,8 @@ npm.cmd run start:demo
 Mở [website trên máy](http://localhost:3000). Có thể kiểm tra kết nối DB ở `/api/health`.
 
 Để thử vai trò quản trị viên trong bản demo local, đặt `IE104_DEMO_ADMIN=1` trong `server/.env`, chạy migration và khởi động lại bằng `npm.cmd run start:demo`. Dùng tùy chọn này với cơ sở dữ liệu minh họa dành riêng cho thử nghiệm.
+
+`IE104_DEMO_ADMIN_USERNAME` trong cấu hình `start:demo` là tên tài khoản quản trị đã có dùng cho nút điền sẵn. Đặt `IE104_DEMO_ADMIN_USERNAME=` trong `server/.env` để ẩn nút nếu cơ sở dữ liệu trên máy chưa có tài khoản này.
 
 Trên Render, để trống **Root Directory** và cấu hình `DATABASE_URL`, `APP_ORIGIN` cho Web Service. Dùng `npm --prefix server ci && npm --prefix server run db:migrate` khi build và `npm --prefix server run start:demo` khi khởi động.
 

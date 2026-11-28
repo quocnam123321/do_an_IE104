@@ -30,6 +30,12 @@
   font-size: var(--font-size-secondary);
 }
 
+.database-demo-login .database-demo-login__password-hint {
+  margin-block: .5rem 0;
+  color: var(--color-muted-foreground);
+  font-size: var(--font-size-secondary);
+}
+
 .database-auth-page {
   width: min(calc(100% - 2 * var(--page-gutter, 1rem)), 35rem);
   margin: 0 auto;

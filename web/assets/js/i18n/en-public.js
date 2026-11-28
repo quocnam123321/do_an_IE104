@@ -3,6 +3,7 @@ Object.assign(globalThis.ie104English ??= {}, {
   "Quản trị viên": "Administrator",
   "Tài khoản minh họa": "Demo accounts",
   "Dữ liệu minh họa được dùng chung.": "Demo data is shared.",
+  "Dùng mật khẩu được chia sẻ trong nhóm học phần.": "Use the password shared with your course group.",
   "Tài khoản quản trị minh họa chưa được bật.": "The demo administrator account is disabled.",
   "Tài khoản minh họa chưa khả dụng.": "The demo account is currently unavailable.",
   "Tổng quan quản trị": "Admin overview",
