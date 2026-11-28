@@ -589,6 +589,7 @@ Object.assign(globalThis.ie104English ??= {}, {
   "Hiện mật khẩu": "Show password",
   "Quên mật khẩu?": "Forgot password?",
   "Đăng nhập bằng Google": "Sign in with Google",
+  "Email này đã có tài khoản IE104. Hãy dùng cách đăng nhập đã thiết lập cho tài khoản đó.": "An IE104 account already uses this email. Sign in using the method already set up for that account.",
   "Mở trang qua máy chủ IE104 để đăng nhập bằng Google.": "Open this page through the IE104 server to sign in with Google.",
   "Mở trang qua máy chủ IE104 để đăng nhập bằng email.": "Open this page through the IE104 server to sign in with email.",
   "Quay lại Hướng nghiên cứu": "Back to Research areas",

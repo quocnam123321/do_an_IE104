@@ -63,17 +63,22 @@ function preserveInvitation(link) {
 }
 
 async function showGoogle(config, onCredential, text = "continue_with") {
+  const container = byId("database-google");
   const host = byId("database-google-button");
   const error = byId("database-google-error");
   const retry = byId("database-google-retry");
-  byId("database-google").hidden = false;
+  const formButton = container.classList.contains("database-google--form");
+  let buttonObserver;
+  container.hidden = false;
   if (!config.googleClientId) {
     byId("database-google-hint").textContent = "Đăng nhập Google chưa được cấu hình trên máy chủ này.";
     return;
   }
 
   async function prepare() {
+    buttonObserver?.disconnect();
     host.replaceChildren();
+    host.setAttribute("aria-busy", "true");
     retry.hidden = true;
     googleScript ??= loadScript("https://accounts.google.com/gsi/client").catch((failure) => {
       googleScript = undefined;
@@ -88,6 +93,7 @@ async function showGoogle(config, onCredential, text = "continue_with") {
         client_id: config.googleClientId,
         nonce,
         callback: async ({ credential }) => {
+          buttonObserver?.disconnect();
           error.textContent = "";
           host.replaceChildren();
           try {
@@ -98,13 +104,31 @@ async function showGoogle(config, onCredential, text = "continue_with") {
           }
         },
       });
-      google.accounts.id.renderButton(host, {
-        type: "standard", theme: "outline", size: "large", text,
-        width: Math.min(host.clientWidth || 240, 320), locale: "vi",
-      });
+      let lastWidth;
+      function renderButton() {
+        const available = host.clientWidth || 240;
+        // Google limits the rendered width to 400px. Scale the control uniformly for the form.
+        const width = formButton ? Math.min(Math.floor(available / 1.1), 400) : Math.min(available, 320);
+        if (formButton) host.style.setProperty("--google-button-scale", available / width);
+        if (width === lastWidth) return;
+        lastWidth = width;
+        host.replaceChildren();
+        google.accounts.id.renderButton(host, {
+          type: "standard", theme: "outline", shape: "rectangular", size: "large", text,
+          logo_alignment: formButton ? "center" : "left", width: String(width),
+          locale: document.documentElement.lang || "vi",
+        });
+      }
+      renderButton();
+      if (formButton) {
+        buttonObserver = new ResizeObserver(renderButton);
+        buttonObserver.observe(host);
+      }
     } catch (failure) {
       error.textContent = failure.message;
       retry.hidden = false;
+    } finally {
+      host.removeAttribute("aria-busy");
     }
   }
 

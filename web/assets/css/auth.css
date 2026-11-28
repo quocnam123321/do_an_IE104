@@ -380,15 +380,6 @@
   margin: 0;
 }
 
-.signup-panel :is(.database-google, .database-google__button) {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.signup-panel .database-google__button > *,
-.signup-panel .database-google__button iframe {
-  max-inline-size: 100%;
-}
-
 .signup-panel .form-result {
   color: var(--color-success-fg);
   background: var(--color-success-bg);
@@ -946,7 +937,7 @@
   text-align: center;
 }
 
-.common-page .login-alternative :is(.login-alternative__divider, .login-alternative__hint) {
+.common-page :is(.login-alternative, .database-google--form) :is(.login-alternative__divider, .login-alternative__hint) {
   margin: 0;
   color: var(--color-muted-foreground);
   font-size: var(--font-small);

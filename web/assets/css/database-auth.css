@@ -96,6 +96,29 @@
   justify-items: center;
 }
 
+.database-google--form {
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+  text-align: center;
+}
+
+.database-google--form .login-alternative__divider {
+  justify-self: stretch;
+}
+
+.database-google--form .database-google__button {
+  width: min(100%, 30rem);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.database-google--form .database-google__button > * {
+  zoom: var(--google-button-scale, 1);
+}
+
+.database-google--form .database-google__button[aria-busy="true"] {
+  min-height: 2.75rem;
+}
+
 .database-google__hint:empty,
 #admin-status:empty {
   display: none;

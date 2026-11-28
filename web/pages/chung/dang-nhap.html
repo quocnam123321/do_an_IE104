@@ -17,14 +17,14 @@
     <link rel="stylesheet" href="../../assets/css/base.css?v=20261123-language" />
     <link rel="stylesheet" href="../../assets/css/components.css?v=20261125-account-menu-2" />
     <link rel="stylesheet" href="../../assets/css/common.css?v=20261111-heading-sync-1" />
-    <link rel="stylesheet" href="../../assets/css/auth.css?v=20261124-login-toolbar" />
+    <link rel="stylesheet" href="../../assets/css/auth.css?v=20261129-google-button" />
     <script src="../../assets/js/password-toggle.js" defer></script>
     <script src="../../assets/js/supervision-entry.js?v=20261123-language" defer></script>
     <script src="../../assets/js/supervision-login.js?v=20261122-shared-login" defer></script>
     <script src="../../assets/js/services/account-password.js?v=20261128-default-password" defer></script>
-    <link rel="stylesheet" href="../../assets/css/database-auth.css?v=20261128-demo-admin" />
+    <link rel="stylesheet" href="../../assets/css/database-auth.css?v=20261129-google-button" />
     <script defer src="../../assets/js/auth-file-fallback.js" data-scripts="demo-login.js?v=20261128-express"></script>
-    <script type="module" src="../../assets/js/auth-pages.js?v=20261128-express"></script>
+    <script type="module" src="../../assets/js/auth-pages.js?v=20261129-google-button"></script>
   </head>
   <body id="page-top" tabindex="-1" class="common-page">
     <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
@@ -449,12 +449,13 @@
               <p class="login-alternative__hint" id="login-google-hint" role="status">Mở trang qua máy chủ IE104 để đăng nhập bằng Google.</p>
               <p id="login-google-error" class="form-error login-error" role="alert"></p>
             </div>
-            <div class="database-google" id="database-google" hidden>
-            <div class="database-google__button" id="database-google-button"></div>
-            <p class="database-google__hint" id="database-google-hint" role="status"></p>
-            <p class="form-error" id="database-google-error" role="alert"></p>
-            <button id="database-google-retry" type="button" hidden>Thử lại với Google</button>
-          </div>
+            <div class="database-google database-google--form" id="database-google" role="group" aria-label="Đăng nhập bằng Google" hidden>
+              <p class="login-alternative__divider">hoặc</p>
+              <div class="database-google__button" id="database-google-button"></div>
+              <p class="database-google__hint" id="database-google-hint" role="status"></p>
+              <p class="form-error" id="database-google-error" role="alert"></p>
+              <button id="database-google-retry" type="button" hidden>Thử lại với Google</button>
+            </div>
             <p class="database-auth-links" id="database-login-links" hidden>
               Chưa có tài khoản? <a href="dang-ky.html" id="database-signup-link">Tạo tài khoản</a>
             </p>

@@ -258,32 +258,46 @@ async function googleProfile(request, response) {
 
 authRouter.post("/google", authRateLimit(30), async (request, response) => {
   const profile = await googleProfile(request, response);
+  const selectedRole = request.body?.role;
+  const verifiedEmail = authoritativeEmail(profile);
 
-  const result = await pool.query(`
-    SELECT accounts.* FROM google_identities
-    JOIN accounts ON accounts.id = google_identities.account_id
-    WHERE google_sub = $1
-  `, [profile.sub]);
-  const existing = result.rows[0];
+  const { account, created } = await transaction(async (client) => {
+    // Serialize concurrent first sign-ins for the same Google identity.
+    await client.query("SELECT pg_advisory_xact_lock(hashtextextended($1, 104))", ["google-login:" + profile.sub]);
+    const { rows: [existing] } = await client.query(`
+      SELECT accounts.* FROM google_identities
+      JOIN accounts ON accounts.id = google_identities.account_id
+      WHERE google_sub = $1
+    `, [profile.sub]);
 
-  if (existing) {
-    if (request.body?.role && request.body.role !== existing.role) {
-      throw new AuthError(409, "Tài khoản Google đã được đăng ký với vai trò khác. Hãy đăng nhập để tiếp tục.");
+    if (existing) {
+      if (selectedRole && selectedRole !== existing.role) {
+        throw new AuthError(409, "Tài khoản Google đã được đăng ký với vai trò khác. Hãy đăng nhập để tiếp tục.");
+      }
+      rejectInactive(existing);
+      await client.query(`
+        UPDATE google_identities SET authoritative_email = $2
+        WHERE google_sub = $1 AND authoritative_email IS DISTINCT FROM $2
+      `, [profile.sub, verifiedEmail]);
+      return { account: existing, created: false };
     }
-    rejectInactive(existing);
-    await pool.query(`
-      UPDATE google_identities SET authoritative_email = $2
-      WHERE google_sub = $1 AND authoritative_email IS DISTINCT FROM $2
-    `, [profile.sub, authoritativeEmail(profile)]);
-    await startSession(request, response, existing);
-    return response.json({ account: publicAccount(existing) });
-  }
 
-  if (!request.body?.role) throw new AuthError(404, "Tài khoản Google chưa được đăng ký. Hãy mở trang Đăng ký.");
+    const firstSignIn = selectedRole === undefined;
+    const role = firstSignIn ? "student" : roleForSignup(selectedRole);
+    if (firstSignIn) {
+      const email = profile.email.trim().toLowerCase();
+      await client.query("SELECT pg_advisory_xact_lock(hashtextextended($1, 104))", ["google-login-email:" + email]);
+      const match = await client.query(`
+        SELECT 1 FROM accounts WHERE lower(btrim(email)) = $1
+        UNION ALL SELECT 1 FROM google_identities WHERE authoritative_email = $1
+        LIMIT 1
+      `, [email]);
+      if (match.rowCount) {
+        throw new AuthError(409, "Email này đã có tài khoản IE104. Hãy dùng cách đăng nhập đã thiết lập cho tài khoản đó.");
+      }
+    }
 
-  const role = roleForSignup(request.body.role);
-  const account = await transaction(async (client) => {
-    const inserted = await client.query(`
+    const { rows: [account] } = await client.query(`
       INSERT INTO accounts (email, role, status)
       VALUES ($1, $2, 'active')
       RETURNING *
@@ -292,16 +306,16 @@ authRouter.post("/google", authRateLimit(30), async (request, response) => {
     try {
       await client.query(`
         INSERT INTO google_identities (google_sub, account_id, authoritative_email) VALUES ($1, $2, $3)
-      `, [profile.sub, inserted.rows[0].id, authoritativeEmail(profile)]);
+      `, [profile.sub, account.id, verifiedEmail]);
     } catch (error) {
       if (error.code === "23505") throw new AuthError(409, "Tài khoản Google đã được đăng ký. Hãy thử đăng nhập.");
       throw error;
     }
-    return inserted.rows[0];
+    return { account, created: true };
   });
 
   await startSession(request, response, account);
-  response.status(201).json({ account: publicAccount(account) });
+  response.status(created ? 201 : 200).json({ account: publicAccount(account) });
 });
 
 authRouter.post("/google/link", authRateLimit(30), requiredRole(), async (request, response) => {
