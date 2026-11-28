@@ -17,19 +17,20 @@ const milestones = info => [
 ].map(value => typeof value === "string" && value.includes("T") && Number.isFinite(Date.parse(value)) ?
   vietnamMinute(value) : value);
 
-let demoCatalog;
-async function readDemoCatalog() {
-  const data = await loadCatalog();
+let catalogReferences;
+async function readCatalogReferences() {
+  const data = systemDemoEnabled ? await loadCatalog() : {};
   const context = createContext({ IE104: { data } });
   context.window = context;
   for (const path of ["shared/topic-identity.js", "services/lecturer-topic-service.js"]) {
     const url = new URL("../../web/assets/js/" + path, import.meta.url);
     runInContext(await readFile(url, "utf8"), context, { filename: url.pathname });
   }
-  const { isListedInCreatedTab } = context.IE104.services.lecturerTopics;
+  const { isListedInCreatedTab, supervisedParticipants } = context.IE104.services.lecturerTopics;
   return {
-    projects: new Map(data.myTopics.map(topic => [topic.id, topic])),
-    topics: data.lecturerTopics.filter(topic => topic.kind === "created" &&
+    supervisedParticipants,
+    projects: new Map((data.myTopics ?? []).map(topic => [topic.id, topic])),
+    topics: (data.lecturerTopics ?? []).filter(topic => topic.kind === "created" &&
       Object.values(types).includes(topic.topicType) && isListedInCreatedTab(topic)),
   };
 }
@@ -42,7 +43,7 @@ function topicStatus(stored, registered, starts, ends, now) {
 
 export async function readAdminCatalog() {
   const mode = [systemDemoEnabled];
-  const [projects, proposals, registrations, topics, demo] = await Promise.all([
+  const [projects, proposals, registrations, topics, references] = await Promise.all([
     pool.query(`
       SELECT * FROM public.ie104_admin_catalog_projects
       WHERE is_demo = $1 ORDER BY created_at DESC, id
@@ -61,7 +62,7 @@ export async function readAdminCatalog() {
       SELECT * FROM public.ie104_admin_catalog_topics
       WHERE is_demo = $1 ORDER BY code
     `, mode),
-    systemDemoEnabled ? (demoCatalog ??= readDemoCatalog()) : null,
+    catalogReferences ??= readCatalogReferences(),
   ]);
   const now = Date.now();
   const topicRows = topics.rows.map(row => {
@@ -75,9 +76,9 @@ export async function readAdminCatalog() {
       course: row.content.courseLabel, dates: milestones(row.content),
     };
   });
-  if (demo) {
+  if (references.topics.length) {
     const databaseIds = new Set(topics.rows.flatMap(row => [row.code, row.content.legacyCatalogId]));
-    for (const topic of demo.topics) {
+    for (const topic of references.topics) {
       const code = topic.displayId || topic.id;
       if (databaseIds.has(topic.id) || databaseIds.has(code)) continue;
       topicRows.push({
@@ -91,20 +92,24 @@ export async function readAdminCatalog() {
   }
 
   const projectsView = projects.rows.map(row => {
-    const sample = demo?.projects.get(row.demo_catalog_id);
+    const sample = references.projects.get(row.demo_catalog_id);
     const info = row.topic_snapshot ?? row.content ?? { ...sample, ...row.demo_team_snapshot };
+    const name = row.title ?? info.title ?? unknown;
+    const groupName = row.group_name || info.groupName;
+    const participants = references.supervisedParticipants({
+      ...info, groupName, title: name, source: row.topic_code ? "approved-proposal" : info.source,
+    }, row.members);
     return {
       id: row.topic_code ?? row.registered_topic_code ?? row.demo_catalog_id ?? row.id,
       code: sample?.displayId ?? row.topic_code ?? row.registered_topic_code,
-      name: row.title ?? info.title ?? unknown,
+      name,
       type: types[info.topicType] ?? info.topicType ?? types[row.type],
       lecturer: info.supervisor?.name ?? info.supervisorProfile?.name ?? info.lecturer ?? row.lecturer ?? unknown,
       course: info.courseLabel ?? proposalConfiguration.catalog.types[row.type]?.courses[row.course_id] ?? row.course_id,
       term: academicTermId(row.academic_year ?? info.academicYear, row.semester ?? info.semester),
       roundId: row.proposal_round_id ?? row.registration_round_id,
       status: row.status === "hoan-thanh" ? "completed" : "active",
-      memberDetails: row.members, groupName: row.group_name || info.groupName,
-      group: row.members.length > 1 ? (row.group_name || info.groupName || "Nhóm thực hiện") : null,
+      memberDetails: row.members, groupName, group: participants.isGroup ? participants.label : null,
       dates: milestones(info), completedOn: info.completedOn ?? info.completedAt,
       publishedOn: row.published_on,
     };
