@@ -7,6 +7,5 @@
 }
 .progress-completion-notice svg { flex: none; }
 .active-topic-page .progress-form-error { color: var(--color-danger-fg); font-size: var(--font-size-secondary); overflow-wrap: anywhere; }
-.active-topic-page #tien-do :is(.task-card__content, .progress-update-card__content) { overflow-wrap: anywhere; }
-.active-topic-page #tien-do .progress-update-card__content p { white-space: pre-wrap; }
+.active-topic-page #tien-do .task-card__content { overflow-wrap: anywhere; }
 .active-topic-page #tien-do .task-popover { max-height: calc(100svh - 2rem); overflow-y: auto; }

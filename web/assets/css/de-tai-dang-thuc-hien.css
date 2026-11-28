@@ -13,7 +13,7 @@
 .student-detail-panel .page-content, .project-overview-layout__main, .project-overview-layout__sidebar { display: grid; gap: var(--space-4); }
 .active-topic-page h2:where(:not(.success-dialog h2)) { font-size: 1.125rem; font-weight: 600; }
 .active-topic-page h3 { font-size: var(--font-size-secondary); font-weight: 600; }
-.project-summary, .project-overview-layout__main > section, .project-overview-layout__sidebar > section, .project-progress, .task-list-section, .update-history-section, .required-submissions-section, .submission-history-section, .evaluation-summary, .evaluation-details, .lecturer-feedback, .evaluation-attachments { min-width: 0; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-surface); background: var(--color-surface); }
+.project-summary, .project-overview-layout__main > section, .project-overview-layout__sidebar > section, .project-progress, .task-list-section, .required-submissions-section, .submission-history-section, .evaluation-summary, .evaluation-details, .lecturer-feedback, .evaluation-attachments { min-width: 0; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-surface); background: var(--color-surface); }
 .active-topic-page section:not(:where(.topic-overview-card)) > h2, .active-topic-page .section-header, .evaluation-section__header { margin-bottom: var(--space-3); }
 .project-summary { display: grid; grid-template-columns: 11rem minmax(0,1fr); align-items: center; gap: var(--space-6); }
 .project-summary__image { width: 100%; aspect-ratio: 1; padding: var(--space-3); border-radius: var(--radius-control); background: var(--color-info-bg); }
@@ -31,7 +31,7 @@
 .project-overview-layout__main { align-self: stretch; grid-template-rows: repeat(3,minmax(9rem,1fr)); }
 .active-topic-page .breadcrumb__separator { display: none; }
 .section-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-3); }
-.pending-invitations__list, .task-list, .update-history, .required-submissions-list, .submission-history-list { padding: 0; margin: 0; list-style: none; }
+.pending-invitations__list, .task-list, .required-submissions-list, .submission-history-list { padding: 0; margin: 0; list-style: none; }
 .pending-invitations { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
 .pending-invitation { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: var(--space-2); padding: var(--space-3); margin-top: var(--space-2); border: 1px dashed var(--color-border); border-radius: var(--radius-control); }
 .pending-invitation__meta { font-size: .75rem; color: var(--color-muted-foreground); grid-row: 2; display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
@@ -44,13 +44,12 @@
 .progress-stat-item, .evaluation-summary__card { padding: var(--space-3); border-radius: var(--radius-control); background: var(--color-neutral-bg); text-align: center; font-size: var(--font-size-secondary); }
 .progress-stat-item dd { margin: var(--space-1) 0 0; font-size: 1.5rem; font-weight: 600; }
 .task-list, .required-submissions-list, .submission-history-list { display: grid; grid-auto-rows: minmax(8rem,auto); gap: var(--space-3); max-height: calc(24rem + 2 * var(--space-3)); padding-right: var(--space-2); overflow-y: auto; scrollbar-gutter: stable; }
-.progress-update-card, .required-submission-card, .submission-history-card { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 8rem; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-control); font-size: var(--font-size-secondary); }
-.task-card__content, .progress-update-card__content, .required-submission-card__content, .submission-history-card__content { min-width: 0; }
-.progress-update-card p, .required-submission-card p, .submission-history-card p { margin-top: var(--space-1); color: var(--color-muted-foreground); }
+.required-submission-card, .submission-history-card { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 8rem; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-control); font-size: var(--font-size-secondary); }
+.task-card__content, .required-submission-card__content, .submission-history-card__content { min-width: 0; }
+.required-submission-card p, .submission-history-card p { margin-top: var(--space-1); color: var(--color-muted-foreground); }
 .task-card__actions, .required-submission-card__actions, .submission-history-card__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.progress-update-card__summary, .required-submission-card__summary, .submission-history-card__summary { flex: 0 0 auto; display: grid; gap: var(--space-2); text-align: right; }
-.update-history { display: grid; gap: var(--space-3); }
-.progress-update-card__status, .required-submission-card__status, .submission-history-card__status { padding: var(--space-1) var(--space-3); border-radius: .25rem; background: var(--color-info-bg); color: var(--color-info-fg) !important; text-align: center; font-size: .75rem; }
+.required-submission-card__summary, .submission-history-card__summary { flex: 0 0 auto; display: grid; gap: var(--space-2); text-align: right; }
+.required-submission-card__status, .submission-history-card__status { padding: var(--space-1) var(--space-3); border-radius: .25rem; background: var(--color-info-bg); color: var(--color-info-fg) !important; text-align: center; font-size: .75rem; }
 .submissions-pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); font-size: .75rem; color: var(--color-muted-foreground); }
 .submissions-pagination .pagination__list > li > span { display: grid; place-items: center; min-width: var(--control-min-height); min-height: var(--control-min-height); padding: var(--space-2); border-radius: var(--radius-control); background: var(--color-primary); color: var(--color-on-primary); font-weight: 600; }
 .active-topic-page .evaluation-details__table caption { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
@@ -96,8 +95,8 @@
  .project-summary { grid-template-columns: minmax(0,1fr); }
  .project-summary__image { width: min(100%,11rem); }
  .project-summary__meta { grid-template-columns: minmax(0,1fr); }
- .progress-update-card, .required-submission-card, .submission-history-card { align-items: stretch; flex-direction: column; }
- .progress-update-card__summary, .required-submission-card__summary, .submission-history-card__summary { text-align: left; }
+ .required-submission-card, .submission-history-card { align-items: stretch; flex-direction: column; }
+ .required-submission-card__summary, .submission-history-card__summary { text-align: left; }
  .task-list, .required-submissions-list, .submission-history-list { max-height: 75svh; grid-auto-rows: auto; }
  .progress-stats { gap: var(--space-2); }
  .progress-stat-item { padding: var(--space-2); font-size: .75rem; }

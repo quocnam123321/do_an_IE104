@@ -10,14 +10,11 @@
     : null;
   const overview = panel.querySelector('.progress-overview');
   const list = panel.querySelector('.task-list');
-  const history = panel.querySelector('.update-history');
-  const historyTemplate = history.firstElementChild.cloneNode(true);
   const addButton = panel.querySelector('.btn-add-task');
   const mode = panel.querySelector('.student-task-mode');
   const modeIcon = mode.querySelector('svg');
   const modeText = mode.querySelector('span');
   const databaseProject = service.usesDatabase(projectId);
-  panel.querySelector('.update-history-section').hidden = !databaseProject;
   const notice = panel.querySelector('[data-progress-notice]');
   const completionNotice = panel.querySelector('#progress-completion-notice');
   const detailDialog = panel.querySelector('#task-detail-dialog');
@@ -244,20 +241,6 @@
         if (!matching.length) tasks.append(element('li', 'task-column__empty', 'Chưa có công việc.'));
         tasks.scrollTop = scrollTop;
       });
-      history.replaceChildren(...state.history.map((entry, index) => {
-        const item = historyTemplate.cloneNode(true);
-        const title = item.querySelector('h3');
-        title.id = `progress-record-${index}-title`;
-        title.textContent = entry.taskTitle;
-        item.querySelector('article').setAttribute('aria-labelledby', title.id);
-        const paragraphs = item.querySelectorAll('.progress-update-card__content p');
-        paragraphs[0].textContent = `Ngày cập nhật: ${new Date(entry.createdAt).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })} - ${entry.actorName}`;
-        paragraphs[1].textContent = `Nội dung đã làm: ${entry.content}`;
-        item.querySelector('.progress-update-card__status').textContent = labels[entry.status];
-        item.querySelector('.progress-update-card__summary p:last-child').textContent = `Mức hoàn thành: ${entry.percent}%`;
-        return item;
-      }));
-      if (!state.history.length) { const empty = document.createElement('li'); empty.textContent = 'Chưa có cập nhật tiến độ.'; history.append(empty); }
       Object.values(dialogs).forEach(dialog => { dialog.querySelector('[type="submit"]').disabled = !permissions.manage; });
       syncSelection();
       return true;
