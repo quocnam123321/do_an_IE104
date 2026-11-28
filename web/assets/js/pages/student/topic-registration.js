@@ -2,6 +2,14 @@
   const app = globalThis.IE104;
   if (!document.body.classList.contains('student-topic-registration-page') || !app?.ui?.initTopicList || !app.data?.openTopics) return;
 
+  const timeZone = 'Asia/Ho_Chi_Minh';
+  const dateFormat = new Intl.DateTimeFormat('vi-VN', {
+    day: '2-digit', month: '2-digit', year: 'numeric', timeZone,
+  });
+  const timeFormat = new Intl.DateTimeFormat('vi-VN', {
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone,
+  });
+
   function createCard(topic, index, cardTemplate) {
     const item = cardTemplate.cloneNode(true);
     const article = item.querySelector('.topic-card');
@@ -16,7 +24,13 @@
     const displayId = app.services.studentTopicCodes.get(topic);
     values[0].textContent = displayId || 'Chưa có mã đề tài';
     values[1].textContent = app.ui.studentCourseLabel(topic);
-    values[2].textContent = `Học kỳ ${topic.semester === 'he' ? 'hè' : topic.semester}`;
+    const deadline = Date.parse(topic.registration?.deadline);
+    if (Number.isFinite(deadline)) {
+      const time = document.createElement('time');
+      time.dateTime = new Date(deadline).toISOString();
+      time.textContent = `${dateFormat.format(deadline)} · ${timeFormat.format(deadline)}`;
+      item.querySelector('[data-registration-deadline]').replaceChildren(time);
+    }
     values[3].textContent = topic.lecturer;
     link.setAttribute('href', topic.detailUrl);
     link.setAttribute('aria-label', `Xem chi tiết ${topic.title}`);
