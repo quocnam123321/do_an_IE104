@@ -108,6 +108,7 @@ for (const [folder, role] of roleFolders) {
 
 app.get("/", (_request, response) => response.redirect(302, "/pages/chung/gioi-thieu.html"));
 app.get("/index.html", (_request, response) => response.sendFile(webPath("index.html")));
+app.get("/google065d2c729b83d45d.html", (_request, response) => response.sendFile(webPath("google065d2c729b83d45d.html")));
 for (const [from, to] of Object.entries(notificationRedirects)) {
   app.get(from, (_request, response) => response.redirect(301, to));
 }
