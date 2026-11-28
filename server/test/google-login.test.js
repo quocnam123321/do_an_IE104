@@ -9,7 +9,7 @@ import pg from "pg";
 
 const integration = process.env.IE104_TEST_GOOGLE_LOGIN_DB === "1";
 
-test("Google sign-in creates one student account and keeps existing permissions", { skip: !integration }, async (t) => {
+test("Google sign-in creates accounts or joins verified Gmail to the correct existing account", { skip: !integration }, async (t) => {
   const database = new URL(process.env.DATABASE_URL);
   assert.ok(["localhost", "127.0.0.1", "[::1]"].includes(database.hostname), "Use a local test database");
   const setup = new pg.Client({ connectionString: database.href });
@@ -89,12 +89,57 @@ test("Google sign-in creates one student account and keeps existing permissions"
     assert.equal(missingEmailAccount.rowCount, 0);
 
     const password = "Test-existing-account-2026";
+    const gmailRegistration = await post("register", {
+      username: "gmail-lecturer", email: "Gmail-Lecturer@Gmail.com", password, role: "lecturer",
+    });
+    assert.equal(gmailRegistration.status, 201);
+    const gmailAccount = (await gmailRegistration.json()).account;
+    const gmail = { sub: "gmail-lecturer-sub", email: "gmail-lecturer@gmail.com" };
+    const unverifiedExisting = await prepare({ ...gmail, email_verified: false });
+    assert.equal((await unverifiedExisting()).status, 401);
+    const accidentalSignup = await prepare(gmail, { role: "student" });
+    assert.equal((await accidentalSignup()).status, 409);
+    assert.equal((await setup.query("SELECT 1 FROM google_identities WHERE account_id = $1", [gmailAccount.id])).rowCount, 0);
+
+    const firstGmail = await prepare(gmail);
+    const simultaneousGmail = await prepare(gmail);
+    const gmailResponses = await Promise.all([firstGmail(), simultaneousGmail()]);
+    for (const response of gmailResponses) {
+      assert.equal(response.status, 200);
+      const { account: signedIn } = await response.json();
+      assert.equal(signedIn.id, gmailAccount.id);
+      assert.equal(signedIn.role, "lecturer");
+      assert.equal(signedIn.username, "gmail-lecturer");
+    }
+    const gmailCookie = gmailResponses[0].headers.getSetCookie().find(header => header.startsWith("ie104_session=")).split(";")[0];
+    const gmailSession = await fetch(endpoint + "session", { headers: { Cookie: gmailCookie } });
+    assert.equal((await gmailSession.json()).account.googleLinked, true);
+    assert.equal((await post("logout", {}, gmailCookie)).status, 204);
+    const repeatGmail = await (await prepare(gmail))();
+    assert.equal(repeatGmail.status, 200);
+    assert.equal((await repeatGmail.json()).account.id, gmailAccount.id);
+    const occupiedEmail = await prepare({ ...gmail, sub: "different-subject" });
+    assert.equal((await occupiedEmail()).status, 409);
+    assert.equal((await setup.query("SELECT 1 FROM accounts WHERE lower(email) = $1", [gmail.email])).rowCount, 1);
+
+    const restrictedRegistration = await post("register", {
+      username: "restricted-login", email: "restricted@gmail.com", password, role: "student",
+    });
+    assert.equal(restrictedRegistration.status, 201);
+    const restrictedAccount = (await restrictedRegistration.json()).account;
+    const restrictedGoogle = { sub: "restricted-sub", email: "restricted@gmail.com" };
+    await setup.query("UPDATE accounts SET is_locked = true WHERE id = $1", [restrictedAccount.id]);
+    assert.equal((await (await prepare(restrictedGoogle))()).status, 403);
+    await setup.query("UPDATE accounts SET is_locked = false, role = 'admin' WHERE id = $1", [restrictedAccount.id]);
+    assert.equal((await (await prepare(restrictedGoogle))()).status, 409);
+    assert.equal((await setup.query("SELECT 1 FROM google_identities WHERE account_id = $1", [restrictedAccount.id])).rowCount, 0);
+
     const registered = await post("register", {
-      username: "existing", email: "Existing@Gmail.com", password, role: "lecturer",
+      username: "existing", email: "Existing@example.com", password, role: "lecturer",
     });
     assert.equal(registered.status, 201);
     const manual = (await registered.json()).account;
-    const matchingGoogle = { sub: "existing-lecturer", email: "existing@gmail.com" };
+    const matchingGoogle = { sub: "existing-lecturer", email: "existing@example.com" };
     const collision = await prepare(matchingGoogle);
     const interrupted = await collision();
     assert.equal(interrupted.status, 409);
@@ -121,7 +166,7 @@ test("Google sign-in creates one student account and keeps existing permissions"
     const passwordLogin = await post("login", { username: "existing", password });
     assert.equal(passwordLogin.status, 200);
     assert.equal((await passwordLogin.json()).account.id, manual.id);
-    const duplicates = await setup.query("SELECT 1 FROM accounts WHERE lower(email) = $1", ["existing@gmail.com"]);
+    const duplicates = await setup.query("SELECT 1 FROM accounts WHERE lower(email) = $1", [matchingGoogle.email]);
     assert.equal(duplicates.rowCount, 1);
 
     const sessionOwner = await post("register", {

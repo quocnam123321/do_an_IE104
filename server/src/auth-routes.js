@@ -296,12 +296,29 @@ authRouter.post("/google", authRateLimit(30), async (request, response) => {
     const role = selectedRole === undefined ? "student" : roleForSignup(selectedRole);
     const email = profile.email.trim().toLowerCase();
     await client.query("SELECT pg_advisory_xact_lock(hashtextextended($1, 104))", ["google-login-email:" + email]);
-    const match = await client.query(`
-        SELECT 1 FROM accounts WHERE lower(btrim(email)) = $1
-        UNION ALL SELECT 1 FROM google_identities WHERE authoritative_email = $1
-        LIMIT 1
+    const { rows: matches } = await client.query(`
+      SELECT accounts.*,
+        EXISTS (SELECT 1 FROM google_identities WHERE account_id = accounts.id) AS google_linked
+      FROM accounts
+      WHERE id IN (
+        SELECT id FROM accounts WHERE lower(btrim(email)) = $1
+        UNION ALL SELECT account_id FROM google_identities WHERE authoritative_email = $1
+      )
+      ORDER BY id
+      LIMIT 2
+      FOR UPDATE
     `, [email]);
-    if (match.rowCount) {
+    const [match] = matches;
+    if (match) {
+      // Google is authoritative for Gmail. Bind the subject once to an unambiguous password account.
+      if (selectedRole === undefined && verifiedEmail?.endsWith("@gmail.com") && matches.length === 1 &&
+        normalizeUsername(match.email) === verifiedEmail && !match.google_linked &&
+        !match.is_demo && match.role !== "admin" && match.password_hash) {
+        rejectInactive(match);
+        await linkGoogleIdentity(client, profile, match.id);
+        return { account: match, created: false };
+      }
+
       const current = selectedRole === undefined && verifiedEmail
         ? await activeAccount(request, undefined, { client, lock: true })
         : null;
