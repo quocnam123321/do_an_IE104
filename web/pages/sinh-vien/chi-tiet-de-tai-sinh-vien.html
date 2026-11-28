@@ -106,7 +106,7 @@
 <link rel="stylesheet" href="../../assets/css/proposal-pickers.css?v=20261128-label-alignment">
 <script src="../../assets/js/pages/student/proposal-pickers.js?v=20261126-picker-parity" defer></script>
 <script src="../../assets/js/pages/student/proposal-date-picker.js?v=20261127-future-dates" defer></script>
-<script src="../../assets/js/pages/student/topic-detail/progress.js?v=20261128-student-dialogs" defer></script>
+<script src="../../assets/js/pages/student/topic-detail/progress.js?v=20261129-task-edit-only" defer></script>
 <script src="../../assets/js/shared/evaluation-attachment.js" defer></script>
 <script src="../../assets/js/pages/student/topic-detail/evaluation.js?v=20261124-attachment-frame" defer></script>
 <link rel="stylesheet" href="../../assets/css/proposal-outline.css">
@@ -394,7 +394,6 @@
         <section id="tien-do" class="student-detail-panel" aria-labelledby="tien-do-panel-title" tabindex="-1">
           <h2 id="tien-do-panel-title">Tiến độ</h2>
           <p data-progress-notice role="status"></p>
-          <p data-progress-result role="status" tabindex="-1" hidden></p>
 
 <div id="progress-section" class="page-content student-progress-view">
 
@@ -584,43 +583,8 @@
                 </section>
               </div>
               <footer hidden>
-                <button type="button" class="workflow-dialog__primary" data-task-detail-action="update" aria-haspopup="dialog" aria-controls="task-update-dialog" hidden>Cập nhật tiến độ</button>
                 <button type="button" class="workflow-dialog__primary" data-task-detail-action="edit" aria-haspopup="dialog" aria-controls="task-edit-cv-01">Sửa công việc</button>
               </footer>
-            </dialog>
-
-            <dialog id="task-update-dialog" aria-labelledby="task-update-title" class="task-popover task-editor">
-              <header class="popover-header">
-                <h3 id="task-update-title">Cập nhật tiến độ</h3>
-                <button type="button" class="btn-close-popover" commandfor="task-update-dialog" command="close" aria-label="Đóng hộp thoại">×</button>
-              </header>
-              <form class="popover-form">
-                <div class="task-editor__body">
-                  <p id="task-update-error" class="progress-form-error" role="alert" tabindex="-1" hidden></p>
-                  <div class="task-editor__row">
-                    <div class="form-group">
-                      <label for="task-update-status">Trạng thái</label>
-                      <select id="task-update-status" name="trang-thai">
-                        <option value="chua-thuc-hien">Chưa bắt đầu</option>
-                        <option value="dang-thuc-hien">Đang thực hiện</option>
-                        <option value="da-hoan-thanh">Đã hoàn thành</option>
-                      </select>
-                    </div>
-                    <div class="form-group">
-                      <label for="task-update-percent">Mức hoàn thành (%)</label>
-                      <input type="number" id="task-update-percent" name="phan-tram" min="0" max="100" step="1" required>
-                    </div>
-                  </div>
-                  <div class="form-group">
-                    <label for="task-update-content">Nội dung đã làm</label>
-                    <textarea id="task-update-content" name="noi-dung" rows="3" maxlength="2000" required autofocus></textarea>
-                  </div>
-                </div>
-                <div class="popover-actions">
-                  <button type="button" commandfor="task-update-dialog" command="close">Hủy</button>
-                  <button type="submit">Lưu cập nhật</button>
-                </div>
-              </form>
             </dialog>
 
             <dialog id="task-add-popover" aria-labelledby="add-task-title" class="task-popover task-editor">

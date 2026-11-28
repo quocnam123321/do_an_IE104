@@ -20,16 +20,11 @@
   panel.querySelector('.update-history-section').hidden = !databaseProject;
   const notice = panel.querySelector('[data-progress-notice]');
   const completionNotice = panel.querySelector('#progress-completion-notice');
-  const result = panel.querySelector('[data-progress-result]');
   const detailDialog = panel.querySelector('#task-detail-dialog');
   const showComments = ui.mountTaskComments(detailDialog, 'student');
   const savedDialog = panel.querySelector('#task-saved-dialog');
   const detailActions = detailDialog.querySelector('footer');
   const editDetailButton = detailActions.querySelector('[data-task-detail-action="edit"]');
-  const updateButton = detailActions.querySelector('[data-task-detail-action="update"]');
-  const updateDialog = panel.querySelector('#task-update-dialog');
-  const updateForm = updateDialog.querySelector('form');
-  const updateError = updateForm.querySelector('#task-update-error');
   const dialogs = { add: document.getElementById('task-add-popover'), edit: document.getElementById('task-edit-cv-01'), remove: document.getElementById('task-delete-cv-01') };
   const datePicker = ui.proposalDatePicker;
   for (const dialog of [dialogs.add, dialogs.edit]) {
@@ -54,7 +49,6 @@
   let pending = null;
   let saving = false;
   let committed = false;
-  let updateSnapshot;
   const errors = {};
   let deleteMode = false;
   mode.hidden = false;
@@ -74,8 +68,7 @@
     const { manage } = service.getPermissions(state);
     editDetailButton.disabled = !manage;
     editDetailButton.hidden = !manage && state.team.project.status !== 'hoan-thanh';
-    updateButton.hidden = !databaseProject || !service.canUpdateTask(state, task);
-    detailActions.hidden = editDetailButton.hidden && updateButton.hidden;
+    detailActions.hidden = editDetailButton.hidden;
   }
 
   function showDetail(taskId) {
@@ -90,59 +83,6 @@
   }
 
   editDetailButton.addEventListener('click', () => open('edit', detailDialog.dataset.taskId));
-  const updateStatus = updateForm.elements['trang-thai'];
-  const updatePercent = updateForm.elements['phan-tram'];
-  function syncPercent() {
-    const fixed = updateStatus.value !== 'dang-thuc-hien';
-    if (fixed) updatePercent.value = updateStatus.value === 'da-hoan-thanh' ? 100 : 0;
-    else if (['0', '100'].includes(updatePercent.value)) updatePercent.value = '';
-    updatePercent.readOnly = fixed;
-  }
-  updateStatus.addEventListener('change', syncPercent);
-  updateButton.addEventListener('click', () => {
-    if (!refresh()) return;
-    const task = state.tasks.find(item => item.id === detailDialog.dataset.taskId);
-    if (!task || !service.canUpdateTask(state, task)) return;
-    updateForm.reset();
-    updateError.hidden = true;
-    updateSnapshot = { taskId: task.id, revision: state.revision };
-    updateStatus.value = task.status;
-    updatePercent.value = task.percent ?? '';
-    syncPercent();
-    updateDialog.showModal();
-  });
-  updateDialog.addEventListener('close', () => {
-    if (detailDialog.open) updateButton.focus();
-  });
-  updateForm.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (saving || !updateSnapshot) return;
-    const { taskId, revision } = updateSnapshot;
-    const checked = service.validateUpdate({ taskId, content: updateForm.elements['noi-dung'].value,
-      status: updateStatus.value, percent: updatePercent.value });
-    if (checked.errors.length) {
-      updateError.textContent = checked.errors.map(item => item.message).join(' ');
-      updateError.hidden = false;
-      updateError.focus();
-      return;
-    }
-    const button = updateForm.querySelector('[type="submit"]');
-    saving = button.disabled = true;
-    updateError.hidden = true;
-    try {
-      await service.updateProgress(projectId, checked.value, revision);
-      updateDialog.close();
-      detailDialog.close();
-      refresh();
-      result.textContent = 'Đã lưu cập nhật tiến độ.';
-      result.hidden = false;
-      result.focus();
-    } catch (failure) {
-      updateError.textContent = failure.message;
-      updateError.hidden = false;
-      updateError.focus();
-    } finally { saving = button.disabled = false; }
-  });
   detailDialog.addEventListener('close', () => {
     if (!dialogs.edit.open && !savedDialog.open) focusTask(detailDialog.dataset.taskId);
   });
@@ -428,7 +368,6 @@
         dialog.close();
         refresh();
         if (detailDialog.open) detailDialog.close();
-        result.hidden = true;
         savedDialog.dataset.taskId = taskId || '';
         savedDialog.dataset.action = key;
         savedDialog.querySelector('h2').textContent = key === 'add' ? 'Thêm công việc thành công' : key === 'remove' ? 'Xóa công việc thành công' : 'Cập nhật công việc thành công';
