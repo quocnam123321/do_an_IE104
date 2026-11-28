@@ -103,7 +103,7 @@
     document.fonts?.ready.then(refresh);
     document.fonts?.addEventListener('loadingdone', refresh);
 
-    if (menu) menu.open = !compact.matches;
+    if (menu && menu.dataset.navigationCompact !== String(compact.matches)) setLayout();
     moveTo(current());
     nav.dataset.indicatorInitialized = 'true';
     nav.classList.add('main-nav--enhanced');

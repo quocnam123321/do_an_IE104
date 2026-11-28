@@ -151,6 +151,16 @@
 }
 
 .notifications-page, .notification-detail-page { padding-block: 2rem 4rem; }
+html[data-public-session-pending] :is(.site-header__login, [data-public-login]) {
+  visibility: hidden;
+}
+
+@media (scripting: enabled) {
+  [data-notice-pending] :is(#notification-list-title, .notification-tools, .notification-list__items, .notification-list__footer, [data-notice-fallback]) {
+    visibility: hidden;
+  }
+}
+
 .notifications-page .page-header h1 { margin: 0; }
 .notification-tools { margin-bottom: var(--space-6); }
 .notification-categories { display: flex; flex-wrap: wrap; gap: var(--space-3); padding: 0; margin: 0; list-style: none; }
@@ -184,31 +194,6 @@
       .notification-list__items > li:nth-child(3n) { animation-range: entry 32% entry 92%; }
     }
   }
-
-  /* Hàng đầu cũng chuyển động khi đã nằm trong màn hình lúc mở trang. */
-  @keyframes notification-card-intro {
-    from { opacity: 0.72; translate: 0 2.25rem; }
-    to { opacity: 1; translate: 0 0; }
-  }
-
-  .notification-list__items > li:first-child .notification-card {
-    animation: notification-card-intro 680ms ease-out backwards;
-  }
-
-  @media (width > 40rem) {
-    .notification-list__items > li:nth-child(2) .notification-card {
-      animation: notification-card-intro 680ms ease-out 120ms backwards;
-    }
-  }
-
-  @media (width > 64rem) {
-    .notification-list__items > li:nth-child(3) .notification-card {
-      animation: notification-card-intro 680ms ease-out 240ms backwards;
-    }
-  }
-
-  .notification-list__items > li:focus-within .notification-card,
-  .notification-list__items > li .notification-card:target { animation-name: none; }
 }
 .notification-card__link {
   display: block;

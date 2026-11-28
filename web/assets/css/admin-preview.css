@@ -2,6 +2,11 @@
   padding-block-start: var(--space-6);
 }
 
+:root:has(meta[name="ie104-website-db"]) .admin-preview :is(.admin-account-card > p, .admin-heading .admin-demo:not([role], #admin-demo)),
+:root:has(meta[name="ie104-admin-accounts"]) .admin-accounts-sample {
+  display: none;
+}
+
 .admin-preview .site-header .main-nav__list {
   gap: var(--space-2);
 }

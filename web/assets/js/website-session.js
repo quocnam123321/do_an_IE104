@@ -15,10 +15,6 @@ export function setDemoRole(role) {
   if (roles.includes(role)) remember(role, "demo");
 }
 
-export function hasStoredWebsiteSession() {
-  return roles.some(role => localStorage.getItem(roleSessionPrefix + role) === "demo");
-}
-
 function readRole(role) {
   return localStorage.getItem(roleSessionPrefix + role) === "demo" ? { role, user: null } : null;
 }

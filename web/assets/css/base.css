@@ -128,6 +128,13 @@ h1, h2, h3 { overflow-wrap: anywhere; }
 
 .site-preferences { flex: 0 0 auto; }
 
+@media (scripting: enabled) {
+  .site-header .site-preferences[data-theme-controls] {
+    min-inline-size: calc(2 * var(--control-min-height) + var(--space-2));
+    min-block-size: var(--control-min-height);
+  }
+}
+
 .common-page button:is(.theme-toggle, .language-toggle),
 button:is(.theme-toggle, .language-toggle) {
   display: inline-grid;

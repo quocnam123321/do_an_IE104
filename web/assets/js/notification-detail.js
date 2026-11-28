@@ -6,6 +6,7 @@
   const back = document.querySelector('[data-notice-back]');
   const related = document.querySelector('[data-notice-related]');
   const fallback = document.querySelector('[data-notice-fallback]');
+  const page = fallback.closest('[data-notice-pending]');
   const description = document.querySelector('meta[name="description"]');
   const { readPublished, isPublishedId, onPublicationChange } = globalThis.IE104AcademicNotices;
   const { renderArticle, articleImage } = globalThis.IE104NoticeArticle;
@@ -15,6 +16,7 @@
     fallback.hidden = visible;
     layout.hidden = !visible;
     back.hidden = !visible;
+    page?.removeAttribute('data-notice-pending');
   }
 
   if (archiveDetail) {
@@ -28,7 +30,10 @@
     showArticle(true);
     return;
   }
-  if (!isPublishedId(id)) return;
+  if (!isPublishedId(id)) {
+    showArticle(false);
+    return;
+  }
 
   function objectUrl(file) {
     if (file.url) return file.url;

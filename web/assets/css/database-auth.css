@@ -1,3 +1,7 @@
+:root:has(meta[name="ie104-website-db"]) :is(#login-demo, .login-alternative:has(#login-google)) {
+  display: none;
+}
+
 .login-page--portal .database-demo-login {
   display: block;
 }

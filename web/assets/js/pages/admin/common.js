@@ -3,10 +3,6 @@
   const liveCatalog = source ? JSON.parse(source.textContent) : null;
   const { requests, topics } = liveCatalog || globalThis.IE104AdminSampleData;
   const connected = Boolean(document.querySelector('meta[name="ie104-website-db"]'));
-  if (connected) {
-    document.querySelector(".admin-account-card p")?.setAttribute("hidden", "");
-    for (const note of document.querySelectorAll(".admin-heading .admin-demo:not([role]), #admin-demo")) note.hidden = true;
-  }
   const academic = globalThis.IE104AdminAcademic;
 
   const labels = {
@@ -59,7 +55,7 @@
   function syncMenu(event) {
     navigation.open = !event.matches;
   }
-  syncMenu(compactMenu);
+  if (navigation.dataset?.navigationCompact !== String(compactMenu.matches)) syncMenu(compactMenu);
   compactMenu.addEventListener("change", syncMenu);
 
   function forTerm(items, selectedTerm = term?.value) {

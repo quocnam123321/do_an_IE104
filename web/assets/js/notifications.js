@@ -168,9 +168,10 @@
     try {
       notifications = sortByPublication([...await readPublished(), ...archive]);
     } catch {
-      // The static archive remains available when browser storage is disabled.
+      // Giữ danh sách hiện tại nếu kho thông báo tạm thời không truy cập được.
     }
     render();
+    page.removeAttribute('data-notice-pending');
   }
 
   onPublicationChange(refreshPublications);

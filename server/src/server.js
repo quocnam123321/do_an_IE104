@@ -113,7 +113,7 @@ for (const [from, to] of Object.entries(notificationRedirects)) {
   app.get(from, (_request, response) => response.redirect(301, to));
 }
 app.use("/assets", express.static(webPath("assets"), { index: false }));
-app.get(["/pages/chung/lien-he.html", "/pages/chung/thong-bao.html", "/pages/chung/chi-tiet-thong-bao.html"], async (request, response) => {
+app.get(["/pages/chung/dang-nhap.html", "/pages/chung/lien-he.html", "/pages/chung/thong-bao.html", "/pages/chung/chi-tiet-thong-bao.html"], async (request, response) => {
   const html = await readFile(webPath(request.path.toLowerCase().slice(1)), "utf8");
   response.type("html").send(html.replace("<head>", "<head>" + websiteDatabaseMeta));
 });

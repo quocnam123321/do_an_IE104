@@ -14,6 +14,27 @@
   let theme = readTheme() ?? "light";
   root.dataset.theme = theme;
 
+  const headerMode = document.currentScript?.dataset.siteHeader;
+  if (headerMode) {
+    const compact = matchMedia(headerMode === "admin" ? "(width < 75rem)" : "(max-width: 67.99rem)");
+    const navigationObserver = new MutationObserver(() => {
+      const menu = document.querySelector(".site-header .site-navigation");
+      if (!menu) return;
+      navigationObserver.disconnect();
+      menu.open = !compact.matches;
+      menu.dataset.navigationCompact = String(compact.matches);
+    });
+    navigationObserver.observe(root, { childList: true, subtree: true });
+    document.addEventListener("DOMContentLoaded", () => navigationObserver.disconnect(), { once: true });
+  }
+
+  if (headerMode === "public" && location.protocol !== "file:") {
+    root.dataset.publicSessionPending = "";
+    import("./public-session.js?v=20261129-stable-header").catch(() => {
+      delete root.dataset.publicSessionPending;
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const button = document.createElement("button");
     button.type = "button";

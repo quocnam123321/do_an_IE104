@@ -1,5 +1,14 @@
-import { getWebsiteSession, hasStoredWebsiteSession, roleSessionPrefix } from "../website-session.js";
+import { getWebsiteSession, roleSessionPrefix } from "../website-session.js";
 import "./logout.js?v=20261125-direct-logout";
+
+function readSession() {
+  return getWebsiteSession().catch(() => null);
+}
+
+const initialSession = readSession();
+if (document.readyState === "loading") {
+  await new Promise((resolve) => document.addEventListener("DOMContentLoaded", resolve, { once: true }));
+}
 
 const login = document.querySelector(".site-header__inner > .site-header__login");
 const guestAction = document.querySelector("[data-public-login]");
@@ -68,20 +77,12 @@ if (login) {
   let currentRole;
   let refreshNumber = 0;
 
-  async function refreshAccount() {
+  async function refreshAccount(sessionRequest = readSession()) {
     const requestNumber = ++refreshNumber;
     const focusedAction = document.activeElement;
-    let session;
-    try {
-      if (!account && hasStoredWebsiteSession()) {
-        login.hidden = true;
-        if (guestAction) guestAction.hidden = true;
-      }
-      session = await getWebsiteSession();
-    } catch {
-      // Điều hướng công khai vẫn dùng được khi không tải được phiên.
-    }
+    const session = await sessionRequest;
     if (requestNumber !== refreshNumber) return;
+    delete document.documentElement.dataset.publicSessionPending;
 
     const role = roles[session?.role];
     if (guestAction && overviewAction) {
@@ -127,7 +128,7 @@ if (login) {
     }
   }
 
-  void refreshAccount();
+  void refreshAccount(initialSession);
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) void refreshAccount();
   });
@@ -136,4 +137,6 @@ if (login) {
       void refreshAccount();
     }
   });
+} else {
+  delete document.documentElement.dataset.publicSessionPending;
 }

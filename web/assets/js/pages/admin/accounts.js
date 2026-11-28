@@ -99,13 +99,13 @@
     if (loading) return;
     loading = addButton.disabled = true;
     loadError = false;
-    databaseAccounts = [];
-    render();
+    if (!databaseAccounts.length) render();
     try {
       database ??= await import("../../admin-accounts.js");
       databaseAccounts = await database.loadAccounts();
     } catch (error) {
       if (error.status === 401) location.replace("../chung/dang-nhap.html");
+      if (error.status === 401 || error.status === 403) databaseAccounts = [];
       loadError = true;
       dataError.textContent = error.status === 403 ? "Bạn không có quyền xem danh sách tài khoản." :
         "Không thể tải danh sách tài khoản. Vui lòng làm mới trang.";
@@ -294,7 +294,6 @@
   });
   const initialStatus = params.get("status");
   if (databaseMode) {
-    document.querySelector(".admin-accounts-sample").hidden = true;
     document.querySelector("#admin-account-sample-identity").hidden = true;
     document.querySelector("#admin-account-lock-note").textContent = "Khóa tài khoản sẽ thu hồi phiên đăng nhập và giữ lịch sử đề tài, bài nộp, đánh giá.";
     fields.fullName.maxLength = 100;
