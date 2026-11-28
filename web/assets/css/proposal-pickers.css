@@ -341,6 +341,13 @@
   table-layout: fixed;
 }
 
+.student-proposal-page .proposal-calendar__grid thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--color-surface);
+}
+
 .proposal-calendar__grid th {
   padding-block: var(--space-2);
   color: var(--color-heading);

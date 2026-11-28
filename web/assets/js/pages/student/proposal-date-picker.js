@@ -149,7 +149,7 @@
     };
   }
 
-  function enhanceDate(input, { timeZone, timeLabel = 'Giờ hết hạn đăng ký', label = input.labels[0], preferAbove = false, todayValue } = {}) {
+  function enhanceDate(input, { timeZone, timeLabel = 'Giờ hết hạn đăng ký', label = input.labels[0], preferAbove = false, todayValue, after } = {}) {
     if (enhanced.has(input)) return;
     const group = document.createElement('div');
     group.className = 'proposal-date-control';
@@ -268,6 +268,7 @@
     let today;
     let minimumDate = '';
     let minimumTime = '';
+    let previousDate = '';
     let selected;
     let active;
 
@@ -288,14 +289,24 @@
     });
     monthGrid.append(...months);
 
+    function canChoose(value) {
+      return value >= minimumDate && value > previousDate;
+    }
+
     function refreshBounds() {
       if (onlyMonth) return;
       const now = Date.now();
       today = parseDate(vietnamDateTime(now).slice(0, 10));
       const earliest = withTime ? vietnamDateTime((Math.floor(now / 60000) + 1) * 60000) : isoDate(today);
       [minimumDate, minimumTime = ''] = earliest.split('T');
+      const previous = parseDate(after?.value ?? '');
+      previousDate = previous ? isoDate(previous) : '';
+      if (previousDate >= minimumDate) {
+        const next = addDays(previous, 1);
+        minimumDate = inRange(next) ? isoDate(next) : previousDate;
+      }
       if (!active || isoDate(active) < minimumDate) active = parseDate(minimumDate);
-      if (selected && selected < minimumDate) selected = '';
+      if (selected && !canChoose(selected)) selected = '';
       if (withTime) {
         const [hour, minute] = minimumTime.split(':').map(Number);
         hours.setMinimum(selected === minimumDate ? hour : 0);
@@ -312,7 +323,7 @@
       const firstMonth = minimumDate ? Number(minimumDate.slice(5, 7)) - 1 : 0;
       navigation[0].disabled = year === firstYear && (!jump.hidden || month === firstMonth);
       navigation[1].disabled = year === 9999 && (!jump.hidden || month === 11);
-      todayButton.disabled = isoDate(today) < minimumDate;
+      todayButton.disabled = !canChoose(isoDate(today));
       updateActions();
       if (!jump.hidden) {
         yearField.min = firstYear;
@@ -341,8 +352,8 @@
           button.type = 'button';
           button.dataset.date = value;
           button.textContent = date.getUTCDate();
-          button.disabled = value < minimumDate;
-          button.tabIndex = date.getTime() === active.getTime() ? 0 : -1;
+          button.disabled = !canChoose(value);
+          button.tabIndex = !button.disabled && date.getTime() === active.getTime() ? 0 : -1;
           button.setAttribute('aria-label', fullDate.format(date));
           if (date.getUTCMonth() !== month) button.classList.add('is-outside-month');
           if (value === isoDate(today)) button.setAttribute('aria-current', 'date');
@@ -354,15 +365,19 @@
       popup.place();
     }
 
+    function revealDay(day) {
+      if (!day) return;
+      const cell = day.getBoundingClientRect();
+      const bounds = body.getBoundingClientRect();
+      const top = Math.max(bounds.top, grid.tHead.getBoundingClientRect().bottom);
+      if (cell.top < top) body.scrollTop -= top - cell.top + 4;
+      else if (cell.bottom > bounds.bottom) body.scrollTop += cell.bottom - bounds.bottom + 4;
+    }
+
     function focusDay() {
-      gridBody.querySelector('button[tabindex="0"]')?.focus({ preventScroll: true });
-      const day = document.activeElement;
-      if (gridBody.contains(day)) {
-        const cell = day.getBoundingClientRect();
-        const bounds = body.getBoundingClientRect();
-        if (cell.bottom > bounds.bottom) body.scrollTop += cell.bottom - bounds.bottom + 4;
-        if (cell.top < bounds.top) body.scrollTop -= bounds.top - cell.top + 4;
-      }
+      const day = gridBody.querySelector('button[tabindex="0"]');
+      (day || heading).focus({ preventScroll: true });
+      revealDay(day);
     }
 
     function showMonths(show) {
@@ -451,7 +466,7 @@
 
     function choose(value) {
       refreshBounds();
-      if (!value || value < minimumDate) {
+      if (!canChoose(value)) {
         render();
         focusDay();
         return;
@@ -520,8 +535,14 @@
     });
     navigation.forEach(button => button.addEventListener('click', () => {
       const step = Number(button.dataset.step);
-      active = addMonths(active, jump.hidden ? step : step * 12);
+      if (jump.hidden) {
+        active = dateAt(active.getUTCFullYear(), active.getUTCMonth() + step, 1);
+        body.scrollTop = 0;
+      } else {
+        active = addMonths(active, step * 12);
+      }
       render();
+      if (jump.hidden) revealDay(gridBody.querySelector('button[tabindex="0"]'));
       if (button.disabled) (onlyMonth ? yearField : heading).focus({ preventScroll: true });
     }));
     gridBody?.addEventListener('click', event => {
@@ -565,7 +586,8 @@
 
   form?.querySelectorAll('input[data-proposal-picker]:is([type="date"], [type="datetime-local"])')
     .forEach(input => {
-      enhanceDate(input);
+      const after = input.dataset.proposalDateAfter;
+      enhanceDate(input, { after: after ? document.getElementById(after) : null });
       if (form.matches('#proposal-form, #create-topic-form')) input.addEventListener('input', formatDateInput);
     });
   app.ui.proposalDatePicker = {
