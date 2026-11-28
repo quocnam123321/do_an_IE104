@@ -10,27 +10,183 @@
     />
     <title>Đăng nhập | Quản lý đồ án và khóa luận</title>
     <script src="../../assets/js/shared/theme.js?v=20261123-language"></script>
-    <script defer src="../../assets/js/i18n/en-public.js?v=20261129-admin-shortcut"></script>
+    <script defer src="../../assets/js/i18n/en-public.js?v=20261129-demo-login"></script>
     <script defer src="../../assets/js/i18n/en-shared.js?v=20261128-profile"></script>
     <script defer src="../../assets/js/shared/language.js"></script>
     <link rel="stylesheet" href="../../assets/css/tokens.css?v=20261123-theme" />
     <link rel="stylesheet" href="../../assets/css/base.css?v=20261123-language" />
     <link rel="stylesheet" href="../../assets/css/components.css?v=20261125-account-menu-2" />
     <link rel="stylesheet" href="../../assets/css/common.css?v=20261111-heading-sync-1" />
-    <link rel="stylesheet" href="../../assets/css/auth.css?v=20261129-google-button" />
+    <link rel="stylesheet" href="../../assets/css/auth.css?v=20261129-demo-login" />
     <script src="../../assets/js/password-toggle.js" defer></script>
     <script src="../../assets/js/supervision-entry.js?v=20261123-language" defer></script>
     <script src="../../assets/js/supervision-login.js?v=20261122-shared-login" defer></script>
     <script src="../../assets/js/services/account-password.js?v=20261128-default-password" defer></script>
-    <link rel="stylesheet" href="../../assets/css/database-auth.css?v=20261129-admin-shortcut" />
+    <link rel="stylesheet" href="../../assets/css/database-auth.css?v=20261129-demo-login" />
     <script defer src="../../assets/js/auth-file-fallback.js" data-scripts="demo-login.js?v=20261128-express"></script>
-    <script type="module" src="../../assets/js/auth-pages.js?v=20261129-admin-shortcut"></script>
+    <script type="module" src="../../assets/js/auth-pages.js?v=20261129-demo-login"></script>
   </head>
   <body id="page-top" tabindex="-1" class="common-page">
     <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
 
     <main id="main-content" class="login-page login-page--portal" tabindex="-1" data-auth-page="login">
       <div class="login-page__inner">
+        <section class="login-panel" aria-labelledby="login-title">
+          <div class="login-card">
+            <header class="login-panel__header">
+              <h1 id="login-title">Đăng nhập</h1>
+              <p id="invitation-login-context" class="login-form__help login-invitation__context" role="status" hidden></p>
+            </header>
+
+            <div class="demo-notice" id="login-demo">
+              <svg class="demo-notice__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 16v-4" />
+                <path d="M12 8h.01" />
+              </svg>
+              <div class="login-demo__details">
+                <strong class="login-demo__title">Tài khoản mẫu</strong>
+                <dl>
+                  <div>
+                    <dt>Sinh viên:</dt>
+                    <dd><strong data-demo-destination="../sinh-vien/tong-quan-sinh-vien.html" data-website-role="student">sinhvien</strong></dd>
+                  </div>
+                  <div>
+                    <dt>Giảng viên:</dt>
+                    <dd><strong data-demo-destination="../giang-vien/tong-quan-giang-vien.html" data-website-role="lecturer">giangvien</strong></dd>
+                  </div>
+                  <div>
+                    <dt>Mật khẩu mặc định:</dt>
+                    <dd><strong id="demo-password">IE104@2026</strong></dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <section class="demo-notice database-demo-login" id="database-demo-login" aria-labelledby="database-demo-title" hidden>
+              <div class="login-demo__details">
+                <h2 class="login-demo__title" id="database-demo-title">Tài khoản minh họa</h2>
+                <p class="database-demo-login__description">Chọn một vai trò để dùng thử.</p>
+                <div class="database-demo-login__actions">
+                  <button type="button" data-demo-role="student"><strong>Sinh viên</strong><span>Nguyễn Minh Anh</span></button>
+                  <button type="button" data-demo-role="lecturer"><strong>Giảng viên</strong><span>ThS. Nguyễn Văn An</span></button>
+                  <button type="button" id="admin-demo-login" data-demo-role="admin" hidden><strong>Quản trị viên</strong></button>
+                </div>
+                <p class="form-error" id="database-demo-error" role="alert"></p>
+              </div>
+            </section>
+
+            <noscript>
+              <p class="form-error">Bật JavaScript để đăng nhập.</p>
+            </noscript>
+
+            <form class="login-form" id="demo-login-form" method="post" aria-labelledby="login-title" aria-describedby="login-demo">
+              <div class="form-field">
+                <label for="username">Email hoặc tài khoản mẫu</label>
+                <div class="login-input-wrap">
+                  <svg class="login-input-wrap__icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5" />
+                  </svg>
+                  <input
+                    id="username"
+                    name="tai-khoan"
+                    type="text"
+                    placeholder="Nhập email hoặc tên tài khoản"
+                    autocomplete="username"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    aria-describedby="login-error"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="password">Mật khẩu</label>
+                <div class="password-field login-input-wrap">
+                  <svg class="login-input-wrap__icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="11" width="16" height="10" rx="2" />
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                    <circle cx="12" cy="16" r="1" />
+                  </svg>
+                  <input
+                    id="password"
+                    name="mat-khau"
+                    type="password"
+                    placeholder="Nhập mật khẩu"
+                    autocomplete="current-password"
+                    aria-describedby="login-error"
+                    required
+                  />
+                  <button
+                    class="password-field__toggle"
+                    type="button"
+                    aria-label="Hiện mật khẩu"
+                    title="Hiện mật khẩu"
+                    aria-controls="password"
+                    aria-pressed="false"
+                    hidden
+                  >
+                    <svg data-password-icon="show" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <svg data-password-icon="hide" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" hidden>
+                      <path d="m3 3 18 18M10.6 5.1A11.3 11.3 0 0 1 12 5c6.5 0 10 7 10 7a18.5 18.5 0 0 1-3 4M6.6 6.6A19 19 0 0 0 2 12s3.5 7 10 7a11.8 11.8 0 0 0 5.4-1.4M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <p class="login-form__forgot-password">
+                <a href="quen-mat-khau.html">Quên mật khẩu?</a>
+              </p>
+
+              <p id="login-google-link-hint" class="login-form__help" role="status" hidden>Email này đã có tài khoản IE104. Nhập tên đăng nhập và mật khẩu IE104 để liên kết Google vào tài khoản đó.</p>
+              <p id="login-error" class="form-error login-error" role="alert"></p>
+
+              <button class="login-form__submit" type="submit" disabled>
+                Đăng nhập
+              </button>
+            </form>
+
+            <div class="login-alternative">
+              <p class="login-alternative__divider">hoặc</p>
+              <button id="login-google" class="login-alternative__google" type="button" aria-describedby="login-google-hint login-google-error" disabled>
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 48 48">
+                  <path fill="#4285f4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.7h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-14.9Z" />
+                  <path fill="#34a853" d="M24 44c5.5 0 10.2-1.8 13.5-4.6l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8V33A20 20 0 0 0 24 44Z" />
+                  <path fill="#fbbc05" d="M12.6 27.8a12 12 0 0 1 0-7.6V15H5.8a20 20 0 0 0 0 18l6.8-5.2Z" />
+                  <path fill="#ea4335" d="M24 11.8c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 5.9 29.5 4 24 4A20 20 0 0 0 5.8 15l6.8 5.2c1.6-4.8 6.1-8.4 11.4-8.4Z" />
+                </svg>
+                Đăng nhập bằng Google
+              </button>
+              <p class="login-alternative__hint" id="login-google-hint" role="status">Mở trang qua máy chủ IE104 để đăng nhập bằng Google.</p>
+              <p id="login-google-error" class="form-error login-error" role="alert"></p>
+            </div>
+            <div class="database-google database-google--form" id="database-google" role="group" aria-label="Đăng nhập bằng Google" hidden>
+              <p class="login-alternative__divider">hoặc</p>
+              <div class="database-google__button" id="database-google-button"></div>
+              <p class="database-google__hint" id="database-google-hint" role="status"></p>
+              <p class="form-error" id="database-google-error" role="alert"></p>
+              <button id="database-google-retry" type="button" hidden>Thử lại với Google</button>
+              <button id="database-google-link-cancel" type="button" hidden>Hủy liên kết Google</button>
+            </div>
+            <div class="database-auth-links" id="database-login-links" hidden>
+              <p>Chưa có tài khoản? <a href="dang-ky.html" id="database-signup-link">Tạo tài khoản</a></p>
+              <p class="database-auth-links__hint">Có thể tự tạo tài khoản sinh viên hoặc giảng viên mà không cần dùng tài khoản cấp sẵn</p>
+            </div>
+          </div>
+
+          <p id="invitation-login-back" class="login-panel__support" hidden>
+            <a href="huong-nghien-cuu.html">Quay lại Hướng nghiên cứu</a>
+          </p>
+          <p class="login-panel__support">
+            Cần hỗ trợ?
+            <a href="lien-he.html">Liên hệ với nhóm phát triển</a>
+          </p>
+        </section>
         <section class="login-introduction" aria-labelledby="login-introduction-title">
           <!-- Dải sóng lụa nền trang trí (tôn trọng prefers-reduced-motion) -->
           <div class="login-introduction__backdrop" aria-hidden="true">
@@ -316,163 +472,6 @@
         </section>
 
         <!-- FORM DÙNG CHUNG CHO SINH VIÊN VÀ GIẢNG VIÊN -->
-        <section class="login-panel" aria-labelledby="login-title">
-          <div class="login-card">
-            <header class="login-panel__header">
-              <h1 id="login-title">Đăng nhập</h1>
-              <p id="invitation-login-context" class="login-form__help login-invitation__context" role="status" hidden></p>
-            </header>
-
-            <div class="demo-notice" id="login-demo">
-              <svg class="demo-notice__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 16v-4" />
-                <path d="M12 8h.01" />
-              </svg>
-              <div class="login-demo__details">
-                <strong class="login-demo__title">Tài khoản mẫu</strong>
-                <dl>
-                  <div>
-                    <dt>Sinh viên:</dt>
-                    <dd><strong data-demo-destination="../sinh-vien/tong-quan-sinh-vien.html" data-website-role="student">sinhvien</strong></dd>
-                  </div>
-                  <div>
-                    <dt>Giảng viên:</dt>
-                    <dd><strong data-demo-destination="../giang-vien/tong-quan-giang-vien.html" data-website-role="lecturer">giangvien</strong></dd>
-                  </div>
-                  <div>
-                    <dt>Mật khẩu mặc định:</dt>
-                    <dd><strong id="demo-password">IE104@2026</strong></dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
-
-            <section class="demo-notice database-demo-login" id="database-demo-login" aria-labelledby="database-demo-title" hidden>
-              <div class="login-demo__details">
-                <h2 class="login-demo__title" id="database-demo-title">Tài khoản minh họa</h2>
-                <p>Dữ liệu minh họa được dùng chung.</p>
-                <div class="database-demo-login__actions">
-                  <button type="button" data-demo-role="student"><strong>Sinh viên</strong><span>Nguyễn Minh Anh</span></button>
-                  <button type="button" data-demo-role="lecturer"><strong>Giảng viên</strong><span>ThS. Nguyễn Văn An</span></button>
-                  <button type="button" id="admin-demo-login" aria-describedby="admin-demo-login-hint" hidden><strong>Quản trị viên</strong><span id="admin-demo-username" translate="no"></span></button>
-                  <button type="button" data-demo-role="admin" hidden><strong>Quản trị viên</strong></button>
-                </div>
-                <p class="database-demo-login__password-hint" id="admin-demo-login-hint" hidden>Dùng mật khẩu được chia sẻ trong nhóm học phần.</p>
-                <p class="form-error" id="database-demo-error" role="alert"></p>
-              </div>
-            </section>
-
-            <noscript>
-              <p class="form-error">Bật JavaScript để đăng nhập.</p>
-            </noscript>
-
-            <form class="login-form" id="demo-login-form" method="post" aria-labelledby="login-title" aria-describedby="login-demo">
-              <div class="form-field">
-                <label for="username">Email hoặc tài khoản mẫu</label>
-                <div class="login-input-wrap">
-                  <svg class="login-input-wrap__icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="8" r="4" />
-                    <path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5" />
-                  </svg>
-                  <input
-                    id="username"
-                    name="tai-khoan"
-                    type="text"
-                    placeholder="Nhập email hoặc tên tài khoản"
-                    autocomplete="username"
-                    autocapitalize="none"
-                    spellcheck="false"
-                    aria-describedby="login-error"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div class="form-field">
-                <label for="password">Mật khẩu</label>
-                <div class="password-field login-input-wrap">
-                  <svg class="login-input-wrap__icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="4" y="11" width="16" height="10" rx="2" />
-                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-                    <circle cx="12" cy="16" r="1" />
-                  </svg>
-                  <input
-                    id="password"
-                    name="mat-khau"
-                    type="password"
-                    placeholder="Nhập mật khẩu"
-                    autocomplete="current-password"
-                    aria-describedby="login-error"
-                    required
-                  />
-                  <button
-                    class="password-field__toggle"
-                    type="button"
-                    aria-label="Hiện mật khẩu"
-                    title="Hiện mật khẩu"
-                    aria-controls="password"
-                    aria-pressed="false"
-                    hidden
-                  >
-                    <svg data-password-icon="show" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
-                      <circle cx="12" cy="12" r="3" />
-                    </svg>
-                    <svg data-password-icon="hide" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" hidden>
-                      <path d="m3 3 18 18M10.6 5.1A11.3 11.3 0 0 1 12 5c6.5 0 10 7 10 7a18.5 18.5 0 0 1-3 4M6.6 6.6A19 19 0 0 0 2 12s3.5 7 10 7a11.8 11.8 0 0 0 5.4-1.4M9.9 9.9a3 3 0 0 0 4.2 4.2" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-
-              <p class="login-form__forgot-password">
-                <a href="quen-mat-khau.html">Quên mật khẩu?</a>
-              </p>
-
-              <p id="login-google-link-hint" class="login-form__help" role="status" hidden>Email này đã có tài khoản IE104. Nhập tên đăng nhập và mật khẩu IE104 để liên kết Google vào tài khoản đó.</p>
-              <p id="login-error" class="form-error login-error" role="alert"></p>
-
-              <button class="login-form__submit" type="submit" disabled>
-                Đăng nhập
-              </button>
-            </form>
-
-            <div class="login-alternative">
-              <p class="login-alternative__divider">hoặc</p>
-              <button id="login-google" class="login-alternative__google" type="button" aria-describedby="login-google-hint login-google-error" disabled>
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 48 48">
-                  <path fill="#4285f4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.7h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-14.9Z" />
-                  <path fill="#34a853" d="M24 44c5.5 0 10.2-1.8 13.5-4.6l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8V33A20 20 0 0 0 24 44Z" />
-                  <path fill="#fbbc05" d="M12.6 27.8a12 12 0 0 1 0-7.6V15H5.8a20 20 0 0 0 0 18l6.8-5.2Z" />
-                  <path fill="#ea4335" d="M24 11.8c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 5.9 29.5 4 24 4A20 20 0 0 0 5.8 15l6.8 5.2c1.6-4.8 6.1-8.4 11.4-8.4Z" />
-                </svg>
-                Đăng nhập bằng Google
-              </button>
-              <p class="login-alternative__hint" id="login-google-hint" role="status">Mở trang qua máy chủ IE104 để đăng nhập bằng Google.</p>
-              <p id="login-google-error" class="form-error login-error" role="alert"></p>
-            </div>
-            <div class="database-google database-google--form" id="database-google" role="group" aria-label="Đăng nhập bằng Google" hidden>
-              <p class="login-alternative__divider">hoặc</p>
-              <div class="database-google__button" id="database-google-button"></div>
-              <p class="database-google__hint" id="database-google-hint" role="status"></p>
-              <p class="form-error" id="database-google-error" role="alert"></p>
-              <button id="database-google-retry" type="button" hidden>Thử lại với Google</button>
-              <button id="database-google-link-cancel" type="button" hidden>Hủy liên kết Google</button>
-            </div>
-            <p class="database-auth-links" id="database-login-links" hidden>
-              Chưa có tài khoản? <a href="dang-ky.html" id="database-signup-link">Tạo tài khoản</a>
-            </p>
-          </div>
-
-          <p id="invitation-login-back" class="login-panel__support" hidden>
-            <a href="huong-nghien-cuu.html">Quay lại Hướng nghiên cứu</a>
-          </p>
-          <p class="login-panel__support">
-            Cần hỗ trợ?
-            <a href="lien-he.html">Liên hệ với nhóm phát triển</a>
-          </p>
-        </section>
       </div>
     </main>
   </body>

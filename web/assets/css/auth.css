@@ -586,6 +586,7 @@
   max-width: none;
   margin: 0;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-areas: "introduction login";
   align-items: stretch;
   gap: 0;
   /* This sign-in page has no site header or footer. Allow taller content to scroll. */
@@ -594,13 +595,13 @@
 }
 
 .login-introduction {
+  grid-area: introduction;
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   min-width: 0;
-  padding: clamp(2.25rem, 4vw, 4.25rem);
+  padding: clamp(1.25rem, 4svh, 2.25rem) clamp(2.25rem, 4vw, 4.25rem) 2rem;
   background: linear-gradient(145deg, #eef5ff 0%, #e1edff 54%, #d3e4ff 100%);
 }
 
@@ -630,7 +631,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.875rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: clamp(.75rem, 2.5svh, 1.25rem);
   color: var(--color-heading);
   font-size: 1.125rem;
   font-weight: 700;
@@ -650,7 +651,7 @@
   grid-template-columns: minmax(0, 1.14fr) minmax(12.5rem, 0.86fr);
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: .875rem;
 }
 
 .common-page .login-introduction h2 {
@@ -714,7 +715,7 @@
 .login-introduction__journey {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.9375rem;
+  gap: .75rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -725,7 +726,7 @@
   align-items: center;
   gap: 1.125rem;
   min-width: 0;
-  padding: 1.0625rem 1.375rem;
+  padding: .875rem 1.375rem;
   border: 1px solid var(--login-feature-border, rgb(255 255 255 / 0.9));
   border-radius: 0.9375rem;
   background: var(--color-surface);
@@ -764,21 +765,21 @@
 }
 
 .login-page--portal .login-panel {
+  grid-area: login;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
   width: 100%;
   max-width: none;
-  padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(1rem, 2svh, 2rem) clamp(1.25rem, 3vw, 2.5rem) 2rem;
   margin: 0;
   background: var(--color-background);
 }
 
 .login-card {
   width: 100%;
-  max-width: 33rem;
-  padding: clamp(1.75rem, 3vw, 2.5rem);
+  max-width: 35rem;
+  padding: clamp(1.125rem, 2.5svh, 2rem) clamp(1.5rem, 3vw, 2rem);
   border: 1px solid var(--color-border);
   border-radius: 1rem;
   background: var(--color-surface);
@@ -786,7 +787,7 @@
 }
 
 .login-page--portal .login-panel__header {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .common-page .login-page--portal .login-panel__header h1 {
@@ -798,7 +799,11 @@
 }
 
 .login-page--portal .login-form {
-  gap: 1rem;
+  gap: .75rem;
+}
+
+.login-page--portal .login-form .form-field {
+  gap: .375rem;
 }
 
 .login-page--portal .login-form__help.login-invitation__context {
@@ -854,7 +859,7 @@
 }
 
 .login-page--portal .login-form__forgot-password {
-  margin: -0.625rem 0 0;
+  margin: -.625rem 0 -.5rem;
 }
 
 .login-page--portal .login-form__forgot-password a {
@@ -1071,6 +1076,7 @@
 @media (max-width: 64rem) {
   .login-page--portal .login-page__inner {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "login" "introduction";
   }
   .login-introduction {
     padding: 2.5rem max(1.5rem, calc((100% - 40rem) / 2));
@@ -1079,7 +1085,7 @@
     font-size: clamp(2.25rem, 5.2vw, 3.25rem);
   }
   .login-page--portal .login-panel {
-    padding: 2.5rem 1.5rem 3rem;
+    padding: 1.5rem 1.5rem 2rem;
   }
 }
 
@@ -1116,10 +1122,10 @@
     height: 2.625rem;
   }
   .login-page--portal .login-panel {
-    padding: 2rem 1rem 2.5rem;
+    padding: 1rem 1rem 1.5rem;
   }
   .login-card {
-    padding: 1.5rem 1.25rem;
+    padding: 1.25rem;
   }
   .common-page .login-page--portal .login-panel__header h1 {
     font-size: 1.625rem;

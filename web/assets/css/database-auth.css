@@ -6,10 +6,14 @@
   margin: 0 0 .25rem;
 }
 
+.login-demo__details .database-demo-login__description {
+  margin: 0;
+}
+
 .database-demo-login__actions {
   display: grid;
   gap: .5rem;
-  margin-top: .75rem;
+  margin-top: .625rem;
 }
 
 .database-demo-login__actions button {
@@ -30,10 +34,18 @@
   font-size: var(--font-size-secondary);
 }
 
-.database-demo-login .database-demo-login__password-hint {
-  margin-block: .5rem 0;
-  color: var(--color-muted-foreground);
-  font-size: var(--font-size-secondary);
+@media (min-width: 42rem) {
+  .database-demo-login__actions {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .database-demo-login__actions button {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: .5rem .625rem;
+  }
 }
 
 .database-auth-page {
@@ -85,8 +97,20 @@
 }
 
 .database-auth-links {
-  margin-block: .875rem 0;
+  display: grid;
+  gap: .25rem;
+  margin-block-start: .75rem;
   text-align: center;
+}
+
+.database-auth-links p {
+  margin-block: 0;
+}
+
+.database-auth-links__hint {
+  color: var(--color-muted-foreground);
+  font-size: var(--font-size-secondary);
+  line-height: 1.4;
 }
 
 .database-google {
@@ -104,7 +128,8 @@
 
 .database-google--form {
   grid-template-columns: minmax(0, 1fr);
-  gap: .75rem;
+  gap: .5rem;
+  margin-top: .625rem;
   text-align: center;
 }
 

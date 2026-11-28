@@ -6,14 +6,13 @@ Website giúp sinh viên và giảng viên quản lý đề tài từ lúc đăn
 ## Dùng thử website
 
 Mở [trang đăng nhập của bản demo](https://quanlydoanvakhoaluan.onrender.com/pages/chung/dang-nhap.html).
-Trong mục **Tài khoản minh họa**, chọn **Sinh viên** hoặc **Giảng viên** để vào thẳng trang tổng quan. Dữ liệu của bản demo được dùng chung.
-Thành viên nhóm học phần chọn **Quản trị viên** để điền sẵn `quantrivien`, rồi nhập mật khẩu được chia sẻ trong nhóm.
+Trong mục **Tài khoản minh họa**, chọn vai trò để vào thẳng trang tổng quan. Quản trị viên minh họa có đầy đủ chức năng quản lý trên dữ liệu dùng chung của bản demo.
 
 | Vai trò | Cách sử dụng |
 | --- | --- |
 | **Sinh viên** | Vào **Đăng ký đề tài** để chọn đề tài hoặc tạo đề xuất. Mở **Đề tài của tôi** để xem trạng thái, cập nhật tiến độ, nộp bài và xem kết quả. Dùng **Lịch hạn nộp** để theo dõi các mốc. |
 | **Giảng viên** | Vào **Quản lý đề tài** để tạo đề tài và theo dõi các đề tài đang hướng dẫn. Mở **Yêu cầu chờ duyệt** để xử lý đề xuất và lời mời hướng dẫn. |
-| **Quản trị viên** | Đăng nhập bằng tài khoản được cấp. Dùng **Tài khoản**, **Học kỳ và đợt đăng ký**, **Đề tài và hồ sơ**, **Thông báo** và **Yêu cầu liên hệ** để quản lý dữ liệu của hệ thống. |
+| **Quản trị viên** | Chọn **Quản trị viên** trong khung tài khoản minh họa. Dùng **Tài khoản**, **Học kỳ và đợt đăng ký**, **Đề tài và hồ sơ**, **Thông báo** và **Yêu cầu liên hệ** để quản lý dữ liệu của hệ thống. |
 
 Khách có thể xem thông báo học vụ và gửi lời nhắn qua trang **Liên hệ**.
 
@@ -51,9 +50,7 @@ npm.cmd run start:demo
 
 Mở [website trên máy](http://localhost:3000). Có thể kiểm tra kết nối DB ở `/api/health`.
 
-Để thử vai trò quản trị viên trong bản demo local, đặt `IE104_DEMO_ADMIN=1` trong `server/.env`, chạy migration và khởi động lại bằng `npm.cmd run start:demo`. Dùng tùy chọn này với cơ sở dữ liệu minh họa dành riêng cho thử nghiệm.
-
-`IE104_DEMO_ADMIN_USERNAME` trong cấu hình `start:demo` là tên tài khoản quản trị đã có dùng cho nút điền sẵn. Đặt `IE104_DEMO_ADMIN_USERNAME=` trong `server/.env` để ẩn nút nếu cơ sở dữ liệu trên máy chưa có tài khoản này.
+`start:demo` bật nút Quản trị viên một chạm qua `IE104_DEMO_ADMIN=1`. Đặt `IE104_DEMO_ADMIN=0` trong cấu hình máy chủ để ẩn nút và dùng đăng nhập bằng tài khoản được cấp.
 
 Trên Render, để trống **Root Directory** và cấu hình `DATABASE_URL`, `APP_ORIGIN` cho Web Service. Dùng `npm --prefix server ci && npm --prefix server run db:migrate` khi build và `npm --prefix server run start:demo` khi khởi động.
 
