@@ -350,8 +350,8 @@
         savedDialog.dataset.taskId = taskId || '';
         savedDialog.dataset.action = key;
         savedDialog.querySelector('h2').textContent = key === 'add' ? 'Thêm công việc thành công' : key === 'remove' ? 'Xóa công việc thành công' : 'Cập nhật công việc thành công';
-        savedMessage.textContent = key === 'add' ? 'Công việc đã được thêm vào bảng tiến độ.' : key === 'remove' ? 'Công việc đã được xóa khỏi bảng tiến độ.' : '';
-        savedMessage.hidden = key === 'edit';
+        savedMessage.hidden = key !== 'add';
+        savedMessage.textContent = savedMessage.hidden ? '' : 'Công việc đã được thêm vào bảng tiến độ.';
         if (savedMessage.hidden) savedDialog.removeAttribute('aria-describedby');
         else savedDialog.setAttribute('aria-describedby', savedMessage.id);
         savedDialog.showModal();
