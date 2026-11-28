@@ -8,7 +8,7 @@
       Chi tiết đề tài đang hướng dẫn | Quản lý đồ án
     </title>
     <script src="../../assets/js/shared/theme.js?v=20261123-language"></script>
-    <script defer src="../../assets/js/i18n/en-lecturer.js?v=20261127-future-dates"></script>
+    <script defer src="../../assets/js/i18n/en-lecturer.js?v=20261129-feedback-success"></script>
     <script defer src="../../assets/js/i18n/en-shared.js?v=20261126-number-stepper"></script>
     <script defer src="../../assets/js/shared/language.js"></script>
     <script defer src="../../assets/js/pages/admin/sample-data.js"></script>
@@ -80,7 +80,7 @@
     <link rel="stylesheet" href="../../assets/css/number-stepper.css?v=20261126-number-stepper" />
     <script src="../../assets/js/shared/number-stepper.js?v=20261126-number-stepper" defer></script>
     <script src="../../assets/js/pages/student/proposal-date-picker.js?v=20261127-future-dates" defer></script>
-    <script src="../../assets/js/pages/lecturer/submissions.js?v=20261128-express" defer></script>
+    <script src="../../assets/js/pages/lecturer/submissions.js?v=20261129-calendar-sync" defer></script>
     <script src="../../assets/js/shared/task-comments.js?v=20261123-comment-composer" defer></script>
     <script src="../../assets/js/pages/lecturer/progress.js?v=20261129-progress-overview" defer></script>
     <script src="../../assets/js/shared/evaluation-attachment.js" defer></script>
@@ -4079,6 +4079,17 @@
     </div>
   </form>
 </dialog>
+    <dialog id="submission-feedback-success" class="confirmation-dialog success-dialog" aria-labelledby="submission-feedback-success-title">
+      <button class="success-dialog__close" type="button" aria-label="Đóng thông báo" autofocus>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#submission-feedback-close-icon"></use></svg>
+      </button>
+      <div class="success-dialog__content">
+        <span class="success-dialog__icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#requirements-done-icon"></use></svg>
+        </span>
+        <h2 id="submission-feedback-success-title">Phản hồi thành công</h2>
+      </div>
+    </dialog>
     <dialog id="evaluation-published-dialog" class="confirmation-dialog success-dialog" aria-labelledby="evaluation-published-title">
       <button class="success-dialog__close" type="button" command="close" commandfor="evaluation-published-dialog" aria-label="Đóng thông báo" autofocus>
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#submission-feedback-close-icon"></use></svg>

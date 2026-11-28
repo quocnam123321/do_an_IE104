@@ -67,7 +67,7 @@
 
 <link rel="stylesheet" href="../../assets/css/topic-detail-boards.css?v=20261126-progress-spacing" />
 <link rel="stylesheet" href="../../assets/css/topic-detail-overview-evaluation.css?v=20261124-evaluation-summary" />
-<link rel="stylesheet" href="../../assets/css/student-topic-detail.css?v=20261126-success-dialogs" />
+<link rel="stylesheet" href="../../assets/css/student-topic-detail.css?v=20261129-task-saved-dialog" />
 
 <script src="../../assets/js/shared/proposal-outline.js?v=20261125-vietnamese-pending-teacher" defer></script>
 <script src="../../assets/js/nav-indicator.js" defer></script>
@@ -106,7 +106,7 @@
 <link rel="stylesheet" href="../../assets/css/proposal-pickers.css?v=20261128-label-alignment">
 <script src="../../assets/js/pages/student/proposal-pickers.js?v=20261126-picker-parity" defer></script>
 <script src="../../assets/js/pages/student/proposal-date-picker.js?v=20261127-future-dates" defer></script>
-<script src="../../assets/js/pages/student/topic-detail/progress.js?v=20261129-task-board-end" defer></script>
+<script src="../../assets/js/pages/student/topic-detail/progress.js?v=20261129-task-saved-dialog" defer></script>
 <script src="../../assets/js/shared/evaluation-attachment.js" defer></script>
 <script src="../../assets/js/pages/student/topic-detail/evaluation.js?v=20261124-attachment-frame" defer></script>
 <link rel="stylesheet" href="../../assets/css/proposal-outline.css">
@@ -690,7 +690,7 @@
 
 
 
-            <dialog id="task-saved-dialog" class="confirmation-dialog success-dialog task-saved-dialog" aria-labelledby="task-saved-title" aria-describedby="task-saved-message">
+            <dialog id="task-saved-dialog" class="confirmation-dialog success-dialog task-saved-dialog" aria-labelledby="task-saved-title">
               <button class="success-dialog__close" type="button" command="close" commandfor="task-saved-dialog" aria-label="Đóng thông báo" autofocus>
                 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#student-submission-close-icon"></use></svg>
               </button>
@@ -701,7 +701,7 @@
                   </svg>
                 </span>
                 <h2 id="task-saved-title">Đã lưu thay đổi</h2>
-                <p id="task-saved-message">Công việc đã được cập nhật.</p>
+                <p id="task-saved-message" hidden></p>
               </div>
             </dialog>
 
@@ -4313,7 +4313,7 @@
           <span class="submission-upload__label">Ghi chú cho giảng viên</span>
           <textarea name="ghi-chu" rows="3" placeholder="Nhập ghi chú cho giảng viên nếu có..."></textarea>
         </label>
-        <p class="submission-upload__scope">Bài nộp được lưu trên trình duyệt này.</p>
+        <p class="submission-upload__scope" hidden>Bài nộp được lưu trên trình duyệt này.</p>
         <p class="submission-upload__error" role="alert" hidden></p>
         <div class="submission-dialog__actions">
 
@@ -4336,7 +4336,7 @@
     </template>
     <script src="../../assets/js/shared/download-file.js" defer></script>
     <script src="../../assets/js/services/student-submissions-service.js?v=20261128-db-merge" defer></script>
-    <script src="../../assets/js/pages/student/topic-detail/submission-upload.js?v=20261128-db-merge" defer></script>
+    <script src="../../assets/js/pages/student/topic-detail/submission-upload.js?v=20261129-upload-note" defer></script>
     <script src="../../assets/js/shared/submission-file-list.js" defer></script>
     <script src="../../assets/js/pages/student/topic-detail/submission-zip.js" defer></script>
     <script src="../../assets/js/pages/student/topic-detail/submissions.js?v=20261126-submission-notice" defer></script>

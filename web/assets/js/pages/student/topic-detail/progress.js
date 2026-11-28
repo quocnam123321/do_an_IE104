@@ -20,6 +20,7 @@
   const detailDialog = panel.querySelector('#task-detail-dialog');
   const showComments = ui.mountTaskComments(detailDialog, 'student');
   const savedDialog = panel.querySelector('#task-saved-dialog');
+  const savedMessage = savedDialog.querySelector('#task-saved-message');
   const detailActions = detailDialog.querySelector('footer');
   const editDetailButton = detailActions.querySelector('[data-task-detail-action="edit"]');
   const dialogs = { add: document.getElementById('task-add-popover'), edit: document.getElementById('task-edit-cv-01'), remove: document.getElementById('task-delete-cv-01') };
@@ -349,7 +350,10 @@
         savedDialog.dataset.taskId = taskId || '';
         savedDialog.dataset.action = key;
         savedDialog.querySelector('h2').textContent = key === 'add' ? 'Thêm công việc thành công' : key === 'remove' ? 'Xóa công việc thành công' : 'Cập nhật công việc thành công';
-        savedDialog.querySelector('#task-saved-message').textContent = key === 'add' ? 'Công việc đã được thêm vào bảng tiến độ.' : key === 'remove' ? 'Công việc đã được xóa khỏi bảng tiến độ.' : 'Công việc đã được cập nhật.';
+        savedMessage.textContent = key === 'add' ? 'Công việc đã được thêm vào bảng tiến độ.' : key === 'remove' ? 'Công việc đã được xóa khỏi bảng tiến độ.' : '';
+        savedMessage.hidden = key === 'edit';
+        if (savedMessage.hidden) savedDialog.removeAttribute('aria-describedby');
+        else savedDialog.setAttribute('aria-describedby', savedMessage.id);
         savedDialog.showModal();
       } catch (failure) { showError(key, failure); }
       finally { saving = false; }

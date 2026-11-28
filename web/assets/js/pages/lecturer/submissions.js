@@ -34,6 +34,13 @@
   const { el, button, field, modal, service } = ui;
   const uploadsService = app.services.studentSubmissions;
   const panel = ui.region('submissions-section', 'bai-nop');
+  const feedbackSuccess = document.getElementById('submission-feedback-success');
+  feedbackSuccess.querySelector('.success-dialog__close').addEventListener('click', () => feedbackSuccess.close());
+  feedbackSuccess.addEventListener('close', () => {
+    const submissionId = CSS.escape(feedbackSuccess.dataset.submissionId);
+    const control = panel.querySelector(`[data-submission-id="${submissionId}"] .submission-board-card__feedback`);
+    (control || panel).focus({ preventScroll: true });
+  });
   let deleteMode = false;
   let loadingRequirement = false;
   let requestVersion = 0;
@@ -550,11 +557,15 @@
         const feedback = values.get('submission-feedback');
         return item.files ? uploadsService.reviewUpload(snapshot.projectId, item, feedback)
           : service.saveFeedback(snapshot.projectId, item.id, feedback, snapshot.revision);
-      }, item.isDatabaseSubmission ? 'Đã lưu phản hồi.' : undefined, {
+      }, null, {
         showCancel: false,
         submitDisabled: feedbackLocked,
         className: 'submission-feedback-dialog',
         closeIcon: createSymbolIcon('submission-feedback-close-icon'),
+        onSuccess: () => {
+          feedbackSuccess.dataset.submissionId = item.id;
+          feedbackSuccess.showModal();
+        },
         beforeSubmit({ form, submitButton, heading }) {
           const readout = form.querySelector('.submission-feedback-dialog__readout');
           if (!readout) return;

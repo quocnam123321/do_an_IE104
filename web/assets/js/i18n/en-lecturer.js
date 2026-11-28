@@ -537,6 +537,7 @@ Object.assign(globalThis.ie104English ??= {}, {
   "Chưa có nội dung tệp.": "No file content available.",
   "Không đọc được tệp đã lưu.": "Unable to read the saved file.",
   "Lưu phản hồi": "Save Feedback",
+  "Phản hồi thành công": "Feedback saved successfully",
   "Sửa phản hồi": "Edit Feedback",
   "Nội dung phản hồi": "Feedback",
   "Chỉ tải được bài đã có nội dung tệp thật. Bài mới có tên tệp sẽ chưa bật tải xuống.": "Only submissions with file contents can be downloaded. A file name alone is not enough to enable downloads.",

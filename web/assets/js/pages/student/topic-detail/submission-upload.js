@@ -26,8 +26,7 @@
     const isFile = location.protocol === 'file:';
     const scopeText = isFile ? 'Mở website qua localhost để lưu bài nộp.' : scope.textContent;
     const projectId = () => document.body.dataset.projectId;
-    const databaseScope = 'Tối đa 10 tệp, tổng dung lượng 20 MiB. Giảng viên có thể tải tệp từ thiết bị khác.';
-    const currentScope = () => service.usesDatabase(projectId()) ? databaseScope : scopeText;
+    const currentScope = () => !isFile && service.usesDatabase(projectId()) ? '' : scopeText;
     let files = [];
     let requirement;
     let savedAt;
@@ -39,6 +38,11 @@
     function showError(message = '') {
       error.textContent = message;
       error.hidden = !message;
+    }
+
+    function showScope(message) {
+      scope.textContent = message;
+      scope.hidden = !message;
     }
 
     function updateControls() {
@@ -143,11 +147,11 @@
       showError();
       loading = !isFile && !files.length && (fromServer || sampleFiles.length) ? new AbortController() : null;
       if (loading) {
-        scope.textContent = 'Đang tải tệp đã nộp…';
+        showScope('Đang tải tệp đã nộp…');
       } else if (!isFile && editing && !files.length) {
-        scope.textContent = 'Tệp cũ chưa có trên trình duyệt này. Chọn tệp để cập nhật bài nộp.';
+        showScope('Tệp cũ chưa có trên trình duyệt này. Chọn tệp để cập nhật bài nộp.');
       } else {
-        scope.textContent = currentScope();
+        showScope(currentScope());
       }
       renderFiles();
       trigger?.closest('dialog')?.close();
@@ -173,7 +177,7 @@
       } finally {
         if (loading === controller) {
           loading = null;
-          scope.textContent = currentScope();
+          showScope(currentScope());
           renderFiles();
         }
       }

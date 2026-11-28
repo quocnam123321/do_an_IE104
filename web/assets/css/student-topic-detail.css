@@ -145,6 +145,20 @@
   line-height: var(--leading-normal);
 }
 
+.task-saved-dialog[data-action="edit"] {
+  width: min(24rem, calc(100% - 2rem));
+  padding: var(--space-6);
+}
+
+.task-saved-dialog[data-action="edit"] .success-dialog__content {
+  gap: var(--space-3);
+}
+
+.task-saved-dialog[data-action="edit"] h2 {
+  font-size: var(--text-xl);
+  text-wrap: balance;
+}
+
 .active-topic-page #tien-do .task-editor {
   width: min(42rem, calc(100% - 2rem));
   padding: 0;
