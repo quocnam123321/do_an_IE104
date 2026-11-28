@@ -32,12 +32,13 @@
   }
 
   function performerCell(topic) {
+    if (topic.group) {
+      return `<span class="admin-catalog-person" translate="no">${escapeHtml(topic.group)}</span>`;
+    }
     const member = topic.members.find(person => person.role === "nhom-truong") ?? topic.members[0];
-    if (!topic.group && !member) return '<span class="admin-code">Chưa ghi nhận</span>';
-    const group = topic.group ? `<strong>${escapeHtml(topic.group)}</strong>` : "";
-    const performer = member ? `<span>${escapeHtml(member.name)}
-      ${member.code ? `<span class="admin-code">· ${escapeHtml(member.code)}</span>` : ""}</span>` : "";
-    return `<span class="admin-catalog-person" translate="no">${group}${performer}</span>`;
+    if (!member) return '<span class="admin-code">Chưa ghi nhận</span>';
+    return `<span class="admin-catalog-person" translate="no"><span>${escapeHtml(member.name)}
+      ${member.code ? `<span class="admin-code">· ${escapeHtml(member.code)}</span>` : ""}</span></span>`;
   }
 
   const dateAndTime = new Intl.DateTimeFormat("vi-VN", {
