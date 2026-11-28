@@ -385,7 +385,7 @@
         rgb(var(--research-hero-overlay, 255 255 255) / 0.94) 58%,
         rgb(var(--research-hero-overlay, 255 255 255) / 0.45) 100%
       ),
-      url('../images/research-campus.webp') right center / cover no-repeat;
+      url('../images/research-campus-mobile.webp') right center / cover no-repeat;
   }
 }
 

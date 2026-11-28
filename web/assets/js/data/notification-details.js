@@ -66,7 +66,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-07-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=07" aria-label="Đọc thông báo: [KH&amp;KTTT] TỔNG KẾT LỄ BẢO VỆ KLTN HKI NH 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-07-title"><a href="chi-tiet-thong-bao.html?id=07">[KH&amp;KTTT] TỔNG KẾT LỄ BẢO VỆ KLTN HKI NH 2024 - 2025</a></h3>
@@ -77,7 +77,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-13-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=13" aria-label="Đọc thông báo: [KH&amp;KTTT] TỔNG KẾT LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 - NĂM 2023">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-13-title"><a href="chi-tiet-thong-bao.html?id=13">[KH&amp;KTTT] TỔNG KẾT LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 - NĂM 2023</a></h3>
@@ -88,7 +88,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-18-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=18" aria-label="Đọc thông báo: [KH&amp;KTTT] VINH DANH SINH VIÊN ĐẠT THÀNH TÍCH CAO TRONG LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 - NĂM HỌC 2021-2022 NGÀNH CNTT, KHDL">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-18-title"><a href="chi-tiet-thong-bao.html?id=18">[KH&amp;KTTT] VINH DANH SINH VIÊN ĐẠT THÀNH TÍCH CAO TRONG LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 - NĂM HỌC 2021-2022 NGÀNH CNTT, KHDL</a></h3>
@@ -99,7 +99,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-19-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=19" aria-label="Đọc thông báo: [KH&amp;KTTT] [TỔNG KẾT] LỄ TỐT NGHIỆP VÀ TRAO BẰNG KHOA KHOA HỌC VÀ KỸ THUẬT THÔNG TIN, ĐỢT 1 NĂM 2022">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-19-title"><a href="chi-tiet-thong-bao.html?id=19">[KH&amp;KTTT] [TỔNG KẾT] LỄ TỐT NGHIỆP VÀ TRAO BẰNG KHOA KHOA HỌC VÀ KỸ THUẬT THÔNG TIN, ĐỢT 1 NĂM 2022</a></h3>
@@ -138,7 +138,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-05-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=05" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG TIN HỘI ĐỒNG BẢO VỆ KHÓA LUẬN TỐT NGHIỆP HỌC KỲ II NĂM HỌC 2024-2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-05-title"><a href="chi-tiet-thong-bao.html?id=05">[KH&amp;KTTT] THÔNG TIN HỘI ĐỒNG BẢO VỆ KHÓA LUẬN TỐT NGHIỆP HỌC KỲ II NĂM HỌC 2024-2025</a></h3>
@@ -149,7 +149,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-08-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=08" aria-label="Đọc thông báo: [KH&amp;KTTT] HỘI ĐỒNG BẢO VỆ KLTN HKI NH 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-08-title"><a href="chi-tiet-thong-bao.html?id=08">[KH&amp;KTTT] HỘI ĐỒNG BẢO VỆ KLTN HKI NH 2024 - 2025</a></h3>
@@ -160,7 +160,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-14-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=14" aria-label="Đọc thông báo: [KH&amp;KTTT] LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 NĂM HỌC 2022 - 2023">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-14-title"><a href="chi-tiet-thong-bao.html?id=14">[KH&amp;KTTT] LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 NĂM HỌC 2022 - 2023</a></h3>
@@ -171,7 +171,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-15-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=15" aria-label="Đọc thông báo: [KH&amp;KTTT] BẢO VỆ KHÓA LUẬN TỐT NGHIỆP - ĐỢT 1 - NĂM HỌC 2022 - 2023">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-15-title"><a href="chi-tiet-thong-bao.html?id=15">[KH&amp;KTTT] BẢO VỆ KHÓA LUẬN TỐT NGHIỆP - ĐỢT 1 - NĂM HỌC 2022 - 2023</a></h3>
@@ -222,7 +222,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-04-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=04" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO KẾ HOẠCH THỰC HIỆN KLTN HỌC KỲ I NĂM HỌC 2025 - 2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-04-title"><a href="chi-tiet-thong-bao.html?id=04">[KH&amp;KTTT] THÔNG BÁO KẾ HOẠCH THỰC HIỆN KLTN HỌC KỲ I NĂM HỌC 2025 - 2026</a></h3>
@@ -233,7 +233,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-09-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=09" aria-label="Đọc thông báo: [KH&amp;KTTT] KẾ HOẠCH HỌC VỤ ĐỒ ÁN HKII NĂM HỌC 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-09-title"><a href="chi-tiet-thong-bao.html?id=09">[KH&amp;KTTT] KẾ HOẠCH HỌC VỤ ĐỒ ÁN HKII NĂM HỌC 2024 - 2025</a></h3>
@@ -244,7 +244,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-10-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=10" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO HỌC VỤ KLTN_HKII_NH 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-10-title"><a href="chi-tiet-thong-bao.html?id=10">[KH&amp;KTTT] THÔNG BÁO HỌC VỤ KLTN_HKII_NH 2024 - 2025</a></h3>
@@ -255,7 +255,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-12-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=12" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO THỰC HIỆN KLTN HKI NĂM HỌC 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-12-title"><a href="chi-tiet-thong-bao.html?id=12">[KH&amp;KTTT] THÔNG BÁO THỰC HIỆN KLTN HKI NĂM HỌC 2024 - 2025</a></h3>
@@ -317,7 +317,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-03-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=03" aria-label="Đọc thông báo: [KH&amp;KTTT] KẾ HOẠCH THỰC HIỆN HỌC PHẦN ĐỒ ÁN_HKI_NH2025 - 2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-03-title"><a href="chi-tiet-thong-bao.html?id=03">[KH&amp;KTTT] KẾ HOẠCH THỰC HIỆN HỌC PHẦN ĐỒ ÁN_HKI_NH2025 - 2026</a></h3>
@@ -328,7 +328,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-09-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=09" aria-label="Đọc thông báo: [KH&amp;KTTT] KẾ HOẠCH HỌC VỤ ĐỒ ÁN HKII NĂM HỌC 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-09-title"><a href="chi-tiet-thong-bao.html?id=09">[KH&amp;KTTT] KẾ HOẠCH HỌC VỤ ĐỒ ÁN HKII NĂM HỌC 2024 - 2025</a></h3>
@@ -339,7 +339,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-10-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=10" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO HỌC VỤ KLTN_HKII_NH 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-10-title"><a href="chi-tiet-thong-bao.html?id=10">[KH&amp;KTTT] THÔNG BÁO HỌC VỤ KLTN_HKII_NH 2024 - 2025</a></h3>
@@ -350,7 +350,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-12-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=12" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO THỰC HIỆN KLTN HKI NĂM HỌC 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-12-title"><a href="chi-tiet-thong-bao.html?id=12">[KH&amp;KTTT] THÔNG BÁO THỰC HIỆN KLTN HKI NĂM HỌC 2024 - 2025</a></h3>
@@ -390,7 +390,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-02-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=02" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO THỜI GIAN BẢO VỆ KHÓA LUẬN TỐT NGHIỆP HỌC KỲ II NĂM HỌC 2025-2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-02-title"><a href="chi-tiet-thong-bao.html?id=02">[KH&amp;KTTT] THÔNG BÁO THỜI GIAN BẢO VỆ KHÓA LUẬN TỐT NGHIỆP HỌC KỲ II NĂM HỌC 2025-2026</a></h3>
@@ -401,7 +401,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-08-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=08" aria-label="Đọc thông báo: [KH&amp;KTTT] HỘI ĐỒNG BẢO VỆ KLTN HKI NH 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-08-title"><a href="chi-tiet-thong-bao.html?id=08">[KH&amp;KTTT] HỘI ĐỒNG BẢO VỆ KLTN HKI NH 2024 - 2025</a></h3>
@@ -412,7 +412,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-14-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=14" aria-label="Đọc thông báo: [KH&amp;KTTT] LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 NĂM HỌC 2022 - 2023">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-14-title"><a href="chi-tiet-thong-bao.html?id=14">[KH&amp;KTTT] LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 NĂM HỌC 2022 - 2023</a></h3>
@@ -423,7 +423,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-15-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=15" aria-label="Đọc thông báo: [KH&amp;KTTT] BẢO VỆ KHÓA LUẬN TỐT NGHIỆP - ĐỢT 1 - NĂM HỌC 2022 - 2023">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-15-title"><a href="chi-tiet-thong-bao.html?id=15">[KH&amp;KTTT] BẢO VỆ KHÓA LUẬN TỐT NGHIỆP - ĐỢT 1 - NĂM HỌC 2022 - 2023</a></h3>
@@ -475,7 +475,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-11-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=11" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO HĐ BÁO CÁO GIỮA KỲ KLTN HKI NH 2024-2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-11-title"><a href="chi-tiet-thong-bao.html?id=11">[KH&amp;KTTT] THÔNG BÁO HĐ BÁO CÁO GIỮA KỲ KLTN HKI NH 2024-2025</a></h3>
@@ -486,7 +486,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-16-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=16" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO CUỐI KỲ KHÓA LUẬN TỐT NGHIỆP HK I NĂM HỌC 2022 - 2023">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-16-title"><a href="chi-tiet-thong-bao.html?id=16">[KH&amp;KTTT] THÔNG BÁO CUỐI KỲ KHÓA LUẬN TỐT NGHIỆP HK I NĂM HỌC 2022 - 2023</a></h3>
@@ -497,7 +497,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-20-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=20" aria-label="Đọc thông báo: [KH&amp;KTTT] KẾT QUẢ XÉT DUYỆT ĐỀ CƯƠNG KLTN HK2 2021-2022">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-20-title"><a href="chi-tiet-thong-bao.html?id=20">[KH&amp;KTTT] KẾT QUẢ XÉT DUYỆT ĐỀ CƯƠNG KLTN HK2 2021-2022</a></h3>
@@ -508,7 +508,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-21-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=21" aria-label="Đọc thông báo: [KH&amp;KTTT] NỘP ĐỀ CƯƠNG KHÓA LUẬN TỐT NGHIỆP">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-21-title"><a href="chi-tiet-thong-bao.html?id=21">[KH&amp;KTTT] NỘP ĐỀ CƯƠNG KHÓA LUẬN TỐT NGHIỆP</a></h3>
@@ -544,7 +544,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-01-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=01" aria-label="Đọc thông báo: [KH&amp;KTTT] VINH DANH SINH VIÊN ĐẠT ĐIỂM KLTN CAO NHẤT HKII NĂM HỌC 2025-2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-01-title"><a href="chi-tiet-thong-bao.html?id=01">[KH&amp;KTTT] VINH DANH SINH VIÊN ĐẠT ĐIỂM KLTN CAO NHẤT HKII NĂM HỌC 2025-2026</a></h3>
@@ -555,7 +555,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-13-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=13" aria-label="Đọc thông báo: [KH&amp;KTTT] TỔNG KẾT LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 - NĂM 2023">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-13-title"><a href="chi-tiet-thong-bao.html?id=13">[KH&amp;KTTT] TỔNG KẾT LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 - NĂM 2023</a></h3>
@@ -566,7 +566,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-18-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=18" aria-label="Đọc thông báo: [KH&amp;KTTT] VINH DANH SINH VIÊN ĐẠT THÀNH TÍCH CAO TRONG LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 - NĂM HỌC 2021-2022 NGÀNH CNTT, KHDL">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-18-title"><a href="chi-tiet-thong-bao.html?id=18">[KH&amp;KTTT] VINH DANH SINH VIÊN ĐẠT THÀNH TÍCH CAO TRONG LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 - NĂM HỌC 2021-2022 NGÀNH CNTT, KHDL</a></h3>
@@ -577,7 +577,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-19-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=19" aria-label="Đọc thông báo: [KH&amp;KTTT] [TỔNG KẾT] LỄ TỐT NGHIỆP VÀ TRAO BẰNG KHOA KHOA HỌC VÀ KỸ THUẬT THÔNG TIN, ĐỢT 1 NĂM 2022">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-19-title"><a href="chi-tiet-thong-bao.html?id=19">[KH&amp;KTTT] [TỔNG KẾT] LỄ TỐT NGHIỆP VÀ TRAO BẰNG KHOA KHOA HỌC VÀ KỸ THUẬT THÔNG TIN, ĐỢT 1 NĂM 2022</a></h3>
@@ -615,7 +615,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-02-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=02" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO THỜI GIAN BẢO VỆ KHÓA LUẬN TỐT NGHIỆP HỌC KỲ II NĂM HỌC 2025-2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-02-title"><a href="chi-tiet-thong-bao.html?id=02">[KH&amp;KTTT] THÔNG BÁO THỜI GIAN BẢO VỆ KHÓA LUẬN TỐT NGHIỆP HỌC KỲ II NĂM HỌC 2025-2026</a></h3>
@@ -626,7 +626,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-05-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=05" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG TIN HỘI ĐỒNG BẢO VỆ KHÓA LUẬN TỐT NGHIỆP HỌC KỲ II NĂM HỌC 2024-2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-05-title"><a href="chi-tiet-thong-bao.html?id=05">[KH&amp;KTTT] THÔNG TIN HỘI ĐỒNG BẢO VỆ KHÓA LUẬN TỐT NGHIỆP HỌC KỲ II NĂM HỌC 2024-2025</a></h3>
@@ -637,7 +637,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-14-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=14" aria-label="Đọc thông báo: [KH&amp;KTTT] LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 NĂM HỌC 2022 - 2023">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-14-title"><a href="chi-tiet-thong-bao.html?id=14">[KH&amp;KTTT] LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 NĂM HỌC 2022 - 2023</a></h3>
@@ -648,7 +648,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-15-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=15" aria-label="Đọc thông báo: [KH&amp;KTTT] BẢO VỆ KHÓA LUẬN TỐT NGHIỆP - ĐỢT 1 - NĂM HỌC 2022 - 2023">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-15-title"><a href="chi-tiet-thong-bao.html?id=15">[KH&amp;KTTT] BẢO VỆ KHÓA LUẬN TỐT NGHIỆP - ĐỢT 1 - NĂM HỌC 2022 - 2023</a></h3>
@@ -719,7 +719,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-03-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=03" aria-label="Đọc thông báo: [KH&amp;KTTT] KẾ HOẠCH THỰC HIỆN HỌC PHẦN ĐỒ ÁN_HKI_NH2025 - 2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-03-title"><a href="chi-tiet-thong-bao.html?id=03">[KH&amp;KTTT] KẾ HOẠCH THỰC HIỆN HỌC PHẦN ĐỒ ÁN_HKI_NH2025 - 2026</a></h3>
@@ -730,7 +730,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-04-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=04" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO KẾ HOẠCH THỰC HIỆN KLTN HỌC KỲ I NĂM HỌC 2025 - 2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-04-title"><a href="chi-tiet-thong-bao.html?id=04">[KH&amp;KTTT] THÔNG BÁO KẾ HOẠCH THỰC HIỆN KLTN HỌC KỲ I NĂM HỌC 2025 - 2026</a></h3>
@@ -741,7 +741,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-10-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=10" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO HỌC VỤ KLTN_HKII_NH 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-10-title"><a href="chi-tiet-thong-bao.html?id=10">[KH&amp;KTTT] THÔNG BÁO HỌC VỤ KLTN_HKII_NH 2024 - 2025</a></h3>
@@ -752,7 +752,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-12-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=12" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO THỰC HIỆN KLTN HKI NĂM HỌC 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-12-title"><a href="chi-tiet-thong-bao.html?id=12">[KH&amp;KTTT] THÔNG BÁO THỰC HIỆN KLTN HKI NĂM HỌC 2024 - 2025</a></h3>
@@ -869,7 +869,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-03-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=03" aria-label="Đọc thông báo: [KH&amp;KTTT] KẾ HOẠCH THỰC HIỆN HỌC PHẦN ĐỒ ÁN_HKI_NH2025 - 2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-03-title"><a href="chi-tiet-thong-bao.html?id=03">[KH&amp;KTTT] KẾ HOẠCH THỰC HIỆN HỌC PHẦN ĐỒ ÁN_HKI_NH2025 - 2026</a></h3>
@@ -880,7 +880,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-04-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=04" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO KẾ HOẠCH THỰC HIỆN KLTN HỌC KỲ I NĂM HỌC 2025 - 2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-04-title"><a href="chi-tiet-thong-bao.html?id=04">[KH&amp;KTTT] THÔNG BÁO KẾ HOẠCH THỰC HIỆN KLTN HỌC KỲ I NĂM HỌC 2025 - 2026</a></h3>
@@ -891,7 +891,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-09-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=09" aria-label="Đọc thông báo: [KH&amp;KTTT] KẾ HOẠCH HỌC VỤ ĐỒ ÁN HKII NĂM HỌC 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-09-title"><a href="chi-tiet-thong-bao.html?id=09">[KH&amp;KTTT] KẾ HOẠCH HỌC VỤ ĐỒ ÁN HKII NĂM HỌC 2024 - 2025</a></h3>
@@ -902,7 +902,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-12-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=12" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO THỰC HIỆN KLTN HKI NĂM HỌC 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-12-title"><a href="chi-tiet-thong-bao.html?id=12">[KH&amp;KTTT] THÔNG BÁO THỰC HIỆN KLTN HKI NĂM HỌC 2024 - 2025</a></h3>
@@ -958,7 +958,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-06-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=06" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO KẾT QUẢ BÁO CÁO TIẾN ĐỘ GIỮA KỲ KLTN_HKII_NH 22024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-06-title"><a href="chi-tiet-thong-bao.html?id=06">[KH&amp;KTTT] THÔNG BÁO KẾT QUẢ BÁO CÁO TIẾN ĐỘ GIỮA KỲ KLTN_HKII_NH 22024 - 2025</a></h3>
@@ -969,7 +969,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-16-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=16" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO CUỐI KỲ KHÓA LUẬN TỐT NGHIỆP HK I NĂM HỌC 2022 - 2023">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-16-title"><a href="chi-tiet-thong-bao.html?id=16">[KH&amp;KTTT] THÔNG BÁO CUỐI KỲ KHÓA LUẬN TỐT NGHIỆP HK I NĂM HỌC 2022 - 2023</a></h3>
@@ -980,7 +980,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-20-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=20" aria-label="Đọc thông báo: [KH&amp;KTTT] KẾT QUẢ XÉT DUYỆT ĐỀ CƯƠNG KLTN HK2 2021-2022">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-20-title"><a href="chi-tiet-thong-bao.html?id=20">[KH&amp;KTTT] KẾT QUẢ XÉT DUYỆT ĐỀ CƯƠNG KLTN HK2 2021-2022</a></h3>
@@ -991,7 +991,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-21-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=21" aria-label="Đọc thông báo: [KH&amp;KTTT] NỘP ĐỀ CƯƠNG KHÓA LUẬN TỐT NGHIỆP">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-21-title"><a href="chi-tiet-thong-bao.html?id=21">[KH&amp;KTTT] NỘP ĐỀ CƯƠNG KHÓA LUẬN TỐT NGHIỆP</a></h3>
@@ -1108,7 +1108,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-03-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=03" aria-label="Đọc thông báo: [KH&amp;KTTT] KẾ HOẠCH THỰC HIỆN HỌC PHẦN ĐỒ ÁN_HKI_NH2025 - 2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-03-title"><a href="chi-tiet-thong-bao.html?id=03">[KH&amp;KTTT] KẾ HOẠCH THỰC HIỆN HỌC PHẦN ĐỒ ÁN_HKI_NH2025 - 2026</a></h3>
@@ -1119,7 +1119,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-04-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=04" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO KẾ HOẠCH THỰC HIỆN KLTN HỌC KỲ I NĂM HỌC 2025 - 2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-04-title"><a href="chi-tiet-thong-bao.html?id=04">[KH&amp;KTTT] THÔNG BÁO KẾ HOẠCH THỰC HIỆN KLTN HỌC KỲ I NĂM HỌC 2025 - 2026</a></h3>
@@ -1130,7 +1130,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-09-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=09" aria-label="Đọc thông báo: [KH&amp;KTTT] KẾ HOẠCH HỌC VỤ ĐỒ ÁN HKII NĂM HỌC 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-09-title"><a href="chi-tiet-thong-bao.html?id=09">[KH&amp;KTTT] KẾ HOẠCH HỌC VỤ ĐỒ ÁN HKII NĂM HỌC 2024 - 2025</a></h3>
@@ -1141,7 +1141,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-10-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=10" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO HỌC VỤ KLTN_HKII_NH 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-10-title"><a href="chi-tiet-thong-bao.html?id=10">[KH&amp;KTTT] THÔNG BÁO HỌC VỤ KLTN_HKII_NH 2024 - 2025</a></h3>
@@ -1191,7 +1191,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-01-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=01" aria-label="Đọc thông báo: [KH&amp;KTTT] VINH DANH SINH VIÊN ĐẠT ĐIỂM KLTN CAO NHẤT HKII NĂM HỌC 2025-2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-01-title"><a href="chi-tiet-thong-bao.html?id=01">[KH&amp;KTTT] VINH DANH SINH VIÊN ĐẠT ĐIỂM KLTN CAO NHẤT HKII NĂM HỌC 2025-2026</a></h3>
@@ -1202,7 +1202,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-07-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=07" aria-label="Đọc thông báo: [KH&amp;KTTT] TỔNG KẾT LỄ BẢO VỆ KLTN HKI NH 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-07-title"><a href="chi-tiet-thong-bao.html?id=07">[KH&amp;KTTT] TỔNG KẾT LỄ BẢO VỆ KLTN HKI NH 2024 - 2025</a></h3>
@@ -1213,7 +1213,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-18-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=18" aria-label="Đọc thông báo: [KH&amp;KTTT] VINH DANH SINH VIÊN ĐẠT THÀNH TÍCH CAO TRONG LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 - NĂM HỌC 2021-2022 NGÀNH CNTT, KHDL">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-18-title"><a href="chi-tiet-thong-bao.html?id=18">[KH&amp;KTTT] VINH DANH SINH VIÊN ĐẠT THÀNH TÍCH CAO TRONG LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 - NĂM HỌC 2021-2022 NGÀNH CNTT, KHDL</a></h3>
@@ -1224,7 +1224,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-19-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=19" aria-label="Đọc thông báo: [KH&amp;KTTT] [TỔNG KẾT] LỄ TỐT NGHIỆP VÀ TRAO BẰNG KHOA KHOA HỌC VÀ KỸ THUẬT THÔNG TIN, ĐỢT 1 NĂM 2022">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-19-title"><a href="chi-tiet-thong-bao.html?id=19">[KH&amp;KTTT] [TỔNG KẾT] LỄ TỐT NGHIỆP VÀ TRAO BẰNG KHOA KHOA HỌC VÀ KỸ THUẬT THÔNG TIN, ĐỢT 1 NĂM 2022</a></h3>
@@ -1267,7 +1267,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-02-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=02" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO THỜI GIAN BẢO VỆ KHÓA LUẬN TỐT NGHIỆP HỌC KỲ II NĂM HỌC 2025-2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-02-title"><a href="chi-tiet-thong-bao.html?id=02">[KH&amp;KTTT] THÔNG BÁO THỜI GIAN BẢO VỆ KHÓA LUẬN TỐT NGHIỆP HỌC KỲ II NĂM HỌC 2025-2026</a></h3>
@@ -1278,7 +1278,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-05-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=05" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG TIN HỘI ĐỒNG BẢO VỆ KHÓA LUẬN TỐT NGHIỆP HỌC KỲ II NĂM HỌC 2024-2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-05-title"><a href="chi-tiet-thong-bao.html?id=05">[KH&amp;KTTT] THÔNG TIN HỘI ĐỒNG BẢO VỆ KHÓA LUẬN TỐT NGHIỆP HỌC KỲ II NĂM HỌC 2024-2025</a></h3>
@@ -1289,7 +1289,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-08-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=08" aria-label="Đọc thông báo: [KH&amp;KTTT] HỘI ĐỒNG BẢO VỆ KLTN HKI NH 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-08-title"><a href="chi-tiet-thong-bao.html?id=08">[KH&amp;KTTT] HỘI ĐỒNG BẢO VỆ KLTN HKI NH 2024 - 2025</a></h3>
@@ -1300,7 +1300,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-15-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=15" aria-label="Đọc thông báo: [KH&amp;KTTT] BẢO VỆ KHÓA LUẬN TỐT NGHIỆP - ĐỢT 1 - NĂM HỌC 2022 - 2023">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-15-title"><a href="chi-tiet-thong-bao.html?id=15">[KH&amp;KTTT] BẢO VỆ KHÓA LUẬN TỐT NGHIỆP - ĐỢT 1 - NĂM HỌC 2022 - 2023</a></h3>
@@ -1337,7 +1337,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-02-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=02" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO THỜI GIAN BẢO VỆ KHÓA LUẬN TỐT NGHIỆP HỌC KỲ II NĂM HỌC 2025-2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-02-title"><a href="chi-tiet-thong-bao.html?id=02">[KH&amp;KTTT] THÔNG BÁO THỜI GIAN BẢO VỆ KHÓA LUẬN TỐT NGHIỆP HỌC KỲ II NĂM HỌC 2025-2026</a></h3>
@@ -1348,7 +1348,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-05-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=05" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG TIN HỘI ĐỒNG BẢO VỆ KHÓA LUẬN TỐT NGHIỆP HỌC KỲ II NĂM HỌC 2024-2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-05-title"><a href="chi-tiet-thong-bao.html?id=05">[KH&amp;KTTT] THÔNG TIN HỘI ĐỒNG BẢO VỆ KHÓA LUẬN TỐT NGHIỆP HỌC KỲ II NĂM HỌC 2024-2025</a></h3>
@@ -1359,7 +1359,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-08-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=08" aria-label="Đọc thông báo: [KH&amp;KTTT] HỘI ĐỒNG BẢO VỆ KLTN HKI NH 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-08-title"><a href="chi-tiet-thong-bao.html?id=08">[KH&amp;KTTT] HỘI ĐỒNG BẢO VỆ KLTN HKI NH 2024 - 2025</a></h3>
@@ -1370,7 +1370,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-14-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=14" aria-label="Đọc thông báo: [KH&amp;KTTT] LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 NĂM HỌC 2022 - 2023">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-14-title"><a href="chi-tiet-thong-bao.html?id=14">[KH&amp;KTTT] LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 NĂM HỌC 2022 - 2023</a></h3>
@@ -1405,7 +1405,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-06-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=06" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO KẾT QUẢ BÁO CÁO TIẾN ĐỘ GIỮA KỲ KLTN_HKII_NH 22024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-06-title"><a href="chi-tiet-thong-bao.html?id=06">[KH&amp;KTTT] THÔNG BÁO KẾT QUẢ BÁO CÁO TIẾN ĐỘ GIỮA KỲ KLTN_HKII_NH 22024 - 2025</a></h3>
@@ -1416,7 +1416,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-11-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=11" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO HĐ BÁO CÁO GIỮA KỲ KLTN HKI NH 2024-2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-11-title"><a href="chi-tiet-thong-bao.html?id=11">[KH&amp;KTTT] THÔNG BÁO HĐ BÁO CÁO GIỮA KỲ KLTN HKI NH 2024-2025</a></h3>
@@ -1427,7 +1427,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-20-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=20" aria-label="Đọc thông báo: [KH&amp;KTTT] KẾT QUẢ XÉT DUYỆT ĐỀ CƯƠNG KLTN HK2 2021-2022">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-20-title"><a href="chi-tiet-thong-bao.html?id=20">[KH&amp;KTTT] KẾT QUẢ XÉT DUYỆT ĐỀ CƯƠNG KLTN HK2 2021-2022</a></h3>
@@ -1438,7 +1438,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-21-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=21" aria-label="Đọc thông báo: [KH&amp;KTTT] NỘP ĐỀ CƯƠNG KHÓA LUẬN TỐT NGHIỆP">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-21-title"><a href="chi-tiet-thong-bao.html?id=21">[KH&amp;KTTT] NỘP ĐỀ CƯƠNG KHÓA LUẬN TỐT NGHIỆP</a></h3>
@@ -1517,7 +1517,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-03-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=03" aria-label="Đọc thông báo: [KH&amp;KTTT] KẾ HOẠCH THỰC HIỆN HỌC PHẦN ĐỒ ÁN_HKI_NH2025 - 2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-03-title"><a href="chi-tiet-thong-bao.html?id=03">[KH&amp;KTTT] KẾ HOẠCH THỰC HIỆN HỌC PHẦN ĐỒ ÁN_HKI_NH2025 - 2026</a></h3>
@@ -1528,7 +1528,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-04-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=04" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO KẾ HOẠCH THỰC HIỆN KLTN HỌC KỲ I NĂM HỌC 2025 - 2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-04-title"><a href="chi-tiet-thong-bao.html?id=04">[KH&amp;KTTT] THÔNG BÁO KẾ HOẠCH THỰC HIỆN KLTN HỌC KỲ I NĂM HỌC 2025 - 2026</a></h3>
@@ -1539,7 +1539,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-09-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=09" aria-label="Đọc thông báo: [KH&amp;KTTT] KẾ HOẠCH HỌC VỤ ĐỒ ÁN HKII NĂM HỌC 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-09-title"><a href="chi-tiet-thong-bao.html?id=09">[KH&amp;KTTT] KẾ HOẠCH HỌC VỤ ĐỒ ÁN HKII NĂM HỌC 2024 - 2025</a></h3>
@@ -1550,7 +1550,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-10-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=10" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO HỌC VỤ KLTN_HKII_NH 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-10-title"><a href="chi-tiet-thong-bao.html?id=10">[KH&amp;KTTT] THÔNG BÁO HỌC VỤ KLTN_HKII_NH 2024 - 2025</a></h3>
@@ -1607,7 +1607,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-01-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=01" aria-label="Đọc thông báo: [KH&amp;KTTT] VINH DANH SINH VIÊN ĐẠT ĐIỂM KLTN CAO NHẤT HKII NĂM HỌC 2025-2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-01-title"><a href="chi-tiet-thong-bao.html?id=01">[KH&amp;KTTT] VINH DANH SINH VIÊN ĐẠT ĐIỂM KLTN CAO NHẤT HKII NĂM HỌC 2025-2026</a></h3>
@@ -1618,7 +1618,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-07-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=07" aria-label="Đọc thông báo: [KH&amp;KTTT] TỔNG KẾT LỄ BẢO VỆ KLTN HKI NH 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-07-title"><a href="chi-tiet-thong-bao.html?id=07">[KH&amp;KTTT] TỔNG KẾT LỄ BẢO VỆ KLTN HKI NH 2024 - 2025</a></h3>
@@ -1629,7 +1629,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-13-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=13" aria-label="Đọc thông báo: [KH&amp;KTTT] TỔNG KẾT LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 - NĂM 2023">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-13-title"><a href="chi-tiet-thong-bao.html?id=13">[KH&amp;KTTT] TỔNG KẾT LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 - NĂM 2023</a></h3>
@@ -1640,7 +1640,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-19-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=19" aria-label="Đọc thông báo: [KH&amp;KTTT] [TỔNG KẾT] LỄ TỐT NGHIỆP VÀ TRAO BẰNG KHOA KHOA HỌC VÀ KỸ THUẬT THÔNG TIN, ĐỢT 1 NĂM 2022">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-19-title"><a href="chi-tiet-thong-bao.html?id=19">[KH&amp;KTTT] [TỔNG KẾT] LỄ TỐT NGHIỆP VÀ TRAO BẰNG KHOA KHOA HỌC VÀ KỸ THUẬT THÔNG TIN, ĐỢT 1 NĂM 2022</a></h3>
@@ -1698,7 +1698,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-01-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=01" aria-label="Đọc thông báo: [KH&amp;KTTT] VINH DANH SINH VIÊN ĐẠT ĐIỂM KLTN CAO NHẤT HKII NĂM HỌC 2025-2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-01-title"><a href="chi-tiet-thong-bao.html?id=01">[KH&amp;KTTT] VINH DANH SINH VIÊN ĐẠT ĐIỂM KLTN CAO NHẤT HKII NĂM HỌC 2025-2026</a></h3>
@@ -1709,7 +1709,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-07-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=07" aria-label="Đọc thông báo: [KH&amp;KTTT] TỔNG KẾT LỄ BẢO VỆ KLTN HKI NH 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-07-title"><a href="chi-tiet-thong-bao.html?id=07">[KH&amp;KTTT] TỔNG KẾT LỄ BẢO VỆ KLTN HKI NH 2024 - 2025</a></h3>
@@ -1720,7 +1720,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-13-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=13" aria-label="Đọc thông báo: [KH&amp;KTTT] TỔNG KẾT LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 - NĂM 2023">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-13-title"><a href="chi-tiet-thong-bao.html?id=13">[KH&amp;KTTT] TỔNG KẾT LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 - NĂM 2023</a></h3>
@@ -1731,7 +1731,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-18-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=18" aria-label="Đọc thông báo: [KH&amp;KTTT] VINH DANH SINH VIÊN ĐẠT THÀNH TÍCH CAO TRONG LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 - NĂM HỌC 2021-2022 NGÀNH CNTT, KHDL">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-18-title"><a href="chi-tiet-thong-bao.html?id=18">[KH&amp;KTTT] VINH DANH SINH VIÊN ĐẠT THÀNH TÍCH CAO TRONG LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 - NĂM HỌC 2021-2022 NGÀNH CNTT, KHDL</a></h3>
@@ -1762,7 +1762,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-06-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=06" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO KẾT QUẢ BÁO CÁO TIẾN ĐỘ GIỮA KỲ KLTN_HKII_NH 22024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-06-title"><a href="chi-tiet-thong-bao.html?id=06">[KH&amp;KTTT] THÔNG BÁO KẾT QUẢ BÁO CÁO TIẾN ĐỘ GIỮA KỲ KLTN_HKII_NH 22024 - 2025</a></h3>
@@ -1773,7 +1773,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-11-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=11" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO HĐ BÁO CÁO GIỮA KỲ KLTN HKI NH 2024-2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-11-title"><a href="chi-tiet-thong-bao.html?id=11">[KH&amp;KTTT] THÔNG BÁO HĐ BÁO CÁO GIỮA KỲ KLTN HKI NH 2024-2025</a></h3>
@@ -1784,7 +1784,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-16-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=16" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO CUỐI KỲ KHÓA LUẬN TỐT NGHIỆP HK I NĂM HỌC 2022 - 2023">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-16-title"><a href="chi-tiet-thong-bao.html?id=16">[KH&amp;KTTT] THÔNG BÁO CUỐI KỲ KHÓA LUẬN TỐT NGHIỆP HK I NĂM HỌC 2022 - 2023</a></h3>
@@ -1795,7 +1795,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-21-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=21" aria-label="Đọc thông báo: [KH&amp;KTTT] NỘP ĐỀ CƯƠNG KHÓA LUẬN TỐT NGHIỆP">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-21-title"><a href="chi-tiet-thong-bao.html?id=21">[KH&amp;KTTT] NỘP ĐỀ CƯƠNG KHÓA LUẬN TỐT NGHIỆP</a></h3>
@@ -1831,7 +1831,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-06-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=06" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO KẾT QUẢ BÁO CÁO TIẾN ĐỘ GIỮA KỲ KLTN_HKII_NH 22024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-06-title"><a href="chi-tiet-thong-bao.html?id=06">[KH&amp;KTTT] THÔNG BÁO KẾT QUẢ BÁO CÁO TIẾN ĐỘ GIỮA KỲ KLTN_HKII_NH 22024 - 2025</a></h3>
@@ -1842,7 +1842,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-11-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=11" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO HĐ BÁO CÁO GIỮA KỲ KLTN HKI NH 2024-2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-11-title"><a href="chi-tiet-thong-bao.html?id=11">[KH&amp;KTTT] THÔNG BÁO HĐ BÁO CÁO GIỮA KỲ KLTN HKI NH 2024-2025</a></h3>
@@ -1853,7 +1853,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-16-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=16" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO CUỐI KỲ KHÓA LUẬN TỐT NGHIỆP HK I NĂM HỌC 2022 - 2023">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-16-title"><a href="chi-tiet-thong-bao.html?id=16">[KH&amp;KTTT] THÔNG BÁO CUỐI KỲ KHÓA LUẬN TỐT NGHIỆP HK I NĂM HỌC 2022 - 2023</a></h3>
@@ -1864,7 +1864,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-20-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=20" aria-label="Đọc thông báo: [KH&amp;KTTT] KẾT QUẢ XÉT DUYỆT ĐỀ CƯƠNG KLTN HK2 2021-2022">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-20-title"><a href="chi-tiet-thong-bao.html?id=20">[KH&amp;KTTT] KẾT QUẢ XÉT DUYỆT ĐỀ CƯƠNG KLTN HK2 2021-2022</a></h3>
@@ -1933,7 +1933,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-03-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=03" aria-label="Đọc thông báo: [KH&amp;KTTT] KẾ HOẠCH THỰC HIỆN HỌC PHẦN ĐỒ ÁN_HKI_NH2025 - 2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-03-title"><a href="chi-tiet-thong-bao.html?id=03">[KH&amp;KTTT] KẾ HOẠCH THỰC HIỆN HỌC PHẦN ĐỒ ÁN_HKI_NH2025 - 2026</a></h3>
@@ -1944,7 +1944,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-04-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=04" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO KẾ HOẠCH THỰC HIỆN KLTN HỌC KỲ I NĂM HỌC 2025 - 2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-04-title"><a href="chi-tiet-thong-bao.html?id=04">[KH&amp;KTTT] THÔNG BÁO KẾ HOẠCH THỰC HIỆN KLTN HỌC KỲ I NĂM HỌC 2025 - 2026</a></h3>
@@ -1955,7 +1955,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-09-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=09" aria-label="Đọc thông báo: [KH&amp;KTTT] KẾ HOẠCH HỌC VỤ ĐỒ ÁN HKII NĂM HỌC 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-09-title"><a href="chi-tiet-thong-bao.html?id=09">[KH&amp;KTTT] KẾ HOẠCH HỌC VỤ ĐỒ ÁN HKII NĂM HỌC 2024 - 2025</a></h3>
@@ -1966,7 +1966,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-10-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=10" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO HỌC VỤ KLTN_HKII_NH 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-10-title"><a href="chi-tiet-thong-bao.html?id=10">[KH&amp;KTTT] THÔNG BÁO HỌC VỤ KLTN_HKII_NH 2024 - 2025</a></h3>
@@ -2013,7 +2013,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-01-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=01" aria-label="Đọc thông báo: [KH&amp;KTTT] VINH DANH SINH VIÊN ĐẠT ĐIỂM KLTN CAO NHẤT HKII NĂM HỌC 2025-2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-01-title"><a href="chi-tiet-thong-bao.html?id=01">[KH&amp;KTTT] VINH DANH SINH VIÊN ĐẠT ĐIỂM KLTN CAO NHẤT HKII NĂM HỌC 2025-2026</a></h3>
@@ -2024,7 +2024,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-07-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=07" aria-label="Đọc thông báo: [KH&amp;KTTT] TỔNG KẾT LỄ BẢO VỆ KLTN HKI NH 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-07-title"><a href="chi-tiet-thong-bao.html?id=07">[KH&amp;KTTT] TỔNG KẾT LỄ BẢO VỆ KLTN HKI NH 2024 - 2025</a></h3>
@@ -2035,7 +2035,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-13-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=13" aria-label="Đọc thông báo: [KH&amp;KTTT] TỔNG KẾT LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 - NĂM 2023">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-13-title"><a href="chi-tiet-thong-bao.html?id=13">[KH&amp;KTTT] TỔNG KẾT LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 - NĂM 2023</a></h3>
@@ -2046,7 +2046,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-18-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=18" aria-label="Đọc thông báo: [KH&amp;KTTT] VINH DANH SINH VIÊN ĐẠT THÀNH TÍCH CAO TRONG LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 - NĂM HỌC 2021-2022 NGÀNH CNTT, KHDL">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-18-title"><a href="chi-tiet-thong-bao.html?id=18">[KH&amp;KTTT] VINH DANH SINH VIÊN ĐẠT THÀNH TÍCH CAO TRONG LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 - NĂM HỌC 2021-2022 NGÀNH CNTT, KHDL</a></h3>
@@ -2167,7 +2167,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-02-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=02" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG BÁO THỜI GIAN BẢO VỆ KHÓA LUẬN TỐT NGHIỆP HỌC KỲ II NĂM HỌC 2025-2026">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-02-title"><a href="chi-tiet-thong-bao.html?id=02">[KH&amp;KTTT] THÔNG BÁO THỜI GIAN BẢO VỆ KHÓA LUẬN TỐT NGHIỆP HỌC KỲ II NĂM HỌC 2025-2026</a></h3>
@@ -2178,7 +2178,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-05-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=05" aria-label="Đọc thông báo: [KH&amp;KTTT] THÔNG TIN HỘI ĐỒNG BẢO VỆ KHÓA LUẬN TỐT NGHIỆP HỌC KỲ II NĂM HỌC 2024-2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-05-title"><a href="chi-tiet-thong-bao.html?id=05">[KH&amp;KTTT] THÔNG TIN HỘI ĐỒNG BẢO VỆ KHÓA LUẬN TỐT NGHIỆP HỌC KỲ II NĂM HỌC 2024-2025</a></h3>
@@ -2189,7 +2189,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-08-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=08" aria-label="Đọc thông báo: [KH&amp;KTTT] HỘI ĐỒNG BẢO VỆ KLTN HKI NH 2024 - 2025">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-08-title"><a href="chi-tiet-thong-bao.html?id=08">[KH&amp;KTTT] HỘI ĐỒNG BẢO VỆ KLTN HKI NH 2024 - 2025</a></h3>
@@ -2200,7 +2200,7 @@ window.IE104_NOTIFICATION_DETAILS = {
               <li>
                 <article class="related-notification" aria-labelledby="related-14-title">
                   <a class="related-notification__image" href="chi-tiet-thong-bao.html?id=14" aria-label="Đọc thông báo: [KH&amp;KTTT] LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 NĂM HỌC 2022 - 2023">
-                    <img src="../../assets/images/notification-cover.png" alt="" width="1200" height="675" />
+                    <img src="../../assets/images/notification-cover.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
                   </a>
                   <div class="related-notification__content">
                     <h3 id="related-14-title"><a href="chi-tiet-thong-bao.html?id=14">[KH&amp;KTTT] LỄ BẢO VỆ KHÓA LUẬN TỐT NGHIỆP ĐỢT 2 NĂM HỌC 2022 - 2023</a></h3>
