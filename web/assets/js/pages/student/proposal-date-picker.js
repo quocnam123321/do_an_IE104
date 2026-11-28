@@ -318,7 +318,7 @@
         const next = addDays(previous, 1);
         minimumDate = inRange(next) ? isoDate(next) : previousDate;
       }
-      if (!active || isoDate(active) < minimumDate) active = parseDate(minimumDate);
+      active ||= parseDate(minimumDate);
       if (selected && !canChoose(selected)) selected = '';
       if (withTime) {
         const [hour, minute] = minimumTime.split(':').map(Number);
@@ -329,20 +329,20 @@
 
     function render() {
       refreshBounds();
+      const activeDate = isoDate(active);
+      if (activeDate < minimumDate && activeDate.slice(0, 7) === minimumDate.slice(0, 7)) {
+        active = parseDate(minimumDate);
+      }
       const year = active.getUTCFullYear();
       const month = active.getUTCMonth();
       title.textContent = onlyMonth ? `Năm ${year}` : `Tháng ${month + 1} năm ${year}`;
-      const firstYear = minimumDate ? Number(minimumDate.slice(0, 4)) : 1;
-      const firstMonth = minimumDate ? Number(minimumDate.slice(5, 7)) - 1 : 0;
-      navigation[0].disabled = year === firstYear && (!jump.hidden || month === firstMonth);
+      navigation[0].disabled = year === 1 && (!jump.hidden || month === 0);
       navigation[1].disabled = year === 9999 && (!jump.hidden || month === 11);
       todayButton.disabled = !canChoose(isoDate(today));
       updateActions();
       if (!jump.hidden) {
-        yearField.min = firstYear;
         yearField.value = year;
         months.forEach((button, index) => {
-          button.disabled = year === firstYear && index < firstMonth;
           button.setAttribute('aria-pressed', String(onlyMonth
             ? input.value === isoDate(dateAt(year, index, 1)).slice(0, 7)
             : index === month));
@@ -572,13 +572,18 @@
       }
       render();
       if (jump.hidden) revealControl(gridBody.querySelector('button[tabindex="0"]'), grid.tHead);
-      if (button.disabled) (onlyMonth ? yearField : heading).focus({ preventScroll: true });
+      const focusTarget = button.disabled ? (onlyMonth ? yearField : heading) : button;
+      focusTarget.focus({ preventScroll: true });
     }));
     gridBody?.addEventListener('click', event => {
       const day = event.target.closest('button[data-date]');
       if (day && !day.disabled) choose(day.dataset.date);
     });
-    gridBody?.addEventListener('keydown', event => {
+    panel.addEventListener('keydown', event => {
+      if (!gridBody || !jump.hidden) return;
+      const fromGrid = gridBody.contains(event.target);
+      const paging = event.key === 'PageUp' || event.key === 'PageDown';
+      if (!fromGrid && !(event.target === heading && paging)) return;
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         choose(event.target.dataset.date);
@@ -589,7 +594,7 @@
       if (offset) next = addDays(active, offset);
       else if (event.key === 'Home') next = addDays(active, -dayOfWeek(active));
       else if (event.key === 'End') next = addDays(active, 6 - dayOfWeek(active));
-      else if (event.key === 'PageUp' || event.key === 'PageDown') {
+      else if (paging) {
         const step = event.key === 'PageUp' ? -1 : 1;
         next = addMonths(active, event.shiftKey ? step * 12 : step);
       }
