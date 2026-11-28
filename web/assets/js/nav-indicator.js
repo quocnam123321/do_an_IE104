@@ -24,6 +24,7 @@
   function installMobileMenu() {
     const header = document.querySelector('.site-header .site-header__inner');
     const navigation = header?.querySelector(':scope > .site-navigation');
+    const login = header?.querySelector(':scope > .site-header__login');
     const isAdmin = navigation?.classList.contains('admin-navigation');
     const account = header?.querySelector(isAdmin
       ? ':scope > .account-menu'
@@ -35,9 +36,10 @@
     const languageToggle = preferences?.querySelector('.language-toggle');
     const accountDetails = account?.querySelector('.account-menu__disclosure');
     const accountSummary = accountDetails?.querySelector('summary');
-    if (!nav || !toggle || !themeToggle || !languageToggle || !accountSummary) return;
+    if (!nav || !toggle || !themeToggle || !languageToggle || (!login && !accountSummary)) return;
 
-    const accountNext = account.nextSibling;
+    const accountNext = account?.nextSibling;
+    const loginNext = login?.nextSibling;
     const preferenceNext = preferences.nextSibling;
     const expandedLayout = window.matchMedia(isAdmin ? '(width >= 75rem)' : '(width >= 68rem)');
     const accountLabel = document.createElement('span');
@@ -50,12 +52,13 @@
     closeIcon.setAttribute('aria-hidden', 'true');
     closeIcon.innerHTML = '<path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
 
-    const notifications = isAdmin ? nav.querySelector('a[href="thong-bao.html"]') : null;
+    const notifications = isAdmin || login ? nav.querySelector('a[href$="thong-bao.html"]') : null;
     const notificationShortcut = notifications?.cloneNode();
     if (notificationShortcut) {
       notificationShortcut.className = 'mobile-menu__notification';
       notificationShortcut.removeAttribute('aria-current');
       notificationShortcut.setAttribute('aria-label', 'Thông báo');
+      notificationShortcut.hidden = Boolean(login);
       notificationShortcut.innerHTML = `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
         <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21a2 2 0 0 0 4 0"/>
       </svg>`;
@@ -73,8 +76,20 @@
     </div>`;
     const settings = panel.firstElementChild;
     const [themeDetails, languageDetails] = settings.children;
-    const disclosures = [accountDetails, themeDetails, languageDetails];
+    const disclosures = () => [...settings.querySelectorAll(':scope > details, :scope > .account-menu > details')];
+    const publicAccount = () => header.querySelector('.account-menu--public');
     const root = document.documentElement;
+
+    function syncPublicSession() {
+      if (!login || !navigation.classList.contains('site-navigation--mobile')) return;
+      const menu = publicAccount();
+      if (menu && menu.parentElement !== settings) settings.prepend(menu);
+      if (notificationShortcut) {
+        const restoreFocus = notificationShortcut === document.activeElement;
+        notificationShortcut.hidden = !menu || menu.hidden;
+        if (restoreFocus && notificationShortcut.hidden) login.focus({ preventScroll: true });
+      }
+    }
 
     function syncPreferences() {
       const theme = root.dataset.theme === 'dark' ? 'dark' : 'light';
@@ -93,12 +108,13 @@
       syncPreferences();
     });
 
-    for (const details of disclosures) {
-      details.addEventListener('toggle', () => {
-        if (!phoneLayout.matches || !details.open) return;
-        for (const other of disclosures) if (other !== details) other.open = false;
-      });
-    }
+    settings.addEventListener('toggle', (event) => {
+      const open = event.target;
+      const sections = disclosures();
+      if (!open.open || !sections.includes(open)) return;
+      for (const other of sections) if (other !== open) other.open = false;
+    }, true);
+    if (login) header.addEventListener('ie104:public-session-updated', syncPublicSession);
 
     const closeMenu = (restoreFocus = false) => {
       navigation.open = false;
@@ -124,28 +140,34 @@
       if (navigation.open) {
         preferences.querySelector('.notification-inbox')?.hidePopover?.();
       } else {
-        for (const details of [...disclosures, ...nav.querySelectorAll('details[open]')]) details.open = false;
+        for (const details of [...disclosures(), ...nav.querySelectorAll('details[open]')]) details.open = false;
         panel.scrollTop = 0;
       }
     });
 
     function setPhoneLayout() {
       const focused = document.activeElement;
+      const publicMenu = login ? publicAccount() : null;
+      const focusedAccount = (account || publicMenu)?.contains(focused);
       if (phoneLayout.matches) {
-        const keepFocus = nav.contains(focused) || account.contains(focused);
-        accountSummary.insertBefore(accountLabel, accountSummary.querySelector('.account-menu__chevron'));
-        settings.prepend(account);
+        const keepFocus = nav.contains(focused) || focusedAccount;
+        if (accountSummary) {
+          accountSummary.insertBefore(accountLabel, accountSummary.querySelector('.account-menu__chevron'));
+          settings.prepend(account);
+        }
         panel.prepend(nav);
         navigation.append(backdrop, panel);
         toggle.prepend(closeIcon);
         header.insertBefore(preferences, navigation);
+        if (login) header.insertBefore(login, navigation);
         if (notificationShortcut) preferences.append(notificationShortcut);
         navigation.classList.add('site-navigation--mobile');
         header.classList.add('site-header__inner--mobile-menu');
-        navigation.open = keepFocus;
+        navigation.open = Boolean(keepFocus);
+        syncPublicSession();
         syncPreferences();
         preferenceObserver.observe(root, { attributes: true, attributeFilter: ['data-theme', 'lang'] });
-        if (keepFocus) focused.focus({ preventScroll: true });
+        if (keepFocus || focused === login) focused.focus({ preventScroll: true });
         if ([themeToggle, languageToggle].includes(focused)) toggle.focus({ preventScroll: true });
       } else if (navigation.classList.contains('site-navigation--mobile')) {
         const focusTheme = themeDetails.contains(focused);
@@ -155,7 +177,14 @@
         accountLabel.remove();
         closeIcon.remove();
         notificationShortcut?.remove();
-        header.insertBefore(account, accountNext);
+        if (account) header.insertBefore(account, accountNext);
+        if (login) {
+          header.insertBefore(login, loginNext?.parentNode === header ? loginNext : null);
+          if (publicMenu) {
+            login.after(publicMenu);
+            if (!focusedAccount) publicMenu.querySelector('details').open = false;
+          }
+        }
         header.insertBefore(preferences, preferenceNext);
         navigation.append(nav);
         panel.remove();
@@ -164,7 +193,7 @@
         header.classList.remove('site-header__inner--mobile-menu');
         const expandedNav = expandedLayout.matches;
         navigation.open = expandedNav || wasInNav;
-        if (wasInNav || account.contains(focused)) focused.focus({ preventScroll: true });
+        if (wasInNav || focusedAccount || focused === login) focused.focus({ preventScroll: true });
         if (focusTheme) themeToggle.focus({ preventScroll: true });
         if (focusLanguage) languageToggle.focus({ preventScroll: true });
         if (expandedNav && (focused === toggle || focused === notificationShortcut)) {

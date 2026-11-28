@@ -11,6 +11,7 @@ if (document.readyState === "loading") {
 }
 
 const login = document.querySelector(".site-header__inner > .site-header__login");
+const header = login?.parentElement;
 const guestAction = document.querySelector("[data-public-login]");
 const overviewAction = document.querySelector("[data-public-overview]");
 const pages = new URL("../../../pages/", import.meta.url);
@@ -40,7 +41,12 @@ function createAccountMenu() {
   account.innerHTML = `
     <details class="account-menu__disclosure">
       <summary class="account-menu__toggle">
-        <span class="account-menu__avatar" aria-hidden="true"></span>
+        <span class="account-menu__avatar" aria-hidden="true">
+          <span data-account-initials></span>
+          <svg class="mobile-menu__public-avatar" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <circle cx="12" cy="8" r="4"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/>
+          </svg>
+        </span>
         <span class="account-menu__label"></span>
       </summary>
       <div class="account-menu__panel">
@@ -99,7 +105,8 @@ if (login) {
     if (role) {
       account ??= createAccountMenu();
       if (currentRole !== role) {
-        account.querySelector(".account-menu__avatar").textContent = role.avatar;
+        account.dataset.accountRole = session.role;
+        account.querySelector("[data-account-initials]").textContent = role.avatar;
         account.querySelector(".account-menu__label").textContent = role.label;
         account.querySelector("[data-account-overview]").href = new URL(role.overview, pages);
         const profile = account.querySelector("[data-account-profile]");
@@ -112,7 +119,7 @@ if (login) {
       const restoreFocus = document.activeElement === login
         || (focusedAction === login && document.activeElement === document.body);
       login.hidden = true;
-      if (restoreFocus) account.querySelector("summary").focus();
+      if (restoreFocus) (header.querySelector(".site-navigation--mobile > summary") || account.querySelector("summary")).focus();
     } else {
       login.hidden = false;
       if (account) {
@@ -126,6 +133,7 @@ if (login) {
         login.focus();
       }
     }
+    header.dispatchEvent(new Event("ie104:public-session-updated"));
   }
 
   void refreshAccount(initialSession);
