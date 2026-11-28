@@ -11,6 +11,7 @@
   const panel = ui.region('evaluation-section', 'ket-qua-danh-gia');
   const successDialog = document.getElementById('evaluation-published-dialog');
   const successTitle = document.getElementById('evaluation-published-title');
+  const closeIcon = document.querySelector('#publish-evaluation .topic-dialog__close svg');
   successDialog.addEventListener('close', () => panel.querySelector('.evaluation-form__publish')?.focus({ preventScroll: true }));
   let loadedProject;
   let editingPublished = false;
@@ -230,24 +231,19 @@
       const attachment = selectedAttachment();
       const descriptionId = 'evaluation-confirm-description';
       const confirmation = modal(publishLabel, revising ? 'Xác nhận công bố lại' : 'Xác nhận công bố', body => {
-        const summary = el('div', null, 'publish-evaluation__summary');
-        summary.id = descriptionId;
-        const project = el('div');
-        const group = el('p', state.project.groupName);
+        const question = el('p', null, 'topic-dialog__desc');
+        question.id = descriptionId;
+        const group = el('strong', state.project.groupName);
         group.translate = false;
-        project.append(el('h3', state.project.title), group);
-        const score = el('dl', null, 'publish-evaluation__score');
-        score.append(el('dt', 'Điểm tổng kết'), el('dd', `${checked.value.score.toFixed(1)} / 10`));
-        summary.append(project, score);
-        body.append(summary);
-        if (attachment) {
-          const file = el('div', null, 'publish-evaluation__file');
-          const fileName = el('p', attachment.name);
-          fileName.translate = false;
-          file.append(el('h3', 'Tệp đánh giá đính kèm'), fileName);
-          body.append(file);
-        }
-        if (!completed) body.append(el('p', 'Sau khi công bố, đề tài sẽ chuyển sang trạng thái Hoàn thành.', 'publish-evaluation__note'));
+        const score = el('strong', `${checked.value.score.toFixed(1)} / 10`, 'evaluation-confirm-dialog__score');
+        question.append(
+          revising ? 'Bạn có muốn công bố lại kết quả đánh giá của ' : 'Bạn có muốn công bố kết quả đánh giá của ',
+          group,
+          ' với điểm tổng kết ',
+          score,
+          '?',
+        );
+        body.append(question);
       }, async (_, snapshot) => {
         const changed = attachment !== originalAttachment;
         if (database) {
@@ -284,7 +280,8 @@
         editingPublished = false;
         ui.dirty = false;
       }, null, {
-        className: 'publish-evaluation-dialog',
+        className: 'evaluation-confirm-dialog',
+        closeIcon: closeIcon.cloneNode(true),
         descriptionId,
         showCancel: false,
         onSuccess: () => {
