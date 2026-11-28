@@ -132,19 +132,6 @@
   }
 
   function fillDetails(dialog, task, assignees, latestUpdate) {
-    const summary = dialog.querySelector('.task-detail-dialog__summary');
-    let amount = summary.querySelector('[data-task-detail-percent]');
-    if (!amount && Number.isFinite(task.percent)) {
-      const row = element('div');
-      amount = element('dd');
-      amount.dataset.taskDetailPercent = '';
-      row.append(element('dt', '', 'Mức hoàn thành'), amount);
-      summary.append(row);
-    }
-    if (amount) {
-      amount.parentElement.hidden = !Number.isFinite(task.percent);
-      amount.textContent = Number.isFinite(task.percent) ? task.percent + '%' : '';
-    }
     const badge = dialog.querySelector('[data-task-detail-status]');
     badge.dataset.status = task.status;
     badge.textContent = labels[task.status];

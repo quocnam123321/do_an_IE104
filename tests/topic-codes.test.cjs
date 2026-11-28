@@ -125,4 +125,33 @@ test('lecturer topic dates use Vietnam time and preserve existing past dates dur
   const checked = editor.validate(earlier, saved, new Date('2026-12-01T00:00:00+07:00'));
   assert.equal(checked.errors.length, 0);
   assert.equal(checked.value.deadline, '2026-11-27T17:01:45.000Z');
+  const { deadline, ...withoutDeadline } = earlier;
+  assert.equal(editor.validate(withoutDeadline, saved, now).value.deadline, '2026-11-27T17:01:45.000Z');
+});
+
+test('the lecturer create form derives the deadline from a valid registration round', () => {
+  const html = fs.readFileSync('web/pages/giang-vien/tao-de-tai-giang-vien.html', 'utf8');
+  assert.doesNotMatch(html, /id="registration-closes"/);
+  assert.match(html, /<select[^>]+id="registration-round"[^>]+required/);
+  assert.match(html, /<time data-round-deadline/);
+  const { context, editor } = setup();
+  for (const file of ['sample-data.js', 'academic-store.js']) {
+    vm.runInContext(fs.readFileSync('web/assets/js/pages/admin/' + file, 'utf8'), context, { filename: file });
+  }
+  const input = {
+    roundId: 'DOT-01', title: 'Đề tài kiểm tra đợt đăng ký', topicType: 'course', course: 'database',
+    semester: '1', academicYear: '2026-2027', minMembers: '1', maxMembers: '3',
+    description: 'Mô tả', objectives: 'Mục tiêu', outcomes: 'Kết quả', requirements: 'Yêu cầu',
+    startsAt: '2026-12-01', progressReportDate: '2026-12-10', finalReportDate: '2026-12-20',
+  };
+  const now = new Date('2026-11-28T02:00:00Z');
+  const checked = editor.validate(input, null, now, { assignCode: true });
+  assert.equal(checked.errors.length, 0);
+  assert.equal(checked.value.opensAt, '2026-11-16T01:00:00.000Z');
+  assert.equal(checked.value.deadline, '2026-11-30T16:59:00.000Z');
+  for (const roundId of ['', 'DOT-02']) {
+    assert.equal(editor.validate({ ...input, roundId }, null, now, { assignCode: true }).errors[0].field, 'roundId');
+  }
+  const closed = editor.validate(input, null, new Date('2026-12-01T00:00:00Z'), { assignCode: true });
+  assert.equal(closed.errors[0].field, 'roundId');
 });

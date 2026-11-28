@@ -8,7 +8,6 @@
   const fieldIds = {
     id: 'topic-code', title: 'topic-name', topicType: 'topic-type', course: 'course',
     semester: 'semester', academicYear: 'academic-year', roundId: 'registration-round',
-    deadline: 'registration-closes',
     startsAt: 'topic-start-date', progressReportDate: 'topic-progress-report-date',
     finalReportDate: 'topic-final-report-date', description: 'topic-description',
     objectives: 'topic-objectives', outcomes: 'topic-outcomes', requirements: 'topic-requirements',
@@ -129,14 +128,11 @@
     if (editing) original = app.services.lecturerTopics.get('created', new URLSearchParams(location.search).get('topic') ?? app.data.lecturerRealDefaultTopicId ?? 'DA001');
     const database = usesDatabase();
     const rounds = !database || globalThis.IE104AdminAcademic?.connected;
+    if (!editing && !rounds) throw new Error('Không đọc được lịch đợt đăng ký. Hãy thử lại.');
     validationOptions.useRounds = rounds;
-    validationOptions.requireRound = !database;
+    validationOptions.requireRound = !editing;
     fields.roundId.disabled = !rounds;
     fields.roundId.closest('.registration-round-grid').hidden = !rounds;
-    if (fields.deadline) {
-      fields.deadline.disabled = !database;
-      fields.deadline.closest('[data-database-deadline]').hidden = !database;
-    }
     const types = { ...service.catalog.types };
     if (original?.topicType === 'thesis' && original.sourceRecord?.type === 'Luận văn thạc sĩ') {
       types.thesis = original.sourceRecord.type;
@@ -273,12 +269,8 @@
     if (rounds) app.ui.registrationRound.bind(form, {
       lecturer: true,
       previous: original?.registration?.roundId,
-      legacy: (database || editing) && !original?.registration?.roundId,
+      legacy: editing && !original?.registration?.roundId,
       onChange(round) {
-        if (database && fields.deadline) {
-          fields.deadline.disabled = Boolean(round);
-          fields.deadline.closest('[data-database-deadline]').hidden = Boolean(round);
-        }
         roundClosed = !editing && round?.status === 'closed';
         syncSubmit();
       },
