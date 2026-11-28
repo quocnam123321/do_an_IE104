@@ -11,11 +11,11 @@
   gap: var(--space-2);
 }
 
-.admin-preview .site-header .main-nav__list > .main-nav__item > .main-nav__link {
+.admin-preview .site-header :where(.site-navigation:not(.site-navigation--mobile)) .main-nav__list > .main-nav__item > .main-nav__link {
   padding-inline: var(--space-3);
 }
 
-.admin-preview .site-header .account-menu__toggle {
+.admin-preview .site-header .account-menu__toggle:where(:not(.mobile-menu__panel *)) {
   min-inline-size: var(--control-min-height);
   min-block-size: var(--control-min-height);
   padding: 0;
@@ -669,7 +669,7 @@
 }
 
 @media (width < 75rem) {
-  .admin-preview .site-header .site-header__inner {
+  .admin-preview .site-header .site-header__inner:where(:not(.site-header__inner--mobile-menu)) {
     height: auto;
     flex-wrap: wrap;
     gap: 0 var(--space-3);
@@ -714,7 +714,7 @@
     display: none;
   }
 
-  .admin-preview .site-header .main-nav__link[aria-current] {
+  .admin-preview .site-header :where(.site-navigation:not(.site-navigation--mobile)) .main-nav__link[aria-current] {
     text-decoration: underline;
     text-decoration-color: var(--header-current-indicator);
     text-underline-offset: .35rem;
@@ -730,6 +730,11 @@
 }
 
 @media (width < 48rem) {
+  .admin-preview .mobile-menu__panel .admin-account-card p {
+    padding-inline: 0;
+    color: var(--header-foreground);
+  }
+
   .admin-preview .main-content {
     padding-block-start: var(--space-4);
   }
@@ -768,7 +773,7 @@
 }
 
 @media (width < 40rem) {
-  .admin-preview .site-header .site-brand {
+  .admin-preview .site-header :where(.site-header__inner:not(.site-header__inner--mobile-menu)) .site-brand {
     --header-brand-font-size: .6875rem;
   }
 
@@ -782,12 +787,12 @@
     flex-basis: 100%;
   }
 
-  .admin-preview .site-header .site-preferences {
+  .admin-preview .site-header :where(.site-header__inner:not(.site-header__inner--mobile-menu)) .site-preferences {
     margin-inline-start: 0;
     margin-block-start: var(--space-2);
   }
 
-  .admin-preview .site-header .account-menu {
+  .admin-preview .site-header :where(.site-header__inner:not(.site-header__inner--mobile-menu)) .account-menu {
     margin-block-start: var(--space-2);
     margin-inline-start: auto;
   }
