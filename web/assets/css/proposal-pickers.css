@@ -336,12 +336,12 @@
 
 .proposal-calendar__grid {
   width: 100%;
-  margin-block: var(--space-2);
+  margin-block: var(--space-1);
   border-spacing: .125rem;
   table-layout: fixed;
 }
 
-.student-proposal-page .proposal-calendar__grid thead {
+.proposal-calendar__grid thead {
   position: sticky;
   inset-block-start: 0;
   z-index: 1;
@@ -349,7 +349,7 @@
 }
 
 .proposal-calendar__grid th {
-  padding-block: var(--space-2);
+  padding-block: var(--space-1);
   color: var(--color-heading);
   font-size: var(--font-size-secondary);
   font-weight: var(--font-weight-semibold);
@@ -501,7 +501,7 @@
   }
 
   .proposal-calendar--with-time:popover-open {
-    grid-template: "header time" auto "days time" minmax(0, 1fr) "footer footer" auto / minmax(0, 1fr) 9rem;
+    grid-template: "header time" auto "days time" minmax(0, 1fr) "footer footer" auto / minmax(0, 1fr) 8rem;
     column-gap: var(--space-3);
   }
 
@@ -511,9 +511,10 @@
 
   :is(.teacher-topic-form, .requirement-deadline) .proposal-calendar--with-time .proposal-calendar__time {
     grid-area: time;
+    align-content: stretch;
     grid-auto-rows: minmax(0, 1fr);
     min-block-size: 0;
-    padding-block: 0;
+    padding-block: 0 var(--space-2);
     padding-inline-start: var(--space-3);
     border-block-start: 0;
     border-inline-start: 1px solid var(--color-border);
@@ -522,7 +523,8 @@
   .proposal-calendar__time-column { grid-template-rows: auto minmax(0, 1fr); }
 
   .proposal-calendar__time-options {
-    max-block-size: calc(7 * var(--control-min-height) + 2px);
+    contain: size;
+    max-block-size: none;
   }
 }
 
@@ -563,9 +565,13 @@
   gap: var(--space-1);
 }
 
-@media (max-width: 33.99rem) {
-  .requirement-deadline .proposal-calendar--with-time:popover-open {
-    grid-template-rows: auto auto auto auto;
+@media (width < 34rem) {
+  .proposal-calendar--with-time:popover-open {
+    grid-template-rows: repeat(4, auto);
     overflow-y: auto;
+  }
+
+  .proposal-calendar--with-time .proposal-calendar__body {
+    overflow: visible;
   }
 }

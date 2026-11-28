@@ -133,6 +133,7 @@
       else activate(Math.min(count - 1, active + 1));
     });
     return {
+      element: list,
       get value() { return options[selected]?.textContent || ''; },
       set value(value) { select(value ? Number(value) : -1); },
       reveal() { activate(active); },
@@ -149,8 +150,11 @@
     };
   }
 
-  function enhanceDate(input, { timeZone, timeLabel = 'Giờ hết hạn đăng ký', label = input.labels[0], preferAbove = false, todayValue, after } = {}) {
-    if (enhanced.has(input)) return;
+  function enhanceDate(input, {
+    timeZone, timeLabel = 'Giờ hết hạn đăng ký', label = input?.labels[0],
+    preferAbove = false, todayValue, after, minimumDateTime,
+  } = {}) {
+    if (!input || !label || enhanced.has(input)) return;
     const group = document.createElement('div');
     group.className = 'proposal-date-control';
     input.before(group);
@@ -253,6 +257,13 @@
     const panel = group.querySelector('.proposal-calendar');
     const body = panel.querySelector('.proposal-calendar__body');
     const popup = pickers.setupPopup(group, trigger, panel, { scrollArea: body, preferAbove });
+    function syncDisabled() {
+      trigger.disabled = input.disabled;
+      if (timeInput) timeInput.disabled = input.disabled;
+      if (input.disabled) popup.close();
+    }
+    syncDisabled();
+    new MutationObserver(syncDisabled).observe(input, { attributeFilter: ['disabled'] });
     const heading = panel.querySelector('.proposal-calendar__heading');
     const title = heading.querySelector('span');
     const navigation = [...panel.querySelectorAll('[data-step]')];
@@ -297,7 +308,9 @@
       if (onlyMonth) return;
       const now = Date.now();
       today = parseDate(vietnamDateTime(now).slice(0, 10));
-      const earliest = withTime ? vietnamDateTime((Math.floor(now / 60000) + 1) * 60000) : isoDate(today);
+      const earliest = withTime
+        ? minimumDateTime?.() ?? vietnamDateTime((Math.floor(now / 60000) + 1) * 60000)
+        : isoDate(today);
       [minimumDate, minimumTime = ''] = earliest.split('T');
       const previous = parseDate(after?.value ?? '');
       previousDate = previous ? isoDate(previous) : '';
@@ -365,23 +378,24 @@
       popup.place();
     }
 
-    function revealDay(day) {
-      if (!day) return;
-      const cell = day.getBoundingClientRect();
-      const bounds = body.getBoundingClientRect();
-      const top = Math.max(bounds.top, grid.tHead.getBoundingClientRect().bottom);
-      if (cell.top < top) body.scrollTop -= top - cell.top + 4;
-      else if (cell.bottom > bounds.bottom) body.scrollTop += cell.bottom - bounds.bottom + 4;
+    function revealControl(control, header) {
+      if (!control) return;
+      const scroller = body.contains(control) && getComputedStyle(body).overflowY !== 'visible' ? body : panel;
+      const cell = control.getBoundingClientRect();
+      const bounds = scroller.getBoundingClientRect();
+      const top = Math.max(bounds.top, header?.getBoundingClientRect().bottom ?? bounds.top);
+      if (cell.top < top) scroller.scrollTop -= top - cell.top + 4;
+      else if (cell.bottom > bounds.bottom) scroller.scrollTop += cell.bottom - bounds.bottom + 4;
     }
 
     function focusDay() {
       const day = gridBody.querySelector('button[tabindex="0"]');
       (day || heading).focus({ preventScroll: true });
-      revealDay(day);
+      revealControl(day, grid.tHead);
     }
 
     function showMonths(show) {
-      body.scrollTop = 0;
+      body.scrollTop = panel.scrollTop = 0;
       jump.hidden = !show;
       if (grid) {
         grid.hidden = show;
@@ -406,6 +420,7 @@
     }
 
     function open() {
+      if (input.disabled) return;
       if (onlyMonth) {
         const now = new Date();
         const local = new Intl.DateTimeFormat('vi-VN', {
@@ -417,7 +432,8 @@
       selected = date ? isoDate(date) : '';
       active = date || (onlyMonth ? today : null);
       if (withTime) {
-        const [hour = '', minute = ''] = parseTime(timeInput.value).split(':');
+        const time = parseTime(timeInput.value) || /^(?:(?:[01]\d|2[0-3]):|:[0-5]\d)$/.exec(timeInput.value)?.[0] || '';
+        const [hour = '', minute = ''] = time.split(':');
         hours.value = hour;
         minutes.value = minute;
       }
@@ -427,8 +443,11 @@
         hours.reveal();
         minutes.reveal();
       }
-      if (onlyMonth) months[active.getUTCMonth()].focus({ preventScroll: true });
-      else focusDay();
+      if (onlyMonth) {
+        const month = months[active.getUTCMonth()];
+        month.focus({ preventScroll: true });
+        revealControl(month);
+      } else focusDay();
     }
 
     function commit(value) {
@@ -438,12 +457,16 @@
       } else {
         fillEnhancedDate(input, value);
       }
+      dispatchSelection();
+    }
+
+    function dispatchSelection(complete = true) {
       input.dispatchEvent(new Event('input', { bubbles: true }));
-      input.dispatchEvent(new Event('change', { bubbles: true }));
+      if (complete) input.dispatchEvent(new Event('change', { bubbles: true }));
     }
 
     function updateActions() {
-      if (clear) clear.disabled = !(input.value || timeInput?.value || (withTime && (selected || hours.value || minutes.value)));
+      if (clear) clear.disabled = !(input.value || timeInput?.value);
     }
 
     function syncMonthLabel() {
@@ -454,14 +477,18 @@
 
     function updateDateTime() {
       refreshBounds();
-      const value = parseDateTime(selected, `${hours.value}:${minutes.value}`);
-      if (!value) {
-        updateActions();
-        return false;
+      const clock = hours.value || minutes.value ? `${hours.value}:${minutes.value}` : '';
+      const value = parseDateTime(selected, clock);
+      if (value) {
+        commit(value);
+        close();
+        return true;
       }
-      commit(value);
-      close();
-      return true;
+      if (selected) input.value = displayDate(selected);
+      timeInput.value = clock;
+      dispatchSelection(false);
+      updateActions();
+      return false;
     }
 
     function choose(value) {
@@ -480,7 +507,9 @@
       active = parseDate(value);
       if (updateDateTime()) return;
       render();
-      focusDay();
+      const next = (hours.value ? minutes : hours).element;
+      next.focus({ preventScroll: true });
+      revealControl(next);
     }
 
     trigger.addEventListener('click', () => {
@@ -537,12 +566,12 @@
       const step = Number(button.dataset.step);
       if (jump.hidden) {
         active = dateAt(active.getUTCFullYear(), active.getUTCMonth() + step, 1);
-        body.scrollTop = 0;
+        body.scrollTop = panel.scrollTop = 0;
       } else {
         active = addMonths(active, step * 12);
       }
       render();
-      if (jump.hidden) revealDay(gridBody.querySelector('button[tabindex="0"]'));
+      if (jump.hidden) revealControl(gridBody.querySelector('button[tabindex="0"]'), grid.tHead);
       if (button.disabled) (onlyMonth ? yearField : heading).focus({ preventScroll: true });
     }));
     gridBody?.addEventListener('click', event => {

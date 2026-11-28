@@ -1069,17 +1069,6 @@
   cursor: not-allowed;
 }
 
-@media (width < 34rem) {
-  .admin-academic-form .proposal-calendar--with-time:popover-open {
-    grid-template-rows: auto minmax(0, 1fr) auto auto;
-    overflow: hidden;
-  }
-
-  .admin-academic-form .proposal-calendar__time-options {
-    max-block-size: clamp(var(--control-min-height), 13dvh, calc(2 * var(--control-min-height)));
-  }
-}
-
 .admin-academic-form :is(input, select, .proposal-picker-trigger)[aria-invalid="true"] {
   border-color: var(--color-danger-fg);
 }

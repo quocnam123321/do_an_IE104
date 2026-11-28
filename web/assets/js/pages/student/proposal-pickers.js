@@ -4,7 +4,7 @@
 
   let placeOpenPopup;
   window.addEventListener('resize', () => placeOpenPopup?.());
-  window.addEventListener('scroll', () => placeOpenPopup?.(), true);
+  window.addEventListener('scroll', event => placeOpenPopup?.(event), true);
 
   function setupPopup(anchor, trigger, panel, { matchWidth = false, scrollArea = panel, preferAbove = false } = {}) {
     panel.setAttribute('popover', 'auto');
@@ -12,8 +12,8 @@
     trigger.setAttribute('aria-controls', panel.id);
     const isOpen = () => panel.matches(':popover-open');
 
-    function place() {
-      if (!isOpen()) return;
+    function place(event) {
+      if (!isOpen() || (event?.target instanceof Node && panel.contains(event.target))) return;
       const edge = 8;
       const gap = 6;
       const viewport = document.documentElement;
@@ -25,8 +25,10 @@
       if (matchWidth) panel.style.width = `${rect.width}px`;
       const above = rect.top - gap - edge;
       const below = viewport.clientHeight - rect.bottom - gap - edge;
-      const naturalHeight = panel.offsetHeight + scrollArea.scrollHeight - scrollArea.clientHeight;
-      const flip = preferAbove || (naturalHeight > below && above > below);
+      const naturalHeight = panel.offsetHeight + Math.max(
+        panel.scrollHeight - panel.clientHeight, scrollArea.scrollHeight - scrollArea.clientHeight,
+      );
+      const flip = (preferAbove && above >= naturalHeight) || (naturalHeight > below && above > below);
       const availableHeight = `${Math.max(0, flip ? above : below)}px`;
       panel.style.maxHeight = `min(${availableHeight}, var(--proposal-popup-max-height, ${availableHeight}))`;
       panel.style.left = `${Math.max(edge, Math.min(rect.left, viewport.clientWidth - edge - panel.offsetWidth))}px`;
