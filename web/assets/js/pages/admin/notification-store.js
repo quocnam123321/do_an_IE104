@@ -1,8 +1,7 @@
 (() => {
   const { notices } = globalThis.IE104AdminSampleData;
   const accounts = globalThis.IE104AdminAccounts;
-  const { openDatabase, storeName, vietnamDateTime, notifyPublicationChange } = globalThis.IE104AcademicNotices;
-  const categories = ["plan", "submissions", "defense"];
+  const { categories, openDatabase, storeName, vietnamDateTime, notifyPublicationChange } = globalThis.IE104AcademicNotices;
   const audiences = ["student", "lecturer", "both"];
   const fileLimit = 10 * 1024 * 1024;
   const imageTypes = ["image/jpeg", "image/png", "image/gif", "image/webp", "image/avif"];
@@ -87,7 +86,7 @@
   function validateAcademic(fields) {
     const invalid = validateText(fields.title.trim(), fields.body.trim(), Boolean(fields.images.length));
     if (invalid) return invalid;
-    if (!categories.includes(fields.category)) return { error: "Hãy chọn chuyên mục.", field: "category" };
+    if (!Object.hasOwn(categories, fields.category)) return { error: "Hãy chọn chuyên mục.", field: "category" };
     if (fields.attachment && (!fields.attachment.size || fields.attachment.size > fileLimit)) {
       return { error: "Chọn tệp đính kèm có dung lượng từ 1 byte đến 10 MB.", field: "attachment" };
     }
@@ -101,7 +100,7 @@
   function publishAcademic(fields, original) {
     const invalid = validateAcademic(fields);
     if (invalid) return invalid;
-    if (connected) return saveRemoteAcademic(fields, original, "published");
+    if (connected) return publishRemoteAcademic(fields, original);
 
     return transaction("readwrite", (entries) => {
       const current = original && entries.get(original.id);
@@ -130,12 +129,10 @@
     }
   }
 
-  function saveRemoteAcademic(fields, original, status) {
-    const invalid = validateAcademic(fields);
-    if (invalid) return invalid;
+  function publishRemoteAcademic(fields, original) {
     const form = new FormData();
     form.append("payload", JSON.stringify({ title: fields.title, body: fields.body, html: fields.html, category: fields.category,
-      images: fields.images.map(image => image.id), attachment: Boolean(fields.attachment), status, revision: original?.revision }));
+      images: fields.images.map(image => image.id), attachment: Boolean(fields.attachment), status: "published", revision: original?.revision }));
     for (const { id, file } of fields.images) if (file instanceof Blob) form.append(id, file, file.name);
     if (fields.attachment instanceof Blob) form.append("attachment", fields.attachment, fields.attachment.name);
     return writeRemote("/academic" + (original ? "/" + encodeURIComponent(original.id) : ""), original ? "PATCH" : "POST", form);
@@ -212,8 +209,7 @@
   }
 
   globalThis.IE104AdminNotices = {
-    categories, audiences, eligibleRecipients, snapshot, publishAcademic, deleteDraft, validateAcademic, validateImage, connected,
-    saveDraft: (fields, original) => saveRemoteAcademic(fields, original, "draft"),
+    audiences, eligibleRecipients, snapshot, publishAcademic, deleteDraft, validateAcademic, validateImage, connected,
     withdrawAcademic, createSystem,
   };
 })();

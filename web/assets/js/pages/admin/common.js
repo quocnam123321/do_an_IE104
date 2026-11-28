@@ -18,7 +18,8 @@
     student: "Sinh viên", lecturer: "Giảng viên", course: "Đồ án môn học",
     graduation: "Đồ án tốt nghiệp", thesis: "Khóa luận tốt nghiệp",
     registration: "Đăng ký", proposal: "Đề xuất",
-    plan: "Kế hoạch học vụ", submissions: "Báo cáo và nộp bài", defense: "Lịch bảo vệ",
+    plan: "Kế hoạch học vụ", submissions: "Báo cáo & nộp bài",
+    defense: "Lịch bảo vệ", recap: "Tổng kết & vinh danh",
   };
 
   const roundLabels = { open: "Đang mở", upcoming: "Sắp mở", closed: "Đã đóng" };

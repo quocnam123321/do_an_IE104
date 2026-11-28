@@ -7,7 +7,7 @@ import { vietnamMinute } from "./academic-data.js";
 import { fileMetadata, insertFile, readFileContent, readImage, sendFile } from "./shared-files.js";
 import { readMultipartForm, uploadedAttachment } from "./multipart-upload.js";
 
-const categories = ["plan", "submissions", "defense"];
+const categories = ["plan", "submissions", "defense", "recap"];
 const audiences = ["student", "lecturer", "both"];
 const imageTypes = ["image/jpeg", "image/png", "image/gif", "image/webp", "image/avif"];
 const imageId = /^[A-Za-z0-9_-]{1,80}$/;

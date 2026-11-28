@@ -1,7 +1,7 @@
 (() => {
   const { badge, displayDateTime, escapeHtml, labels, normalizeSearch, params, view } = globalThis.IE104Admin;
   const store = globalThis.IE104AdminNotices;
-  const saveDraft = document.querySelector("#admin-notice-save-draft");
+  const categories = Object.fromEntries(Object.keys(globalThis.IE104AcademicNotices.categories).map((key) => [key, labels[key]]));
   let saving = false;
   const { setup } = globalThis.IE104NoticeContent;
   const { renderArticle, articleImage } = globalThis.IE104NoticeArticle;
@@ -141,7 +141,7 @@
             <span class="admin-code" translate="no">${escapeHtml(item.id)}</span></span></th>
           ${system ? `<td>${events[item.type]}</td><td>${roles[roleOf(item)]}</td>
             <td>${recipientsCell(item)}</td><td>${dateCell(item.date)}</td>` :
-            `<td>${labels[item.type]}</td><td>${dateCell(item.date)}</td>
+            `<td>${escapeHtml(categories[item.type])}</td><td>${dateCell(item.date)}</td>
             <td>${badge(states[item.status], item.status)}</td>
             <td><div class="admin-notice-actions">${academicActions(item)}</div></td>`}
         </tr>`).join("")}</tbody>
@@ -231,7 +231,6 @@
     byId("admin-notice-editor-title").textContent = system ? "Tạo thông báo" : item ? "Chỉnh sửa thông báo" : "Soạn thông báo";
     byId("admin-notice-academic-fields").hidden = system;
     byId("admin-notice-system-fields").hidden = !system;
-    saveDraft.hidden = system || !store.connected;
     if (store.connected) byId("admin-notice-system-help").textContent = "Người nhận xem thông báo khi đăng nhập vào tài khoản của mình.";
     fields.title.value = item?.name ?? "";
     fields.body.value = item?.body ?? "";
@@ -265,7 +264,7 @@
     } else {
       detail.removeAttribute("aria-describedby");
       detailBody.innerHTML = `<h3 translate="no">${escapeHtml(item.name)}</h3>
-        <p class="admin-demo"><span>${labels[item.type]}</span>${draft || deleting ? "" : ` · <span>${states[item.status]}</span>`}</p>
+        <p class="admin-demo"><span>${escapeHtml(categories[item.type])}</span>${draft || deleting ? "" : ` · <span>${states[item.status]}</span>`}</p>
         ${preview ? '<div class="admin-notice-article admin-notice-preview-text" translate="no"></div>' :
           '<p>Nội dung và tệp đính kèm của bản nháp sẽ bị xóa.</p>'}`;
     }
@@ -414,10 +413,6 @@
     }
   });
   chooseFile.addEventListener("click", () => fields.attachment.click());
-  saveDraft.addEventListener("click", () => {
-    const draft = readDraft();
-    if (draft) commit(editor, saveDraft, () => store.saveDraft(draft, editing), "Đã lưu bản nháp.");
-  });
   attachment.addEventListener("click", (event) => {
     if (!event.target.closest("button")) return;
     retainedFile = undefined;
@@ -497,11 +492,17 @@
   }
   byId(system ? "admin-notice-system-tab" : "admin-notice-academic-tab").setAttribute("aria-current", "page");
   byId("admin-notice-list-title").textContent = heading;
+  fillSelect(fields.category, "Chọn chuyên mục", categories);
   fillSelect(type, system ? "Tất cả sự kiện" : "Tất cả chuyên mục",
-    system ? events : Object.fromEntries(store.categories.map((key) => [key, labels[key]])));
+    system ? events : categories);
   fillSelect(state, system ? "Tất cả đối tượng" : "Tất cả trạng thái",
     system ? { student: roles.student, lecturer: roles.lecturer } : states);
   if (!system && Object.hasOwn(states, params.get("status"))) state.value = params.get("status");
+  const fallbackPickers = globalThis.IE104?.ui?.proposalPickers;
+  if (fallbackPickers && !CSS.supports("(appearance: base-select) and selector(select::picker(select))")) {
+    fallbackPickers.enhanceSelect(type);
+    fallbackPickers.enhanceSelect(state);
+  }
   if (showSavedDrafts) draftsPanel.open = true;
   [search, type, state].forEach((control) => control.addEventListener("input", render));
   window.addEventListener("pageshow", (event) => {

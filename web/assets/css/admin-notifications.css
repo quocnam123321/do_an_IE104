@@ -184,6 +184,35 @@
   border-block-start: 1px solid var(--color-border);
 }
 
+.admin-notice-category select:invalid {
+  color: var(--color-muted-foreground);
+}
+
+@supports not ((appearance: base-select) and selector(select::picker(select))) {
+  :is(.admin-notice-category, .admin-notice-filters .admin-field) {
+    position: relative;
+  }
+
+  :is(.admin-notice-category, .admin-notice-filters .admin-field) > select:not([hidden]) {
+    appearance: none;
+    display: block;
+    padding-inline-end: var(--space-10);
+  }
+
+  :is(.admin-notice-category, .admin-notice-filters .admin-field):has(> select:not([hidden]))::after {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: var(--space-4);
+    inline-size: .375rem;
+    block-size: .375rem;
+    border-inline-end: 2px solid var(--admin-select-accent);
+    border-block-end: 2px solid var(--admin-select-accent);
+    transform: translateY(-75%) rotate(45deg);
+    pointer-events: none;
+    content: "";
+  }
+}
+
 .admin-notice-dialog .admin-field textarea {
   inline-size: 100%;
   min-block-size: 5.5rem;

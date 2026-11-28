@@ -4,7 +4,12 @@
   const readStoreName = "systemNotificationReads";
   const eventName = "ie104.academic-notices";
   const connected = Boolean(document.querySelector('meta[name="ie104-website-db"]'));
-  const categories = { plan: "ke-hoach-hoc-vu", submissions: "bao-cao-nop-bai", defense: "lich-bao-ve" };
+  const categories = {
+    plan: "ke-hoach-hoc-vu",
+    submissions: "bao-cao-nop-bai",
+    defense: "lich-bao-ve",
+    recap: "tong-ket-vinh-danh",
+  };
   const vietnamTime = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Ho_Chi_Minh",
     year: "numeric", month: "2-digit", day: "2-digit",
@@ -111,7 +116,7 @@
   }
 
   globalThis.IE104AcademicNotices = {
-    openDatabase, storeName, readStoreName, readPublished, isPublishedId, sortByPublication, vietnamDateTime,
+    categories, openDatabase, storeName, readStoreName, readPublished, isPublishedId, sortByPublication, vietnamDateTime,
     onPublicationChange, notifyPublicationChange,
   };
 })();
