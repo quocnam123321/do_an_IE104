@@ -46,6 +46,8 @@
   const detailError = byId("admin-notice-detail-error");
   const backToEditor = byId("admin-notice-edit-back");
   const confirm = byId("admin-notice-confirm");
+  const success = byId("admin-notice-success");
+  const successTitle = byId("admin-notice-success-title");
   const composer = setup(byId("admin-notice-content"), form.querySelector(".admin-notice-tools"), editorMessage);
   const detailUrls = new Set();
   const selected = new Set();
@@ -354,6 +356,12 @@
     }
     dialog.close();
     if (closeEditor) editor.close();
+    if (system) {
+      successTitle.textContent = notice;
+      success.showModal();
+      await refresh();
+      return;
+    }
     await refresh(notice);
     const rowAction = results.querySelector(`[data-notice-id="${result.record.id}"]`);
     (rowAction ?? (draftsPanel.open && !draftsPanel.hidden ? draftSummary : create)).focus();
@@ -372,6 +380,8 @@
   }
 
   create.addEventListener("click", () => openEditor());
+  success.querySelector(".success-dialog__close").addEventListener("click", () => success.close());
+  success.addEventListener("close", () => (create.disabled ? search : create).focus());
   view.addEventListener("click", (event) => {
     const button = event.target.closest("[data-notice-action]");
     if (!button) return;
