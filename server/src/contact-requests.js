@@ -5,7 +5,7 @@ import { pool } from "./db.js";
 import { AuthError, activeAccount } from "./auth-security.js";
 import { sameOrigin } from "./auth-routes.js";
 
-const columns = 'id, name, email, phone, subject, message, role, status, revision, sent_at AS "sentAt"';
+const columns = 'id, name, email, phone, subject, message, role, status, revision, sent_at AS "sentAt", is_sample AS "isSample"';
 const statuses = ["new", "processing", "resolved"];
 const renderHostname = process.env.RENDER_EXTERNAL_HOSTNAME;
 

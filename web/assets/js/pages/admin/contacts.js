@@ -57,7 +57,8 @@
       const row = template.content.cloneNode(true);
       row.querySelector("th").textContent = entry.subject;
       row.querySelector(".admin-contact-sender").textContent = entry.name;
-      row.querySelector(".admin-code").textContent = roleLabel(entry.role);
+      row.querySelector(".admin-contact-role").textContent = roleLabel(entry.role);
+      row.querySelector(".admin-contact-sample").hidden = !entry.isSample;
       setDate(row.querySelector("time"), entry.sentAt);
       setBadge(row.querySelector(".admin-status"), entry.status);
       row.querySelector("button").dataset.id = entry.id;
@@ -97,6 +98,7 @@
     byId("subject").textContent = entry.subject;
     byId("name").textContent = entry.name;
     byId("role").textContent = roleLabel(entry.role);
+    byId("sample").hidden = !entry.isSample;
     byId("email").textContent = entry.email;
     byId("phone").textContent = entry.phone || "Chưa cung cấp";
     byId("message").textContent = entry.message;

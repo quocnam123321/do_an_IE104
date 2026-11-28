@@ -6,6 +6,23 @@
   border-color: var(--color-control-border);
 }
 
+.admin-contact-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.admin-contact-list-heading h2 {
+  font-size: var(--font-size-section-title);
+}
+
+.admin-contact-list-heading p {
+  color: var(--color-muted-foreground);
+  font-size: var(--font-size-secondary);
+}
+
 .admin-contact-table {
   min-inline-size: 40rem;
 }
