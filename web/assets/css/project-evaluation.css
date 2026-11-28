@@ -5,8 +5,6 @@
 
 #evaluation-section .evaluation-attachments__item {
   padding: var(--space-3) var(--space-4);
-  border-radius: var(--control-radius);
-  background: var(--color-background);
 }
 
 #evaluation-section .evaluation-attachments__file {
