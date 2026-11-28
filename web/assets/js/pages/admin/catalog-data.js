@@ -57,7 +57,7 @@
       const channel = new BroadcastChannel("ie104-proposals");
       channel.addEventListener("message", refresh);
     }
-    void refresh();
+    if (!data) void refresh();
   }
 
   globalThis.IE104AdminCatalogData = { topicStatuses, unavailableMessage, watch };

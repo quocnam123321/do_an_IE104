@@ -5,6 +5,7 @@
   if (!service || !form) return;
   const dialog = form.closest('dialog');
   const status = document.getElementById('lecturer-profile-status');
+  const profileDetails = document.querySelector('.profile-fields');
   const error = document.getElementById('lecturer-profile-error');
   const open = document.querySelector('.profile-actions__edit');
   const submit = form.querySelector('[data-profile-save]');
@@ -45,7 +46,11 @@
     }
   }
   async function loadProfile() {
-    if (!databaseProfile) return refresh();
+    if (!databaseProfile) {
+      const state = refresh();
+      profileDetails.removeAttribute('data-content-pending');
+      return state;
+    }
     if (loadingProfile || busy) return null;
     loadingProfile = true;
     open.disabled = true;
@@ -60,6 +65,7 @@
     } finally {
       loadingProfile = false;
       refresh();
+      profileDetails.removeAttribute('data-content-pending');
     }
   }
   function renderAvatar(file) {
@@ -178,6 +184,6 @@
   }
   window.addEventListener('pageshow', event => { if (event.persisted) void loadProfile(); void loadAvatar(); });
   if (databaseAvatar) window.addEventListener('focus', loadAvatar);
-  refresh();
-  if (databaseProfile) void loadProfile();
+  if (databaseProfile) message(status, 'Đang tải…');
+  void loadProfile();
 })();

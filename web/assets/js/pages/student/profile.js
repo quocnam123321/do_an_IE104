@@ -5,6 +5,7 @@
   const dialog = document.getElementById('profile-edit-dialog');
   const open = document.getElementById('profile-edit-button');
   const status = document.getElementById('profile-save-status');
+  const profileDetails = document.querySelector('.profile-fields');
   const error = document.getElementById('profile-edit-error');
   const submit = form.querySelector('[type="submit"]');
   const databaseProfile = globalThis.IE104.services.databaseProfile;
@@ -27,18 +28,21 @@
     try {
       const state = databaseProfile ? { ...sampleIdentity, ...await databaseProfile.read() } : service.getState();
       render(state);
-      if (status.classList.contains('profile-feedback-error')) {
+      if (profileDetails.hasAttribute('data-content-pending') || status.classList.contains('profile-feedback-error')) {
         status.textContent = '';
         status.classList.remove('profile-feedback-error');
       }
       open.disabled = false;
       return state;
     } catch (failure) {
+      if (profileDetails.hasAttribute('data-content-pending') && databaseProfile) render({});
       status.textContent = failure.message;
       status.classList.add('profile-feedback-error');
       open.disabled = !databaseProfile;
       submit.disabled = true;
       return null;
+    } finally {
+      profileDetails.removeAttribute('data-content-pending');
     }
   }
 
@@ -52,7 +56,7 @@
 
   if (databaseProfile) {
     document.getElementById('profile-edit-notice').textContent = 'Thông tin hồ sơ được lưu theo tài khoản trên hệ thống.';
-    render({});
+    if (profileDetails.hasAttribute('data-content-pending')) status.textContent = 'Đang tải…';
   }
 
   open.addEventListener('click', async () => {
@@ -110,6 +114,7 @@
   }
   window.addEventListener('pageshow', event => { if (event.persisted) void refresh(); });
 
-  refresh();
-  document.body.dataset.profileReady = 'true';
+  void refresh().then(() => {
+    document.body.dataset.profileReady = 'true';
+  });
 })();

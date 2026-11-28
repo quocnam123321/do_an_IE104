@@ -233,7 +233,7 @@
       if (event.persisted) applyLanguage(readLanguage() ?? language);
     });
 
-    // Initializers can read the original markup before translating the rendered interface.
-    setTimeout(() => applyLanguage(readLanguage() ?? language), 0);
+    // Translate after the document's other initializers, in the same event.
+    window.addEventListener("DOMContentLoaded", () => applyLanguage(readLanguage() ?? language), { once: true });
   });
 })();

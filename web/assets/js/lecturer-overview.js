@@ -5,8 +5,6 @@
   if (!page) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  // Dùng cùng tốc độ (700ms) và đường cong easeOutQuad với trang Hướng nghiên cứu và Tổng quan sinh viên.
-  const countDuration = 700;
   const donutDuration = 900;
   const easeOutQuad = t => t * (2 - t);
   const supportsObserver = typeof window.IntersectionObserver === 'function';
@@ -28,45 +26,7 @@
   }
 
   /* ==========================================================================
-     1. KPI COUNT-UP (.dashboard-summary)
-     Đồng bộ tốc độ 700ms + easeOutQuad với trang Hướng nghiên cứu và Sinh viên.
-     ========================================================================== */
-  const animatedCounters = new WeakSet();
-  function animateKpiCounters(container) {
-    if (reducedMotion.matches || !container) return;
-    const counters = [...container.querySelectorAll('.summary-card__value strong')]
-      .map((el) => {
-        if (animatedCounters.has(el)) return null;
-        const raw = el.textContent.trim();
-        if (!/^\d+$/.test(raw)) return null;
-        const target = Number.parseInt(raw, 10);
-        animatedCounters.add(el);
-        return target > 0 ? { el, target } : null;
-      })
-      .filter(Boolean);
-
-    if (!counters.length) return;
-
-    const start = performance.now();
-    counters.forEach(({ el }) => { el.textContent = '0'; });
-
-    const step = (now) => {
-      const progress = Math.min(1, Math.max(0, (now - start) / countDuration));
-      if (reducedMotion.matches || progress >= 1) {
-        counters.forEach(({ el, target }) => { el.textContent = String(target); });
-        return;
-      }
-      const eased = easeOutQuad(progress);
-      counters.forEach(({ el, target }) => {
-        el.textContent = String(Math.floor(target * eased));
-      });
-      scheduleFrame(step);
-    };
-    scheduleFrame(step);
-  }
-
-  /* ==========================================================================
-     2. BIỂU ĐỒ DONUT TRẠNG THÁI ĐỀ TÀI (.topic-status)
+     1. BIỂU ĐỒ DONUT TRẠNG THÁI ĐỀ TÀI (.topic-status)
      - Các lát chạy từ 0 khi biểu đồ lần đầu vào vùng nhìn.
      - Tương tác 2 chiều Biểu đồ ↔ Chú giải (chuột & bàn phím), hỗ trợ VI / EN.
      ========================================================================== */
@@ -337,72 +297,10 @@
   }
 
   /* ==========================================================================
-     3. THANH TIẾN ĐỘ ĐỀ TÀI ĐANG HƯỚNG DẪN (.topic-progress-card progress)
-     Chạy từ 0% → giá trị thật (1 lần khi cuộn tới), bảo toàn dịch VI/EN.
-     ========================================================================== */
-  let progressAnimated = false;
-  function animateProgressBars(section) {
-    if (progressAnimated || reducedMotion.matches || !section) return;
-    const meters = [...section.querySelectorAll('.topic-progress-card progress')];
-    if (!meters.length) return;
-    progressAnimated = true;
-
-    meters.forEach((meter, index) => {
-      const target = Number(meter.value);
-      if (!Number.isFinite(target) || target <= 0) return;
-
-      const label = meter.id ? section.querySelector(`label[for="${CSS.escape(meter.id)}"]`) : null;
-      const sourceLabel = label
-        ? (window.IE104Language?.sourceText(label) || label.textContent).trim()
-        : '';
-      const hasNumericLabel = /^\d+/.test(sourceLabel);
-
-      const duration = countDuration;
-      const delay = index * 45;
-      const start = performance.now() + delay;
-
-      meter.value = 0;
-      if (label && hasNumericLabel) {
-        label.textContent = sourceLabel.replace(/^\d+/, '0');
-      }
-
-      const step = (now) => {
-        if (!meter.isConnected || reducedMotion.matches) {
-          if (meter.isConnected) meter.value = target;
-          if (label && label.isConnected && hasNumericLabel) {
-            label.textContent = sourceLabel;
-          }
-          return;
-        }
-        if (now < start) {
-          scheduleFrame(step);
-          return;
-        }
-        const progress = Math.min(1, (now - start) / duration);
-        if (progress >= 1) {
-          meter.value = target;
-          if (label && hasNumericLabel) label.textContent = sourceLabel;
-          return;
-        }
-        const current = Math.floor(target * easeOutQuad(progress));
-        meter.value = current;
-        if (label && hasNumericLabel) {
-          label.textContent = sourceLabel.replace(/^\d+/, String(current));
-        }
-        scheduleFrame(step);
-      };
-
-      scheduleFrame(step);
-    });
-  }
-
-  /* ==========================================================================
-     4. XUẤT HIỆN TỪNG KHỐI KHI CUỘN TRANG (.fade-in-up)
+     2. XUẤT HIỆN TỪNG KHỐI KHI CUỘN TRANG (.fade-in-up)
      Giữ khối chào & 4 KPI hiện ngay; các khối dưới hiện êm khi cuộn tới.
      ========================================================================== */
   const revealSections = [...page.querySelectorAll('.fade-in-up')];
-  const summarySection = page.querySelector('.dashboard-summary');
-  const progressSection = page.querySelector('.supervised-progress');
   let chartObserver;
   let chartInView = false;
 
@@ -427,9 +325,6 @@
     return;
   }
 
-  // Khối KPI ở trên cùng chạy đếm số ngay khi trang sẵn sàng.
-  animateKpiCounters(summarySection);
-
   if (chart) {
     const visibleRatio = 0.25;
     chartObserver = new IntersectionObserver((entries) => {
@@ -445,7 +340,6 @@
     section.classList.add('is-visible');
     observer.unobserve(section);
     section.removeEventListener('focusin', revealOnFocus);
-    if (section === progressSection) animateProgressBars(section);
   };
 
   const revealOnFocus = (event) => {
@@ -467,7 +361,6 @@
 
   revealSections.forEach((section) => {
     if (section.matches(':focus-within')) {
-      if (section === progressSection) animateProgressBars(section);
       return;
     }
     section.classList.add('is-animated');

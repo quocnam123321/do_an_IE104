@@ -6,55 +6,6 @@
   const cards = Array.from(document.querySelectorAll('.research-grid .research-card'));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  const animateStatistics = () => {
-    const numbers = [...document.querySelectorAll('.research-stats strong')];
-    if (reducedMotion.matches || !numbers.length) return;
-
-    const counters = numbers.map((number) => {
-      const finalText = number.textContent.trim();
-      const digits = finalText.startsWith('0') ? finalText.length : 1;
-      const final = document.createElement('span');
-      final.className = 'research-stat-final';
-      final.textContent = finalText;
-
-      // Nội dung hỗ trợ đọc màn hình luôn là số liệu cuối cùng.
-      const display = document.createElement('span');
-      display.className = 'research-stat-count';
-      display.setAttribute('aria-hidden', 'true');
-      display.textContent = '0'.padStart(digits, '0');
-      number.replaceChildren(final, display);
-
-      return { number, finalText, target: Number(finalText), digits, display };
-    });
-
-    const duration = 700;
-    const start = performance.now();
-    const finish = () => {
-      cancelAnimationFrame(frame);
-      reducedMotion.removeEventListener('change', finish);
-      counters.forEach(({ number, finalText }) => { number.textContent = finalText; });
-    };
-
-    const tick = (now) => {
-      const progress = Math.max(0, (now - start) / duration);
-      if (progress >= 1) {
-        finish();
-        return;
-      }
-
-      const eased = progress * (2 - progress);
-      counters.forEach(({ target, digits, display }) => {
-        display.textContent = String(Math.floor(target * eased)).padStart(digits, '0');
-      });
-      frame = requestAnimationFrame(tick);
-    };
-
-    let frame = requestAnimationFrame(tick);
-    reducedMotion.addEventListener('change', finish, { once: true });
-  };
-
-  animateStatistics();
-
   if (!searchInput || !departmentSelect || !groupSelect || cards.length === 0) {
     return;
   }

@@ -116,15 +116,6 @@
   white-space: nowrap;
 }
 
-.research-stat-final {
-  opacity: 0;
-}
-
-.research-stat-count {
-  position: absolute;
-  inset: 0;
-}
-
 .research-stat-body > span {
   color: var(--color-foreground);
   font-size: var(--font-size-secondary);

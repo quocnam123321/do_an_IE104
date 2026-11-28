@@ -3,8 +3,20 @@
   const topic = document.getElementById('deadline-topic');
   const calendar = document.querySelector('.calendar-table');
   if (!calendar || !month) return;
+  const pendingRegions = calendar.closest('.deadline-calendar').querySelectorAll('[data-content-pending]');
+  const loadStatus = document.getElementById('calendar-load-status');
+  const deadlineService = globalThis.IE104?.services?.deadlines;
+  const databaseCalendar = Boolean(globalThis.IE104?.proposalDatabase);
 
   let today = calendar.querySelector('time[aria-current="date"]').dateTime;
+  if (databaseCalendar && deadlineService) {
+    today = deadlineService.today();
+    month.value = today.slice(0, 7);
+  }
+  if (databaseCalendar && loadStatus) {
+    loadStatus.textContent = 'Đang tải…';
+    loadStatus.hidden = false;
+  }
   const pickers = globalThis.IE104?.ui;
   const topicPicker = pickers?.proposalPickers?.enhanceSelect(topic);
   const monthPicker = pickers?.proposalDatePicker?.enhanceDate(month, { todayValue: () => today });
@@ -62,7 +74,7 @@
       element,
     };
   }).sort((first, second) => first.dueTime - second.dueTime);
-  let events = sampleEvents;
+  let events = databaseCalendar ? [] : sampleEvents;
   let activeEvents = [];
   let activeSnapshot;
   const eventsByDate = new Map();
@@ -427,7 +439,6 @@
     renderCalendar();
   }
 
-  const deadlineService = globalThis.IE104?.services?.deadlines;
   const defaultMonth = month.value;
   let refreshVersion = 0;
   let initialActiveDeadlines;
@@ -680,6 +691,7 @@
           : 'Không tải được danh sách mốc đồng bộ. Tải lại trang để thử lại.';
       }
       if (dialog.open) filterRows();
+      return catalogNotice;
     }
 
     async function resumeAuthorization() {
@@ -735,6 +747,7 @@
     trigger.disabled = false;
     const calendarLoaded = loadSavedCalendar();
     void resumeAuthorization();
+    return calendarLoaded;
   }
 
   if (canPreview) {
@@ -783,7 +796,7 @@
       await refreshActiveDeadlines();
     }
     services.studentSubmissions.onUploadsChanged(refreshActiveDeadlines);
-    window.addEventListener('pageshow', refreshActiveDeadlines);
+    window.addEventListener('pageshow', event => { if (event.persisted) void refreshActiveDeadlines(); });
     window.addEventListener('focus', refreshOnFocus);
     window.addEventListener('ie104:proposals-updated', refreshActiveDeadlines);
     window.addEventListener('storage', event => {
@@ -791,5 +804,11 @@
     });
     initialActiveDeadlines = refreshActiveDeadlines();
   }
-  setupGoogleCalendarDialog();
+  void Promise.all([initialActiveDeadlines, setupGoogleCalendarDialog()]).then(([, calendarWarning]) => {
+    if (loadStatus) {
+      loadStatus.textContent = databaseCalendar ? calendarWarning || '' : '';
+      loadStatus.hidden = !loadStatus.textContent;
+    }
+    pendingRegions.forEach(region => region.removeAttribute('data-content-pending'));
+  });
 })();

@@ -13,9 +13,13 @@
   // Chạy trong head để áp dụng lựa chọn trước khi trình duyệt vẽ nội dung.
   let theme = readTheme() ?? "light";
   root.dataset.theme = theme;
+  root.dataset.pageInitializing = "";
+  document.addEventListener("DOMContentLoaded", () => {
+    delete root.dataset.pageInitializing;
+  }, { once: true });
 
   const headerMode = document.currentScript?.dataset.siteHeader;
-  if (headerMode) {
+  if (headerMode || /\/pages\/(sinh-vien|giang-vien)\//.test(location.pathname)) {
     const compact = matchMedia(headerMode === "admin" ? "(width < 75rem)" : "(max-width: 67.99rem)");
     const navigationObserver = new MutationObserver(() => {
       const menu = document.querySelector(".site-header .site-navigation");

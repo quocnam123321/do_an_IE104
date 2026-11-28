@@ -68,6 +68,11 @@ h1, h2, h3 { overflow-wrap: anywhere; }
 [hidden] { display: none !important; }
 
 @media (scripting: enabled) {
+  [data-content-pending],
+  :root[data-page-initializing] [data-startup-content] {
+    visibility: hidden;
+  }
+
   [data-topic-results-pending] :is(.topic-list, .topic-list-scroll, .pagination) {
     visibility: hidden;
   }
