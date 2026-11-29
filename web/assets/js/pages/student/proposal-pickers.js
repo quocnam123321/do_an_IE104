@@ -8,6 +8,10 @@
 
   function setupPopup(anchor, trigger, panel, { matchWidth = false, scrollArea = panel, preferAbove = false } = {}) {
     panel.setAttribute('popover', 'auto');
+    // Keep the trigger inside the popover's light-dismiss boundary.
+    trigger.setAttribute('popovertarget', panel.id);
+    // Callers toggle the panel themselves so its content and position stay in sync.
+    trigger.addEventListener('click', event => event.preventDefault());
     trigger.setAttribute('aria-expanded', 'false');
     trigger.setAttribute('aria-controls', panel.id);
     const isOpen = () => panel.matches(':popover-open');
