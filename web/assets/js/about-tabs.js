@@ -62,14 +62,15 @@
   const panelMetrics = panels.map((panel) => {
     const numbers = [
       ...panel.querySelectorAll(".audience-dashboard__stats strong"),
-      ...panel.querySelectorAll(".audience-dashboard__chart-total")
+      ...panel.querySelectorAll(".audience-dashboard__chart-total, [data-preview-count]")
     ].map((node) => ({
       node,
       finalText: node.textContent.trim(),
       target: Number(node.textContent.trim())
     }));
 
-    const circles = [...panel.querySelectorAll(".audience-dashboard__chart [pathLength]")].map(
+    const chart = panel.querySelector(".audience-dashboard__chart, [data-preview-chart]");
+    const circles = [...(chart?.querySelectorAll("[pathLength]") ?? [])].map(
       (circle) => {
         const finalDash = circle.getAttribute("stroke-dasharray") || "";
         const [segStr] = finalDash.trim().split(/\s+/);
@@ -82,27 +83,30 @@
       }
     );
 
-    const chart = panel.querySelector(".audience-dashboard__chart");
     const bars = [...panel.querySelectorAll(".audience-dashboard__progress i")];
     const preview = panel.querySelector(".about-audience__preview");
+    const images = [...panel.querySelectorAll(".about-audience__preview-image")];
     const benefitItems = [...panel.querySelectorAll(".about-audience__benefits > li")];
 
-    return { panel, numbers, circles, chart, bars, preview, benefitItems };
+    return { panel, numbers, circles, chart, bars, preview, images, benefitItems };
   });
 
   let activeAnimations = [];
   let headerAnimations = [];
   let countFrame = 0;
   let countDelayTimer = 0;
+  let entranceVersion = 0;
 
   const restoreFinalMetrics = () => {
+    entranceVersion += 1;
     cancelAnimationFrame(countFrame);
     clearTimeout(countDelayTimer);
     countFrame = 0;
     countDelayTimer = 0;
     activeAnimations.forEach((anim) => anim.cancel());
     activeAnimations = [];
-    panelMetrics.forEach(({ numbers, circles }) => {
+    panelMetrics.forEach(({ numbers, circles, preview }) => {
+      preview?.classList.remove("about-audience__preview--animating-metrics");
       numbers.forEach(({ node, finalText }) => {
         node.textContent = finalText;
       });
@@ -148,14 +152,24 @@
     );
   };
 
-  const animatePanel = (index, { isScrollEntrance = false } = {}) => {
+  const animatePanel = async (index, { isScrollEntrance = false } = {}) => {
     section.classList.remove("about-audiences--scroll-pending");
     restoreFinalMetrics();
     if (reducedMotion.matches) return;
 
     const metrics = panelMetrics[index];
     if (!metrics) return;
-    const { numbers, circles, chart, bars, preview, benefitItems } = metrics;
+    const { numbers, circles, chart, bars, preview, images, benefitItems } = metrics;
+    const image = images.find((item) => getComputedStyle(item).display !== "none");
+    const version = entranceVersion;
+    if (image && !image.complete) {
+      try {
+        await image.decode();
+      } catch {
+        // Keep the image alternative and cards available if the preview fails.
+      }
+      if (version !== entranceVersion) return;
+    }
     const canAnimate = typeof Element.prototype.animate === "function";
     const startOpacity = isScrollEntrance ? 0 : 0.35;
     const liftDistance = isScrollEntrance ? 26 : 18;
@@ -228,7 +242,8 @@
       );
     }
 
-    if (numbers.length || circles.length) {
+    if ((numbers.length || circles.length) && (!image || image.naturalWidth)) {
+      if (image) preview.classList.add("about-audience__preview--animating-metrics");
       const duration = 720;
       const runMetricsSweep = () => {
         const start = performance.now();
@@ -241,6 +256,7 @@
             circles.forEach(({ circle, finalDash }) => {
               if (finalDash) circle.setAttribute("stroke-dasharray", finalDash);
             });
+            if (image) preview.classList.remove("about-audience__preview--animating-metrics");
             countFrame = 0;
             return;
           }

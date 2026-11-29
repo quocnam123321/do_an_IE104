@@ -92,6 +92,26 @@
 :root:not(:lang(en)) .about-audience__preview-image[data-language="en"] {
   display: none;
 }
+.about-audience__preview-metrics {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+  fill: #000;
+  font-weight: 700;
+}
+.about-audience__preview--animating-metrics .about-audience__preview-metrics {
+  visibility: visible;
+}
+:root:lang(en) :is(.about-audience__preview-chart-bg, .about-audience__preview-chart-position) {
+  transform: translateX(-15.05px);
+}
+[data-preview-chart] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
 .about-audience__preview-frame [data-image-spotlight] {
   position: absolute;
   border-radius: var(--radius-control);

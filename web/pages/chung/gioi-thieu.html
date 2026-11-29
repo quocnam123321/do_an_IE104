@@ -17,9 +17,9 @@
     <link rel="stylesheet" href="../../assets/css/components.css?v=20261125-account-menu-2">
     <link rel="stylesheet" href="../../assets/css/common.css?v=20261124-public-session">
     <link rel="stylesheet" href="../../assets/css/information.css?v=20261118-feature-no-index-1">
-    <link rel="stylesheet" href="../../assets/css/about-audiences.css?v=20261129-admin-effects">
+    <link rel="stylesheet" href="../../assets/css/about-audiences.css?v=20261129-admin-entrance">
     <script src="../../assets/js/nav-indicator.js" defer></script>
-    <script src="../../assets/js/about-tabs.js?v=20261129-admin-audience" defer></script>
+    <script src="../../assets/js/about-tabs.js?v=20261129-admin-entrance" defer></script>
     <script src="../../assets/js/about-features.js?v=20261118-feedback-1" defer></script>
     <link rel="stylesheet" href="../../assets/css/project-footer.css">
 
@@ -1018,8 +1018,42 @@
             <div id="vai-tro-bo-mon-khoa" class="about-audience__content">
               <figure class="about-audience__preview">
                 <div class="about-audience__preview-frame">
-                  <img class="about-audience__preview-image" data-language="vi" src="../../assets/images/about-admin-overview-vi.webp" width="2160" height="1394" loading="lazy" alt="Số liệu hồ sơ chờ duyệt, biểu đồ trạng thái đề tài và danh sách đợt đăng ký đang mở.">
-                  <img class="about-audience__preview-image" data-language="en" src="../../assets/images/about-admin-overview-en.webp" width="2160" height="1394" loading="lazy" translate="no" alt="Pending application totals, a topic status chart, and a list of open registration rounds.">
+                  <img class="about-audience__preview-image" data-language="vi" src="../../assets/images/about-admin-overview-vi.webp" width="2160" height="1394" alt="Số liệu hồ sơ chờ duyệt, biểu đồ trạng thái đề tài và danh sách đợt đăng ký đang mở.">
+                  <img class="about-audience__preview-image" data-language="en" src="../../assets/images/about-admin-overview-en.webp" width="2160" height="1394" alt="Pending application totals, a topic status chart, and a list of open registration rounds." translate="no">
+                  <!-- Các số và biểu đồ được vẽ đè trong lúc chạy hiệu ứng vào tab. -->
+                  <svg class="about-audience__preview-metrics" viewBox="0 0 1440 929" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                    <g fill="#fff">
+                      <rect x="123" y="398" width="36" height="39"/>
+                      <rect x="431" y="398" width="36" height="39"/>
+                      <rect x="739" y="398" width="36" height="39"/>
+                      <rect x="1047" y="398" width="36" height="39"/>
+                      <rect class="about-audience__preview-chart-bg" x="499.08" y="528.08" width="216" height="179.45"/>
+                    </g>
+                    <g font-size="30">
+                      <text x="127" y="429" data-preview-count>2</text>
+                      <text x="435" y="429" data-preview-count>4</text>
+                      <text x="743" y="429" data-preview-count>7</text>
+                      <text x="1051" y="429" data-preview-count>6</text>
+                    </g>
+                    <g class="about-audience__preview-chart-position">
+                      <svg data-preview-chart x="499.08" y="528.08" width="216" height="179.45" viewBox="0 0 260 216">
+                        <g fill="none" stroke-width="48" transform="rotate(-90 130 108)">
+                          <circle cx="130" cy="108" r="78" pathLength="100" stroke="#1d4ed8" stroke-dasharray="46.6667 100"/>
+                          <circle cx="130" cy="108" r="78" pathLength="100" stroke="#92400e" stroke-dasharray="13.3333 100" stroke-dashoffset="-46.6667"/>
+                          <circle cx="130" cy="108" r="78" pathLength="100" stroke="#166534" stroke-dasharray="40 100" stroke-dashoffset="-60"/>
+                        </g>
+                        <g text-anchor="middle">
+                          <text x="130" y="102" font-size="14">Tổng đề tài</text>
+                          <text x="130" y="134" font-size="28" data-preview-count>15</text>
+                        </g>
+                        <g fill="#fff" text-anchor="middle" dominant-baseline="central" font-size="13">
+                          <text x="207.6" y="99.8">47%</text>
+                          <text x="113.8" y="184.3">13%</text>
+                          <text x="55.8" y="83.9">40%</text>
+                        </g>
+                      </svg>
+                    </g>
+                  </svg>
                   <span data-image-spotlight="accounts" aria-hidden="true"></span>
                   <span data-image-spotlight="rounds" aria-hidden="true"></span>
                   <span data-image-spotlight="topics" aria-hidden="true"></span>
