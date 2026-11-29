@@ -197,10 +197,20 @@
 
 .student-proposal-page .proposal-notes__list { display: grid; gap: var(--space-6); }
 
-@media (min-width: 40rem) {
+@media (min-width: 40rem) and (max-width: 63.99rem) {
   .student-proposal-page .proposal-notes__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .student-proposal-page .proposal-notes__list > li + li { margin-top: 0; padding-top: 0; border-top: 0; }
   .student-proposal-page .proposal-notes__list > li:nth-child(n + 3) { padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
+}
+@media (min-width: 64rem) {
+  .student-proposal-page .proposal-layout {
+    grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr);
+    grid-template-areas: "form notes";
+    reading-flow: grid-rows;
+  }
+  .student-proposal-page .proposal-form { grid-area: form; }
+  .student-proposal-page .proposal-notes { grid-area: notes; }
+  .student-proposal-page .proposal-notes__list { display: block; }
 }
 @media (max-width: 47.99rem) {
   .student-proposal-page .proposal-form__panel,
