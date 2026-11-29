@@ -503,9 +503,22 @@
   color: var(--color-disabled-fg);
 }
 
-@media (max-width: 39.99rem) {
-  .site-header .site-header__inner--theme > .account-menu--student {
-    margin-inline-start: auto;
+@media (width < 68rem) {
+  .site-header .site-header__inner--theme:has(> .site-preferences + .account-menu--student) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    column-gap: var(--space-2);
+
+    > .site-brand { justify-self: start; }
+    > .site-preferences { grid-column: 2; }
+    > .account-menu--student { grid-column: 3; margin-inline-start: 0; }
+    > .site-navigation { grid-column: 1 / -1; }
+  }
+}
+
+@media (width < 28rem) {
+  .site-header .site-header__inner--theme:has(> .site-preferences + .account-menu--student) {
+    > .site-brand { grid-column: 1 / -1; }
   }
 }
 
