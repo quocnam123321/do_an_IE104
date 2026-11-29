@@ -107,9 +107,8 @@ async function showGoogle(config, onCredential, text = "continue_with") {
       let lastWidth;
       function renderButton() {
         const available = host.clientWidth || 240;
-        // Medium is the documented non-personalized button. Keep its native flow and scale uniformly.
-        const width = formButton ? Math.min(Math.floor(available / 1.5), 400) : Math.min(available, 320);
-        if (formButton) host.style.setProperty("--google-button-scale", available / width);
+        // Keep a fixed 44px touch target; never enlarge text to fill a wide form.
+        const width = formButton ? Math.min(Math.floor(available / 1.375), 400) : Math.min(available, 320);
         if (width === lastWidth) return;
         lastWidth = width;
         host.replaceChildren();

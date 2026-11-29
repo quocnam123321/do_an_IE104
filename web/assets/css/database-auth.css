@@ -147,7 +147,8 @@
 }
 
 .database-google--form .database-google__button > * {
-  zoom: var(--google-button-scale, 1);
+  /* GIS medium is 32px high: this fixed ratio gives a 44px hit target. */
+  zoom: 1.375;
 }
 
 .database-google--form .database-google__button[aria-busy="true"] {

@@ -40,7 +40,7 @@ export function proposalPage(folder, role) {
     if (profile) {
       const html = await htmlSource;
       const profileMeta = `<meta name="ie104-profile-account" content="${account.id}" data-role="${role}" data-sample-identity="${account.is_demo}">`;
-      const scripts = '<script src="/assets/js/services/profile-api.js"></script>' +
+      const scripts = '<script src="/assets/js/services/profile-api.js?v=20261129-profile-fields"></script>' +
         '<script src="/assets/js/services/profile-avatar-api.js?v=20261128-profile"></script>';
       return response.type("html").send(html.replace("<head>", () => "<head>" + meta + profileMeta + scripts));
     }
