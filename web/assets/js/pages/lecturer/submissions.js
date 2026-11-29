@@ -154,13 +154,12 @@
     });
   }
 
-  function setAcceptance(item, locked) {
-    const action = locked ? 'Khóa nhận bài' : 'Mở nhận bài';
-    modal(action, 'Xác nhận', body => {
-      body.append(el('p', item ? `${action} cho yêu cầu “${item.title}”?` : `${action} cho toàn bộ đề tài?`));
-    }, (_, snapshot) => service.setLocked(snapshot.projectId, item?.id || null, locked,
+  function reopenSubmissions(item) {
+    modal('Mở nhận bài', 'Xác nhận', body => {
+      body.append(el('p', item ? `Mở nhận bài cho yêu cầu “${item.title}”?` : 'Mở nhận bài cho toàn bộ đề tài?'));
+    }, (_, snapshot) => service.setLocked(snapshot.projectId, item?.id || null, false,
       snapshot.submissionsRevision ?? snapshot.revision),
-    ui.state.submissionsRevision === undefined ? undefined : (locked ? 'Đã khóa nhận bài.' : 'Đã mở nhận bài.'));
+    ui.state.submissionsRevision === undefined ? undefined : 'Đã mở nhận bài.');
   }
   function submissionTime(value) {
     const time = el('time', ui.date(value).replace(' - ', ' · '));
@@ -260,10 +259,10 @@
     }
 
     const footer = el('footer', '', 'topic-dialog__actions');
-    if (item.locked || state.submissionsRevision !== undefined) {
-      footer.append(button(item.locked ? 'Mở nhận bài' : 'Khóa nhận bài', () => {
+    if (item.locked) {
+      footer.append(button('Mở nhận bài', () => {
         dialog.close();
-        setAcceptance(item, !item.locked);
+        reopenSubmissions(item);
       }, !state.canManageRequirements));
     }
     const edit = button('Sửa yêu cầu', () => {
@@ -380,7 +379,7 @@
     create.classList.add('workflow-primary-action');
     toolbar.append(mode, create);
     if (state.submissionsLocked && state.canManageRequirements && !state.readOnly) {
-      toolbar.append(button('Mở nhận bài toàn đề tài', () => setAcceptance(null, false)));
+      toolbar.append(button('Mở nhận bài toàn đề tài', () => reopenSubmissions(null)));
     }
     const requirements = state.requirements.filter(item => !item.deletedAt);
     const activeRequirements = new Map(requirements.map(item => [item.id, item]));
