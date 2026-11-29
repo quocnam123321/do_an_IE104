@@ -185,15 +185,16 @@
 .supervision__selector { max-width: 26rem; }
 .supervision__list,
 .supervision__messages { list-style: none; padding: 0; margin: 0; }
-.supervision__list { display: grid; gap: var(--space-2); margin-block-start: var(--space-3); }
-
-.supervision[data-supervision-role="student"] .supervision__list {
+.supervision__list {
+  display: grid;
   grid-auto-rows: max-content;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
   max-block-size: var(--supervision-list-height, none);
   overflow-y: auto;
 }
 
-.supervision[data-supervision-role="student"] .supervision__list-button:focus-visible {
+.supervision .supervision__list-button:focus-visible {
   outline-offset: -3px;
 }
 
@@ -239,6 +240,9 @@
 .supervision__message p,
 .supervision__decision-note { margin-block-start: var(--space-2); white-space: pre-wrap; }
 .supervision__feedback:not(:empty) { margin-block-start: var(--space-3); }
+.supervision__body > .supervision__topline[hidden] + .supervision__error:empty + .supervision__selector {
+  margin-block-start: 0;
+}
 
 .supervision__decision-form .supervision__actions { justify-content: flex-end; }
 

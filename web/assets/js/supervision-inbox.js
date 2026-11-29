@@ -11,12 +11,18 @@
   const body = section.querySelector('[data-supervision-inbox]');
   const tabCount = document.querySelector('#supervision-tab [data-supervision-count]');
   const tabCountLabel = document.querySelector('#supervision-tab [data-supervision-count-label]');
-  const dateFormat = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'short' });
+  const timeZone = 'Asia/Ho_Chi_Minh';
+  const dateFormat = new Intl.DateTimeFormat('vi-VN', {
+    day: '2-digit', month: '2-digit', year: 'numeric', timeZone,
+  });
+  const timeFormat = new Intl.DateTimeFormat('vi-VN', {
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone,
+  });
   const statusLabels = { accepted: 'Đã đồng ý hướng dẫn', rejected: 'Đã từ chối' };
   const visibleInvitationLimit = 4;
 
   body.innerHTML = `
-    <div class="supervision__topline">
+    <div class="supervision__topline"${isTeacher && database ? ' hidden' : ''}>
       <p class="supervision__hint" data-inbox-hint>Lời mời được lưu trong trình duyệt này.</p>
       ${isTeacher ? '' : '<a href="../chung/huong-nghien-cuu.html" class="supervision__button">Tìm giảng viên</a>'}
     </div>
@@ -78,7 +84,7 @@
   const login = find('[data-inbox-login]');
   const workspace = find('[data-inbox-workspace]');
   const list = find('.supervision__list');
-  const listResizeObserver = !isTeacher && 'ResizeObserver' in window ? new ResizeObserver(updateListHeight) : null;
+  const listResizeObserver = 'ResizeObserver' in window ? new ResizeObserver(updateListHeight) : null;
   const inboxError = find('[data-inbox-error]');
   const inboxHint = find('[data-inbox-hint]');
   const empty = find('[data-inbox-empty]');
@@ -123,8 +129,9 @@
   }
 
   function setTime(time, value) {
+    const instant = new Date(value);
     time.dateTime = value;
-    time.textContent = dateFormat.format(new Date(value));
+    time.textContent = `${dateFormat.format(instant)} · ${timeFormat.format(instant)}`;
   }
 
   function renderTabCount(count) {
@@ -183,16 +190,14 @@
     });
     const scrollTop = list.scrollTop;
     list.replaceChildren(...rows);
-    if (!isTeacher) {
-      listResizeObserver?.disconnect();
-      if (rows.length > visibleInvitationLimit) {
-        updateListHeight();
-        rows.slice(0, visibleInvitationLimit).forEach(row => listResizeObserver?.observe(row));
-      } else {
-        list.style.removeProperty('--supervision-list-height');
-      }
-      list.scrollTop = scrollTop;
+    listResizeObserver?.disconnect();
+    if (rows.length > visibleInvitationLimit) {
+      updateListHeight();
+      rows.slice(0, visibleInvitationLimit).forEach(row => listResizeObserver?.observe(row));
+    } else {
+      list.style.removeProperty('--supervision-list-height');
     }
+    list.scrollTop = scrollTop;
     focusedButton?.focus({ preventScroll: true });
   }
 
@@ -208,6 +213,7 @@
       teachers.replaceChildren(...choices.map(([id, name]) => new Option(name, id)));
     }
     if (selected) teachers.value = selected;
+    if (selected !== current) list.scrollTop = 0;
     teacherSelect?.sync();
     picker.hidden = !options.size;
     return records.filter(({ teacher }) => teacher.id === selected);
@@ -420,7 +426,10 @@
     render();
     subject.focus();
   });
-  teachers?.addEventListener('change', render);
+  teachers?.addEventListener('change', () => {
+    list.scrollTop = 0;
+    render();
+  });
   if (login) login.querySelector('a').href = entry.getInboxLoginUrl();
   if (isTeacher) {
     const refreshTeacher = async () => {
