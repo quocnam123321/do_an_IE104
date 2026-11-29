@@ -9,16 +9,19 @@ const source = ["pages/admin/sample-data.js", "pages/admin/academic-store.js", "
   .map((file) => readFileSync(path.join(scripts, file), "utf8"))
   .join("\n");
 
-test("the registration picker follows the admin schedule and refreshes without resetting the selection", async () => {
+test("the registration picker lists only the current term in admin order and keeps the selection on refresh", async () => {
   const time = class extends Date {
     static now() { return Date.parse("2026-11-29T02:36:00Z"); }
   };
   const registrationRound = {
-    id: "DOT-06", term: "2025-1", type: "thesis", name: "Đợt do quản trị viên tạo",
-    start: "2026-11-25T08:00", end: "2026-12-01T17:00", revision: 1,
+    id: "DOT-06", term: "2026-1", type: "thesis", name: "Đợt do quản trị viên tạo",
+    start: "2026-11-28T23:44", end: "2026-11-28T23:45", revision: 1,
   };
-  const currentTermRound = { ...registrationRound, id: "DOT-02", term: "2026-1", name: "Đợt học kỳ hiện tại" };
-  const bootstrap = { terms: ["2026-1", "2025-1"], rounds: [registrationRound, currentTermRound] };
+  const open = { ...registrationRound, id: "DOT-02", name: "Đợt đang mở",
+    start: "2026-11-23T08:00", end: "2026-12-07T23:59" };
+  const past = { ...open, id: "UIT-2025-1-DA", term: "2025-1", name: "Đợt học kỳ cũ" };
+  const future = { ...open, id: "DOT-07", term: "2026-2", name: "Đợt học kỳ sau" };
+  const bootstrap = { terms: ["2026-2", "2026-1", "2025-1"], rounds: [future, registrationRound, open, past] };
   let serverSchedule = bootstrap;
   let refresh;
   let requests = 0;
@@ -69,8 +72,11 @@ test("the registration picker follows the admin schedule and refreshes without r
   assert.equal(context.IE104AdminAcademic.connected, true);
   assert.deepEqual(Array.from(select.options, (option) => option.value), ["DOT-06", "DOT-02"]);
   assert.equal(select.value, "DOT-02");
+  assert.equal(fields["[data-round-term]"].textContent, "HK 1 · 2026–2027");
+  assert.equal(context.IE104AdminAcademic.snapshot().rounds.length, 4);
   select.value = "DOT-06";
   select.dispatchEvent(new Event("change"));
+  assert.equal(fields["[data-round-status]"].dataset.state, "closed");
   const tick = async () => {
     refresh();
     await new Promise(setImmediate);
@@ -80,12 +86,13 @@ test("the registration picker follows the admin schedule and refreshes without r
   assert.equal(redraws, 0);
   serverSchedule = {
     ...bootstrap,
-    rounds: [{ ...registrationRound, name: "Đợt đã đổi tên", end: "2026-12-02T18:30", revision: 2 }, currentTermRound],
+    rounds: [future, { ...registrationRound, name: "Đợt đã đổi tên", end: "2026-12-02T18:30", revision: 2 }, open, past],
   };
   await tick();
   assert.equal(redraws, 1);
   assert.equal(select.value, "DOT-06");
-  const refreshedRound = context.IE104AdminAcademic.snapshot().rounds[0];
+  assert.deepEqual(Array.from(select.options, (option) => option.value), ["DOT-06", "DOT-02"]);
+  const refreshedRound = context.IE104AdminAcademic.snapshot().rounds.find(({ id }) => id === "DOT-06");
   assert.equal(select.selectedOptions[0].text, `Đợt đã đổi tên (${refreshedRound.code ?? refreshedRound.id})`);
   assert.equal(fields["[data-round-end]"].textContent, "18:30 · 02/12/2026");
   assert.equal(fields["[data-round-status]"].dataset.state, "open");
