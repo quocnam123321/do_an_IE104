@@ -183,7 +183,7 @@
 .registration-detail-page .member-card [hidden] { display: none !important; }
 .registration-detail-page .registration-form .registration-member-summary {
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
   align-items: center;
   gap: var(--space-3);
 }
@@ -208,8 +208,6 @@
   color: var(--color-muted-foreground);
   background-color: transparent;
 }
-.registration-member-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.registration-detail-page .main-content .registration-member-actions button { padding: var(--space-2); min-height: 2.75rem; }
 .registration-member-dialog {
   width: min(42rem, calc(100% - 2rem));
   max-height: calc(100dvh - 2rem);
@@ -249,9 +247,6 @@
 .registration-page .main-content #group-name[aria-invalid="true"],
 .registration-member-dialog input[aria-invalid="true"] { border-color: var(--color-danger-fg); }
 @media (max-width: 35rem) {
-  .registration-detail-page .registration-form .registration-member-summary { grid-template-columns: 2.75rem minmax(0, 1fr); }
-  .registration-member-avatar { width: 2.75rem; height: 2.75rem; }
-  .registration-member-actions { grid-column: 2; }
   .registration-member-dialog form { padding: var(--space-4); }
 }
 

@@ -102,12 +102,12 @@
     errorBox.textContent = errors.map(error => error.message).filter((message, index, all) => all.indexOf(message) === index).join(' ');
     errorBox.hidden = false;
     const card = first?.closest('.member-card');
-    if (card && first.closest('.member-fields')) openMember(card, card.querySelector('.registration-member-edit'));
+    if (card) openMember(card, submit);
     else if (first) first.focus();
-    else if (databaseTopic) {
+    else {
       errorBox.tabIndex = -1;
       errorBox.focus();
-    } else openMember(cards()[0], cards()[0].querySelector('.registration-member-edit'));
+    }
   }
 
   function refreshMembers() {
@@ -118,9 +118,6 @@
     all.slice(1).forEach((card, index) => {
       const label = `Thành viên ${index + 2}`;
       card.querySelector('.member-heading strong').textContent = label;
-      const remove = card.querySelector('.remove-member');
-      remove.disabled = false;
-      remove.setAttribute('aria-label', `Xóa ${label.toLocaleLowerCase('vi')}`);
       card.querySelectorAll('input').forEach(input => { input.required = true; });
     });
     groupSize.textContent = rules.maxMembers === 1 ? 'Đề tài đăng ký cá nhân.' : `Đề tài cho phép tối đa ${rules.maxMembers} thành viên, bao gồm nhóm trưởng${rules.minMembers > 1 ? `. Nhóm cần ít nhất ${rules.minMembers} thành viên` : ''}.`;
@@ -230,20 +227,7 @@
       const identity = document.createElement('div');
       identity.className = 'registration-member-identity';
       identity.append(document.createElement('strong'), document.createElement('span'));
-      const actions = document.createElement('div');
-      actions.className = 'registration-member-actions';
-      const edit = document.createElement('button');
-      edit.type = 'button';
-      edit.className = 'registration-member-edit';
-      edit.textContent = 'Sửa';
-      edit.setAttribute('aria-haspopup', 'dialog');
-      edit.setAttribute('aria-controls', memberDialog.id);
-      edit.addEventListener('click', () => openMember(card, edit));
-      edit.hidden = databaseTopic && card === cards()[0];
-      actions.append(edit);
-      const remove = card.querySelector('.remove-member');
-      if (remove) actions.append(remove);
-      summary.append(avatar, identity, actions);
+      summary.append(avatar, identity);
       card.prepend(summary);
       const role = card.querySelector('select');
       const roleLabel = card.querySelector(`label[for="${role.id}"]`);
@@ -259,9 +243,6 @@
     summary.querySelector('strong').textContent = name.value;
     summary.querySelector('.registration-member-role-text').textContent = card.querySelector('select').value === 'nhom-truong' ? 'Nhóm trưởng' : 'Thành viên';
     summary.querySelector('.registration-member-identity > span').textContent = code.value ? ` · ${code.value}` : '';
-    summary.querySelector('.registration-member-edit').setAttribute('aria-label', `Sửa thành viên ${name.value}`);
-    const remove = summary.querySelector('.remove-member');
-    if (remove) { remove.disabled = false; remove.setAttribute('aria-label', `Xóa thành viên ${name.value}`); }
   }
 
   function openMember(card = null, opener = add) {
@@ -340,17 +321,13 @@
   memberDialog.querySelector('.registration-member-close').addEventListener('click', () => memberDialog.close());
   memberDialog.addEventListener('close', () => {
     rolePicker?.close();
-    (memberOpener?.isConnected && !memberOpener.disabled ? memberOpener : form.querySelector('.registration-member-edit')).focus();
-  });
-  extra.addEventListener('click', event => {
-    const button = event.target.closest('.remove-member');
-    if (!button) return;
-    const card = button.closest('.member-card');
-    if (card.querySelector('select').value === 'nhom-truong') studentRole.value = 'nhom-truong';
-    card.remove();
-    clearErrors();
-    refreshMembers();
-    app.ui.studentSuccess('Xóa thành viên thành công', 'Thành viên đã được xóa khỏi biểu mẫu đăng ký.', { returnTo: add.disabled ? form.querySelector('.submit-registration') : add });
+    if (form.hidden) return;
+    if (!memberOpener.disabled) memberOpener.focus();
+    else if (!submit.disabled) submit.focus();
+    else if (!errorBox.hidden) {
+      errorBox.tabIndex = -1;
+      errorBox.focus();
+    }
   });
   submit.addEventListener('click', showReview);
   form.addEventListener('submit', event => { event.preventDefault(); if (!submit.disabled) showReview(); });
