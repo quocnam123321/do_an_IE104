@@ -167,16 +167,21 @@
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) { if (remote) void refresh(); else schedule(); }
     });
+    if (remote && document.querySelector("[data-round-summary], [data-round-choice]")) {
+      setInterval(() => {
+        if (!document.hidden) void refresh(true);
+      }, 30_000);
+    }
     schedule(false);
   }
 
-  async function refresh() {
+  async function refresh(onlyIfChanged = false) {
     const version = ++readVersion;
     try {
       const response = await fetch("/api/academic", { cache: "no-store" });
       if (!response.ok) return;
       const current = await response.json();
-      if (version !== readVersion) return;
+      if (version !== readVersion || (onlyIfChanged && JSON.stringify(current) === JSON.stringify(remote))) return;
       remote = current;
       globalThis.dispatchEvent(new Event(changedEvent));
     } catch {

@@ -3,7 +3,7 @@
   const app = globalThis.IE104 = globalThis.IE104 || {};
   app.ui ||= {};
   function option(round) {
-    const item = new Option(`${round.name} (${round.id})`, round.id);
+    const item = new Option(`${round.name} (${round.code ?? round.id})`, round.id);
     item.translate = false;
     return item;
   }
@@ -28,7 +28,8 @@
         if (!existingYears.has(value)) year.add(new Option(value.replace("-", " – "), value));
       }
       const details = { academicYear: year.value, semester: semester.value, type: type.value };
-      const matching = data.unavailable ? [] : data.rounds.filter((round) => academic.matches(round, details));
+      const matching = data.unavailable ? [] :
+        data.rounds.filter((round) => academic.matches(round, details));
       const available = matching.filter((round) => round.status === "open" || (lecturer && round.status === "upcoming"));
       const selected = matching.find((round) => round.id === chosen) ||
         (!legacy && (available.length === 1 ? available[0] : matching.length === 1 ? matching[0] : undefined));
@@ -73,14 +74,16 @@
         picker?.close();
         return;
       }
-      const latest = [...rounds].sort((a, b) => b.term.localeCompare(a.term) || b.start.localeCompare(a.start));
-      const active = latest.find((round) => round.status === "open");
-      const current = latest.find((round) => round.id === select.value) || active || latest[0];
-      const ids = JSON.stringify(latest.map(({ id, name }) => [id, name]));
-      if (select.dataset.rounds !== ids) {
+      let current = rounds.find((round) => round.id === select.value);
+      if (!current) {
+        const latest = [...rounds].sort((a, b) => b.term.localeCompare(a.term) || b.start.localeCompare(a.start));
+        current = latest.find((round) => round.status === "open") || latest[0];
+      }
+      const optionsKey = JSON.stringify(rounds.map(({ id, name, code }) => [id, name, code]));
+      if (select.dataset.rounds !== optionsKey) {
         picker?.close();
-        select.replaceChildren(...latest.map(option));
-        select.dataset.rounds = ids;
+        select.replaceChildren(...rounds.map(option));
+        select.dataset.rounds = optionsKey;
       }
       select.value = current.id;
       picker?.sync();
