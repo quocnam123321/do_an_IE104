@@ -70,6 +70,11 @@
   padding-inline: var(--space-3);
 }
 
+.admin-notice-table:not(.admin-notice-table--system) :is(th, td):nth-child(2) {
+  min-inline-size: 10rem;
+  overflow-wrap: normal;
+}
+
 .admin-notice-table th[scope="row"] {
   color: var(--color-heading);
 }
