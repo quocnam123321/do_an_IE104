@@ -41,11 +41,18 @@
     timeZone: "Asia/Ho_Chi_Minh",
   });
 
-  function dateMarkup(value) {
+  function formatSentDate(time) {
+    const { day, month, year, hour, minute } = Object.fromEntries(
+      dateAndTime.formatToParts(time).map(({ type, value }) => [type, value])
+    );
+    return `${day}/${month}/${year} · ${hour}:${minute}`;
+  }
+
+  function dateMarkup(value, formatTime = dateAndTime.format) {
     if (!value) return "Chưa ghi nhận";
     const time = Date.parse(value);
     if (!Number.isFinite(time)) return "Chưa ghi nhận";
-    const text = /^\d{4}-\d{2}-\d{2}$/.test(value) ? displayDate(value) : dateAndTime.format(time);
+    const text = /^\d{4}-\d{2}-\d{2}$/.test(value) ? displayDate(value) : formatTime(time);
     return `<time datetime="${escapeHtml(value)}">${escapeHtml(text)}</time>`;
   }
 
@@ -80,7 +87,7 @@
       nameLabel: "Hồ sơ", typeLabel: "Loại hồ sơ", typeLabels: requestTypes,
       tableClass: "admin-catalog-table admin-catalog-table--requests",
       statusLabels: requestLabels,
-      extra: [["sender", "Người gửi"], ["lecturer", "Giảng viên tiếp nhận"], ["date", "Ngày gửi", (item) => dateMarkup(item.date)]],
+      extra: [["sender", "Người gửi"], ["lecturer", "Giảng viên tiếp nhận"], ["date", "Ngày gửi", (item) => dateMarkup(item.date, formatSentDate)]],
     } : {
       nameLabel: "Đề tài", tableClass: "admin-catalog-table",
       statusLabels: labels,
