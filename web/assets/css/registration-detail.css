@@ -83,6 +83,14 @@
 .published-topic-overview .request-topic__image > img { padding: 0; }
 .published-topic-overview .request-topic__image:has(> img:not([hidden])) > svg { display: none; }
 @media (min-width: 48rem) {
+  .registration-detail-page .overview > .topic-image,
+  .registration-detail-page .published-topic-overview .request-topic__image {
+    align-self: stretch;
+    height: auto;
+    aspect-ratio: auto;
+    contain: size;
+  }
+
   .registration-detail-page .published-topic-overview .request-topic {
     grid-template-columns: clamp(8rem, 27%, 12rem) minmax(0, 1fr);
     gap: var(--space-6);
