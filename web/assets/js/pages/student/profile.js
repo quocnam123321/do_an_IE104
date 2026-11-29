@@ -71,6 +71,8 @@
     form.reset();
     form.querySelector('.profile-edit__identity').open = false;
     submit.disabled = false;
+    // Refresh disables the opener, so restore focus before the dialog records it.
+    open.focus({ preventScroll: true });
     dialog.showModal();
     fields.name.focus();
   });
