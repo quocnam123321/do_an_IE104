@@ -107,8 +107,8 @@ async function showGoogle(config, onCredential, text = "continue_with") {
       let lastWidth;
       function renderButton() {
         const available = host.clientWidth || 240;
-        // Keep a fixed 44px touch target; never enlarge text to fill a wide form.
-        const width = formButton ? Math.min(Math.floor(available / 1.375), 400) : Math.min(available, 320);
+        // Preserve Google's native text and logo sizes at every form width.
+        const width = formButton ? Math.min(available, 400) : Math.min(available, 320);
         if (width === lastWidth) return;
         lastWidth = width;
         host.replaceChildren();

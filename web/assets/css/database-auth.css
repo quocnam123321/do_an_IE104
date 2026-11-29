@@ -146,11 +146,6 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-.database-google--form .database-google__button > * {
-  /* GIS medium is 32px high: this fixed ratio gives a 44px hit target. */
-  zoom: 1.375;
-}
-
 .database-google--form .database-google__button[aria-busy="true"] {
   min-height: 2.75rem;
 }
