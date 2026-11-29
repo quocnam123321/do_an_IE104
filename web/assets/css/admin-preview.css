@@ -901,8 +901,17 @@
   padding: var(--space-3) var(--space-4);
 }
 
+.admin-round-table thead th {
+  overflow-wrap: normal;
+}
+
 .admin-round-table th:first-child {
   width: 27%;
+}
+
+.admin-round-table :is(th, td):nth-child(2) {
+  min-inline-size: 8rem;
+  overflow-wrap: normal;
 }
 
 .admin-round-record {
@@ -919,6 +928,17 @@
 
 .admin-round-table .admin-button {
   white-space: nowrap;
+}
+
+@media (width < 72rem) {
+  .admin-round-table :is(th, td) {
+    padding-inline: var(--space-3);
+  }
+
+  .admin-round-table td:is(:nth-child(3), :nth-child(4)) {
+    white-space: normal;
+    overflow-wrap: normal;
+  }
 }
 
 .admin-round-datetime {
