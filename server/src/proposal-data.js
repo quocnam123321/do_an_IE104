@@ -151,6 +151,10 @@ export async function availableLecturers(connection = pool) {
 
 async function checkedProposal(input, account, connection, previous = null) {
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new AuthError(400, "Thông tin đề xuất không hợp lệ.");
+  const roundId = input.roundId ?? previous?.roundId ?? "";
+  if (typeof roundId !== "string" || (!roundId.trim() && (!previous || previous.roundId))) {
+    throw new AuthError(400, "Chọn đợt đăng ký phù hợp với học kỳ và loại đề tài.");
+  }
   const keys = ["title", "description", "objectives", "outcomes", "type", "courseId", "semester", "academicYear", "supervisorId"];
   if (keys.some(key => typeof input[key] !== "string" || input[key].includes("\0"))) {
     throw new AuthError(400, "Thông tin đề xuất không hợp lệ.");
@@ -206,10 +210,6 @@ async function checkedProposal(input, account, connection, previous = null) {
   if (checked.errors.length) throw new AuthError(400, checked.errors[0].message);
 
   const { title, type, courseId, semester, academicYear, description, objectives, outcomes, outline } = checked.value;
-  const roundId = input.roundId ?? previous?.roundId ?? "";
-  if (typeof roundId !== "string" || (previous?.roundId && !roundId)) {
-    throw new AuthError(400, "Chọn đợt đăng ký phù hợp với học kỳ và loại đề tài.");
-  }
   if (roundId) await selectAcademicRound(connection, roundId, { academicYear, semester,
     topicType: ({ "do-an-mon-hoc": "course", "do-an-tot-nghiep": "graduation", "khoa-luan": "thesis" })[type],
   }, { keep: roundId === previous?.roundId });

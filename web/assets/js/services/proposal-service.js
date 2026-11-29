@@ -79,9 +79,17 @@
 
   function validateRound(checked, input, record, resubmit = false) {
     const academic = globalThis.IE104AdminAcademic;
-    if (!academic || checked.errors.length) return checked;
+    if (!academic && !database) return checked;
     const id = String(input.roundId || '').trim();
-    if (!id && !record?.roundId && !resubmit && (database || record)) return checked;
+    if (!id && (!record || resubmit)) {
+      checked.errors.push({ field: 'roundId', message: 'Chọn đợt đăng ký phù hợp với học kỳ và loại đề tài.' });
+      return checked;
+    }
+    if (checked.errors.length || (!id && !record?.roundId)) return checked;
+    if (database && !academic?.connected) {
+      if (!record) checked.errors.push({ field: 'roundId', message: 'Không đọc được lịch đợt đăng ký. Hãy thử lại.' });
+      return checked;
+    }
     const keep = Boolean(id && id === record?.roundId && !resubmit);
     const { error } = academic.selection(id, checked.value, { keep });
     if (error) checked.errors.push({ field: 'roundId', message: error });
@@ -91,7 +99,7 @@
 
   function validate(input, record, student = record ? record.student || defaultStudent() : submittingStudent()) {
     const checked = validateForStudent(input, student, catalogFor(record), record?.outline);
-    return database && !globalThis.IE104AdminAcademic?.connected ? checked : validateRound(checked, input, record);
+    return validateRound(checked, input, record);
   }
 
   function nextTopicCode(type, proposals = readProposals()) {

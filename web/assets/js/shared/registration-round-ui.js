@@ -9,7 +9,7 @@
   }
   const syncPickers = () => app.ui.proposalPickers?.syncSelects();
 
-  function bind(form, { lecturer = false, previous = "", legacy = false, onChange = () => {} } = {}) {
+  function bind(form, { lecturer = false, previous = "", legacy = false, autoSelect = true, onChange = () => {} } = {}) {
     const select = form.querySelector("[data-round-choice]");
     const year = form.querySelector("#academic-year");
     const semester = form.querySelector("#semester");
@@ -32,7 +32,7 @@
         data.rounds.filter((round) => academic.matches(round, details));
       const available = matching.filter((round) => round.status === "open" || (lecturer && round.status === "upcoming"));
       const selected = matching.find((round) => round.id === chosen) ||
-        (!legacy && (available.length === 1 ? available[0] : matching.length === 1 ? matching[0] : undefined));
+        (!legacy && autoSelect && (available.length === 1 ? available[0] : matching.length === 1 ? matching[0] : undefined));
       const placeholder = new Option(legacy ? "Chưa gắn đợt đăng ký" : "Chọn đợt đăng ký", "");
       placeholder.disabled = !legacy;
       const currentOptions = [...select.options].map(({ value, text }) => [value, text]);

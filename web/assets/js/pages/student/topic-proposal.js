@@ -270,14 +270,27 @@
     }
   }
   if (database && !globalThis.IE104AdminAcademic?.connected) {
-    fields.roundId.disabled = true;
-    fields.roundId.closest('.registration-round-grid').hidden = true;
+    if (editing) {
+      fields.roundId.disabled = true;
+      fields.roundId.closest('.registration-round-grid').hidden = true;
+    } else {
+      const note = document.getElementById('round-selection-note');
+      note.textContent = 'Không đọc được lịch đợt đăng ký. Hãy thử lại.';
+      note.hidden = false;
+    }
   } else {
     globalThis.IE104.ui.registrationRound?.bind(form, {
-      previous: original?.roundId, legacy: (database || editing) && !original?.roundId,
+      previous: original?.roundId, legacy: editing && !original?.roundId,
+      autoSelect: editing,
       onChange(round) {
         currentRound = round;
         syncRoundButtons();
+        const note = document.getElementById('proposal-field-error-roundId');
+        if (round?.status === 'open' && note) {
+          note.remove();
+          clearFieldError(fieldFor('roundId'));
+          if (!form.querySelector('[data-proposal-field-error]')) error.hidden = true;
+        }
       },
     });
   }
