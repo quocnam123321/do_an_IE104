@@ -10,6 +10,7 @@ import proposalConfiguration from "../../web/assets/js/services/proposal-service
 const status = { "cho-duyet": "pending", "da-duyet": "approved", "tu-choi": "rejected", "da-rut": "withdrawn" };
 const types = { "do-an-mon-hoc": "course", "do-an-tot-nghiep": "graduation", "khoa-luan": "thesis" };
 const unknown = "Chưa có thông tin";
+const lecturerDisplayName = name => name === "Nguyễn Gia Tuấn Anh" ? "TS. Nguyễn Gia Tuấn Anh" : name ?? unknown;
 const milestones = info => [
   info.startsAt ?? info.outline?.startDate,
   info.progressReportDate ?? info.outline?.progressReportDate,
@@ -67,7 +68,7 @@ export async function readAdminCatalog() {
     const starts = row.starts_at?.getTime() ?? Date.parse(row.content.registration?.opensAt);
     const ends = row.ends_at ? roundEnd(row).getTime() : row.deadline.getTime();
     return {
-      id: row.code, name: row.title, lecturer: row.content.supervisor?.name ?? row.lecturer ?? unknown,
+      id: row.code, name: row.title, lecturer: lecturerDisplayName(row.content.supervisor?.name ?? row.lecturer),
       type: row.content.topicType, term: academicTermId(row.content.academicYear, row.content.semester),
       roundId: row.registration_round_id, manuallyClosed: row.status !== "open",
       status: topicStatus(row.status, starts, ends, now),
@@ -80,7 +81,7 @@ export async function readAdminCatalog() {
       const code = topic.displayId || topic.id;
       if (databaseIds.has(topic.id) || databaseIds.has(code)) continue;
       topicRows.push({
-        id: code, name: topic.title, lecturer: topic.supervisor?.name ?? unknown,
+        id: code, name: topic.title, lecturer: lecturerDisplayName(topic.supervisor?.name),
         type: topic.topicType, term: academicTermId(topic.academicYear, topic.semester),
         status: topicStatus(topic.status, Date.parse(topic.registration?.opensAt),
           Date.parse(topic.registration?.deadline), now),
@@ -102,7 +103,7 @@ export async function readAdminCatalog() {
       code: sample?.displayId ?? row.topic_code ?? row.registered_topic_code,
       name,
       type: types[info.topicType] ?? info.topicType ?? types[row.type],
-      lecturer: info.supervisor?.name ?? info.supervisorProfile?.name ?? info.lecturer ?? row.lecturer ?? unknown,
+      lecturer: lecturerDisplayName(info.supervisor?.name ?? info.supervisorProfile?.name ?? info.lecturer ?? row.lecturer),
       course: info.courseLabel ?? proposalConfiguration.catalog.types[row.type]?.courses[row.course_id] ?? row.course_id,
       term: academicTermId(row.academic_year ?? info.academicYear, row.semester ?? info.semester),
       roundId: row.proposal_round_id,
@@ -115,7 +116,7 @@ export async function readAdminCatalog() {
   const requests = [
     ...proposals.rows.map(row => ({
       id: "DX-" + row.id, code: row.topic_code, name: row.title, type: "proposal", status: status[row.status],
-      sender: row.sender ?? unknown, senderCode: row.sender_code, lecturer: row.lecturer ?? unknown,
+      sender: row.sender ?? unknown, senderCode: row.sender_code, lecturer: lecturerDisplayName(row.lecturer),
       term: academicTermId(row.academic_year, row.semester), date: vietnamMinute(row.created_at), roundId: row.registration_round_id,
       message: row.content.description, reason: row.decision_reason, attachment: row.attachment,
       attachmentName: row.attachment?.name ?? row.content.attachmentName,
@@ -123,7 +124,7 @@ export async function readAdminCatalog() {
     ...registrations.rows.map(row => ({
       id: "DK-" + row.id, code: row.topic_code, name: row.topic_snapshot.title ?? row.title,
       type: "registration", status: "registered",
-      sender: row.sender ?? unknown, senderCode: row.sender_code, lecturer: row.lecturer ?? unknown,
+      sender: row.sender ?? unknown, senderCode: row.sender_code, lecturer: lecturerDisplayName(row.lecturer),
       term: academicTermId(row.topic_snapshot.academicYear, row.topic_snapshot.semester),
       date: vietnamMinute(row.created_at), topicId: row.topic_code, roundId: row.registration_round_id, message: row.message,
     })),
