@@ -5,7 +5,35 @@
     pageUrl, params, roundUrl, view,
   } = globalThis.IE104Admin;
   const warning = document.querySelector("#admin-overview-warning");
+  const recentRequestLimit = 4;
+  const vietnamDateTime = new Intl.DateTimeFormat("vi-VN", {
+    day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit",
+    hourCycle: "h23", timeZone: "Asia/Ho_Chi_Minh",
+  });
+  const iconAttributes = 'aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"';
+  const calendarClock = `<svg ${iconAttributes}>
+    <path d="M8 3v4m8-4v4M3 10h18V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h6"/>
+    <circle cx="17.5" cy="17.5" r="4.5"/><path d="M17.5 15v2.5L19 19"/>
+  </svg>`;
+  const person = `<svg ${iconAttributes}>
+    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+    <circle cx="12" cy="7" r="4"/>
+  </svg>`;
   let catalog;
+
+  function dateTimeMarkup(value) {
+    const timestamp = Date.parse(value);
+    if (!Number.isFinite(timestamp)) return "Chưa ghi nhận";
+
+    let text = displayDate(value);
+    if (value.includes("T")) {
+      const { day, month, year, hour, minute } = Object.fromEntries(
+        vietnamDateTime.formatToParts(timestamp).map(({ type, value }) => [type, value])
+      );
+      text = `${day}/${month}/${year} · ${hour}:${minute}`;
+    }
+    return `<time datetime="${escapeHtml(value)}">${escapeHtml(text)}</time>`;
+  }
 
   function metric(label, count, href) {
     return `<article class="summary-card admin-metric">
@@ -66,7 +94,7 @@
       .sort((a, b) => a.end.localeCompare(b.end));
     const termTopics = forTerm(topics, term);
     const termRequests = forTerm(requests, term);
-    const recent = termRequests[0];
+    const recentRequests = termRequests.slice(0, recentRequestLimit);
 
     view.innerHTML = `
       <section class="dashboard-summary" aria-label="Số liệu theo học kỳ">
@@ -85,8 +113,16 @@
         </header>
         ${termRounds.length ? `<ul class="admin-overview-list">
           ${termRounds.map((item) => `<li class="admin-overview-row">
-            <h3 id="title-${item.id}" translate="no">${escapeHtml(item.name)}</h3>
-            <time class="admin-row-date" datetime="${item.end}+07:00"><span class="visually-hidden">Ngày đóng</span> ${displayDate(item.end)}</time>
+            <div class="admin-overview-row__content">
+              <h3 id="title-${item.id}" translate="no">${escapeHtml(item.name)}</h3>
+              <p class="admin-overview-row__meta">${calendarClock}
+                <span class="admin-overview-row__window">
+                  <span><span>Mở</span> ${dateTimeMarkup(item.start + "+07:00")}</span>
+                  <span class="admin-overview-row__separator" aria-hidden="true">–</span>
+                  <span><span>Đóng</span> ${dateTimeMarkup(item.end + "+07:00")}</span>
+                </span>
+              </p>
+            </div>
             <a class="admin-button admin-row-action" href="${roundUrl(item, term)}" aria-labelledby="action-${item.id} title-${item.id}">
               <span id="action-${item.id}">Xem chi tiết</span>${arrow}
             </a>
@@ -98,15 +134,24 @@
           <h2 id="recent-heading">Hồ sơ gần đây</h2>
           <a href="${requestsUrl()}"><span>Xem tất cả</span>${arrow}<span class="visually-hidden">hồ sơ</span></a>
         </header>
-        ${recent ? `<ul class="admin-overview-list">
-          <li class="admin-overview-row admin-overview-row--request">
-            <h3 id="recent-title" translate="no">${escapeHtml(recent.name)}</h3>
-            <p class="admin-row-date" translate="no">${escapeHtml(recent.lecturer)} · <time datetime="${escapeHtml(recent.date)}">${displayDate(recent.date)}</time></p>
-            ${badge(labels[recent.status], recent.status)}
-            <a class="admin-button admin-row-action" href="${escapeHtml(pageUrl("de-tai-va-ho-so.html", { tab: "ho-so", id: recent.id, term }))}" aria-labelledby="recent-action recent-title">
-              <span id="recent-action">Xem hồ sơ</span>${arrow}
+        ${recentRequests.length ? `<ul class="admin-overview-list">
+          ${recentRequests.map((item, index) => `<li class="admin-overview-row admin-overview-row--request">
+            <div class="admin-overview-row__content">
+              <h3 id="recent-title-${index}" translate="no">${escapeHtml(item.name)}</h3>
+              <p class="admin-overview-row__meta">${person}
+                <span><span class="visually-hidden">Giảng viên tiếp nhận</span>
+                  ${item.lecturer ? `<span translate="no">${escapeHtml(item.lecturer)}</span>` : "Chưa ghi nhận"}
+                </span>
+              </p>
+              <p class="admin-overview-row__meta">${calendarClock}
+                <span><span class="visually-hidden">Ngày gửi</span> ${dateTimeMarkup(item.date)}</span>
+              </p>
+            </div>
+            ${badge(labels[item.status], item.status)}
+            <a class="admin-button admin-row-action" href="${escapeHtml(pageUrl("de-tai-va-ho-so.html", { tab: "ho-so", id: item.id, term }))}" aria-labelledby="recent-action-${index} recent-title-${index}">
+              <span id="recent-action-${index}">Xem hồ sơ</span>${arrow}
             </a>
-          </li>
+          </li>`).join("")}
         </ul>` : '<p class="admin-empty">Học kỳ này chưa có hồ sơ.</p>'}
       </section>`;
   }
