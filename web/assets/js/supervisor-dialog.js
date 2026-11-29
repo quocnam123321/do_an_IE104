@@ -14,7 +14,6 @@
   const list = document.getElementById('supervisor-list');
   const template = document.getElementById('proposal-supervisor-option');
   const empty = dialog.querySelector('.supervisor-dialog__empty');
-  const demoNote = document.getElementById('supervisor-demo-note');
   const getSelection = () => list.querySelector('label:not([hidden]) input:checked:not(:disabled)');
   const entry = globalThis.IE104SupervisionEntry;
   const { normalizeSearch, selectionDepartment } = entry;
@@ -114,7 +113,6 @@
     options = [];
     list.replaceChildren();
     list.hidden = true;
-    demoNote.hidden = true;
     empty.hidden = false;
     empty.textContent = 'Đang tải danh sách giảng viên…';
     updateSelection();
@@ -128,13 +126,6 @@
       if (!teachers.length) {
         empty.textContent = 'Chưa có giảng viên có thể nhận đề xuất.';
         return;
-      }
-      const demoReceiver = teachers.find(teacher => teacher.demoReceiver)?.demoReceiver;
-      if (demoReceiver) {
-        demoNote.textContent = database
-          ? 'Đề xuất xuất hiện trong hàng chờ minh họa chung. Bạn có thể đăng nhập giảng viên từ trình duyệt khác để duyệt.'
-          : 'Đề xuất được lưu vào bộ dữ liệu của hồ sơ trình duyệt này. Đăng nhập giảng viên trong cùng hồ sơ để duyệt.';
-        demoNote.hidden = false;
       }
       options = teachers.map(teacher => {
         const row = template.content.firstElementChild.cloneNode(true);
