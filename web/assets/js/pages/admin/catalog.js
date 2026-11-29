@@ -9,7 +9,6 @@
   const requestStatuses = ["pending", "approved", "rejected", "withdrawn", "registered"];
   const topicTypes = ["course", "graduation", "thesis"];
   const requestTypes = { registration: "Đăng ký đề tài", proposal: "Đề xuất đề tài" };
-  const topicLabels = { ...labels, registered: "Đã có nhóm đăng ký" };
   const requestLabels = { ...labels, registered: "Đã đăng ký" };
   const isRequest = params.get("tab") === "ho-so";
   const title = isRequest ? "Danh sách hồ sơ" : "Danh sách đề tài";
@@ -84,7 +83,10 @@
       extra: [["sender", "Người gửi"], ["lecturer", "Giảng viên tiếp nhận"], ["date", "Ngày gửi", (item) => dateMarkup(item.date)]],
     } : {
       nameLabel: "Đề tài", tableClass: "admin-catalog-table",
-      statusLabels: topicLabels,
+      renderStatus: (item) => item.registrationStatus
+        ? `<div class="admin-catalog-statuses">${badge(labels[item.registrationStatus], item.registrationStatus)}
+            ${badge(labels[item.status], item.status)}</div>`
+        : badge(labels[item.status], item.status),
       extra: [["lecturer", "Giảng viên phụ trách"], ["performer", "Người thực hiện", performerCell]],
     };
 
@@ -102,7 +104,7 @@
         if (isRequest) searchable.push(item.sender, item.senderCode ?? "", item.topicId ?? "");
         return (!type.value || item.type === type.value) &&
           (!extra.value || (isRequest ? item.status : item.lecturer) === extra.value) &&
-          (isRequest || !topicStatus || item.status === topicStatus) &&
+          (isRequest || !topicStatus || item.status === topicStatus || item.registrationStatus === topicStatus) &&
           searchable.some((value) => normalizeSearch(value).includes(query));
       });
       count.textContent = matches.length;
@@ -113,7 +115,7 @@
       requestTab.href = catalogUrl({ tab: "ho-so", term: term.value });
 
       if (!isRequest && topicStatus) {
-        statusFilter.innerHTML = `${badge(topicLabels[topicStatus], topicStatus)}
+        statusFilter.innerHTML = `${badge(labels[topicStatus], topicStatus)}
           <a href="${escapeHtml(catalogUrl({ ...filters, status: null }))}">Xóa lọc trạng thái</a>`;
         statusFilter.hidden = false;
       }
@@ -180,7 +182,7 @@
     return `<section class="admin-panel admin-catalog-detail-top${isRequest ? " admin-catalog-detail-top--request" : ""}">
       <div class="admin-title-row">
         <h1 translate="no">${escapeHtml(item.name)}</h1>
-        ${badge((isRequest ? requestLabels : topicLabels)[item.status], item.status)}
+        ${badge((isRequest ? requestLabels : labels)[item.status], item.status)}
       </div>
       <dl class="admin-catalog-detail-fields">${fields}</dl>
     </section>`;
@@ -209,7 +211,8 @@
       field("Mã đề tài", identity(item.code || item.id)) +
       field("Loại đề tài", labels[item.type]) +
       (item.course ? field("Môn học", identity(item.course)) : "") +
-      field("Học kỳ", item.term ? academic.termLabel(item.term) : "Chưa ghi nhận")
+      field("Học kỳ", item.term ? academic.termLabel(item.term) : "Chưa ghi nhận") +
+      (item.registrationStatus ? field("Trạng thái đăng ký", badge(labels[item.registrationStatus], item.registrationStatus)) : "")
     ) + `<div class="admin-catalog-detail-grid">
       <div>${participants}${supervisor}</div>
       <div>${milestones}${completion}</div>

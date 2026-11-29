@@ -97,7 +97,7 @@
     } catch (failure) { warnings.push(failure.message); }
     const candidates = [...samples, ...published];
     const openTopics = (app.topicIdentity?.uniqueTitles(candidates) || candidates)
-      .filter(topic => topic.isDatabaseTopic || (topic.status !== 'closed' && !registeredIds.has(topic.id) && !registeredNames.has(key?.(topic.title))));
+      .filter(topic => topic.source === 'lecturer-created' || (topic.status !== 'closed' && !registeredIds.has(topic.id) && !registeredNames.has(key?.(topic.title))));
     return { ...listTopics(openTopics, filters, pagination), warning: warnings.join(' ') };
   }
 

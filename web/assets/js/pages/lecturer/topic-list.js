@@ -28,7 +28,7 @@
     topics.forEach(topic => {
       let card = [...container.querySelectorAll('.topic-card:not([data-approved-proposal])')].find(node => node.dataset.topicId === topic.id);
       const catalogCard = catalogCards.get(topic.id);
-      if (catalogCard && !topic.sharedStudentProject && !topic.registration && topic.status !== 'registered') {
+      if (catalogCard && !topic.sharedStudentProject && !topic.registration) {
         if (!card) container.append(catalogCard.cloneNode(true));
         else if (card.dataset.status !== 'catalog') listItemFor(card).replaceWith(catalogCard.cloneNode(true));
         return;

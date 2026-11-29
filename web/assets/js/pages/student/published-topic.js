@@ -33,8 +33,8 @@
       document.title = `${topic.title} | Đăng ký đề tài`;
       text('#published-topic-title', topic.title);
       const badge = root.querySelector('[data-published-status]');
-      badge.textContent = topic.availability.allowed ? 'Đang mở đăng ký' : topic.availability.label;
-      badge.dataset.open = String(topic.availability.allowed);
+      badge.textContent = topic.registrationLabel;
+      badge.dataset.open = String(topic.registrationOpen);
       const final = formatDate(topic.finalReportDate);
       const completion = !final && formatDate(topic.completesAt);
       const deadline = formatDate(topic.registration.deadline, true);

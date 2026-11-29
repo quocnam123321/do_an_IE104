@@ -148,7 +148,7 @@
               </th>
               ${definition.hideType ? "" : `<td>${definition.typeLabels?.[item.type] ?? labels[item.type] ?? "Chưa có thông tin"}</td>`}
               ${definition.extra.map(([key, , render]) => render ? `<td>${render(item)}</td>` : `<td translate="no">${escapeHtml(cellValue(item, key))}</td>`).join("")}
-              <td>${badge(statusLabel(definition, item.status), item.status)}</td>
+              <td>${definition.renderStatus?.(item) ?? badge(statusLabel(definition, item.status), item.status)}</td>
               ${detailUrl ? `<td>
                 <a class="admin-button" href="${escapeHtml(detailUrl(item))}"><span>Xem chi tiết</span>${arrow}<span class="visually-hidden" translate="no"> ${escapeHtml(item.name)}</span></a>
               </td>` : ""}

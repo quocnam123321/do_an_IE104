@@ -126,14 +126,15 @@
       const badge = document.querySelector('[data-topic-status]');
       const status = readOnly ? topic : service.createdStatus(topic);
       if (badge) { badge.textContent = status.statusLabel; badge.className = `status-badge status-badge--${status.status}`; }
-      document.querySelectorAll('.registration-close-button').forEach(button => { button.hidden = readOnly || status.status !== 'open'; });
+      const canChangeRegistration = !readOnly && !service.hasRegistration(topic);
+      document.querySelectorAll('.registration-close-button').forEach(button => { button.hidden = !canChangeRegistration || status.status !== 'open'; });
       let reopen = document.querySelector('.registration-reopen-button');
-      if (!reopen && status.status === 'closed') {
+      if (canChangeRegistration && !reopen && status.status === 'closed') {
         const prototype = document.getElementById('registration-closed-template')?.content.querySelector('.registration-reopen-button');
         if (prototype) { reopen = prototype.cloneNode(true); document.querySelector('.registration-close-button')?.after(reopen); }
       }
       if (reopen) {
-        reopen.hidden = readOnly || status.status !== 'closed';
+        reopen.hidden = !canChangeRegistration || status.status !== 'closed';
         const round = globalThis.IE104AdminAcademic?.forTopic(topic);
         reopen.disabled = Boolean(topic.registration?.roundId && round?.status !== 'open');
       }

@@ -117,19 +117,19 @@
     return ids;
   }
 
-  function createdStatus(topic, registeredIds = registeredTopicIds()) {
-    if (topic.isDatabaseTopic) return topic.registered
-      ? { status: 'registered', statusLabel: 'Đã có nhóm đăng ký' }
-      : { status: topic.status, statusLabel: topic.statusLabel };
+  function hasRegistration(topic) {
+    if (topic.isDatabaseTopic) return Boolean(topic.registered);
     const publicId = app.services.publishedTopics?.publicId;
-    const matches = publicId && [topic.id, topic.displayId].some(id =>
-      id && registeredIds.has(publicId({ ...topic, id })));
-    if (matches) return { status: 'registered', statusLabel: 'Đã có nhóm đăng ký' };
-    if (topic.registration?.roundId) {
-      const round = globalThis.IE104AdminAcademic?.forTopic(topic);
-      if (round?.status !== 'open') return { status: 'closed', statusLabel:
-        round?.status === 'upcoming' ? 'Đợt đăng ký chưa mở' : round ? 'Đợt đăng ký đã đóng' : 'Không tìm thấy đợt đăng ký' };
-    }
+    if (!publicId) return false;
+    const registeredIds = registeredTopicIds();
+    return [topic.id, topic.displayId].some(id => id && registeredIds.has(publicId({ ...topic, id })));
+  }
+
+  function createdStatus(topic) {
+    const window = topic.registration && app.services.publishedTopics?.registrationWindow(topic);
+    if (window) return window.allowed
+      ? { status: 'open', statusLabel: 'Đang mở đăng ký' }
+      : { status: 'closed', statusLabel: window.label };
     return { status: topic.status, statusLabel: topic.statusLabel };
   }
 
@@ -150,8 +150,7 @@
     const owned = available.filter(record => record.kind === kind && (record.isDatabaseTopic
       ? app.proposalDatabase?.account.role === 'lecturer' : record.ownerId === actorId())
       && record.sourceRecord?.type !== 'Luận văn thạc sĩ' && record.topicType !== 'master');
-    const registeredIds = kind === 'created' && !catalogOnly ? registeredTopicIds() : new Set();
-    const visible = kind === 'created' ? owned.map(topic => ({ ...topic, ...createdStatus(topic, registeredIds) })) : owned;
+    const visible = kind === 'created' ? owned.map(topic => ({ ...topic, ...createdStatus(topic) })) : owned;
     return clone(app.topicIdentity?.uniqueTitles(visible) || visible);
   }
 
@@ -262,5 +261,5 @@
     };
   }
 
-  app.services.lecturerTopics = { list, get, isListedInCreatedTab, isListedInSupervisedTab, additionalSupervisedTopics, createdStatus, detailUrl, returnUrl, workspaceChoices, workspaceState, projectIdentity, supervisedParticipants, allCreated: () => clone(records('created').filter(topic => topic.kind === 'created')) };
+  app.services.lecturerTopics = { list, get, isListedInCreatedTab, isListedInSupervisedTab, additionalSupervisedTopics, createdStatus, hasRegistration, detailUrl, returnUrl, workspaceChoices, workspaceState, projectIdentity, supervisedParticipants, allCreated: () => clone(records('created').filter(topic => topic.kind === 'created')) };
 })();

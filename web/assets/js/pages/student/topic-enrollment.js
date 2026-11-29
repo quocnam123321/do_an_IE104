@@ -153,9 +153,9 @@
       return;
     }
     const projectUrl = service.projectUrl(record);
-    resultBox.textContent = record.isDatabaseRegistration ? 'Đã đăng ký thành công. Đề tài đã chuyển sang Đang thực hiện.'
+    resultBox.textContent = record.isDatabaseRegistration ? 'Đã đăng ký thành công. Bạn có thể bắt đầu thực hiện đề tài.'
       : record.status === 'da-dang-ky'
-      ? 'Đã đăng ký thành công. Đề tài đã chuyển sang Đang thực hiện trong bản demo.'
+      ? 'Đã đăng ký thành công trong bản demo. Bạn có thể bắt đầu thực hiện đề tài.'
       : `Đăng ký đã lưu trên trình duyệt này (${service.labels[record.status]}).`;
     if (projectUrl) {
       const project = document.createElement('a');
