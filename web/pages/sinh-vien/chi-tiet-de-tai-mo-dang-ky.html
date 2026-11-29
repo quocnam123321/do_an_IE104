@@ -11,7 +11,7 @@
     />
     <title>Chi tiết đề tài mở đăng ký | Quản lý đồ án</title>
     <script src="../../assets/js/shared/theme.js?v=20261123-language"></script>
-    <script defer src="../../assets/js/i18n/en-student.js?v=20261128-student-dialogs"></script>
+    <script defer src="../../assets/js/i18n/en-student.js?v=20261129-registration-confirm"></script>
     <script defer src="../../assets/js/i18n/en-shared.js"></script>
     <script defer src="../../assets/js/shared/language.js"></script>
     <script defer src="../../assets/js/pages/admin/sample-data.js"></script>
@@ -48,8 +48,8 @@
 <script src="../../assets/js/pages/student/open-topic.js?v=20261126-registration-link" defer></script>
 <link rel="stylesheet" href="../../assets/css/proposal-pickers.css?v=20261128-label-alignment">
 <script src="../../assets/js/pages/student/proposal-pickers.js?v=20261125-registration-role" defer></script>
-<script src="../../assets/js/pages/student/topic-enrollment.js?v=20261129-add-member" defer></script>
-<link rel="stylesheet" href="../../assets/css/topic-enrollment.css">
+<script src="../../assets/js/pages/student/topic-enrollment.js?v=20261129-registration-confirm" defer></script>
+<link rel="stylesheet" href="../../assets/css/topic-enrollment.css?v=20261129-registration-confirm">
 <link rel="stylesheet" href="../../assets/css/proposal-request-detail.css?v=20261124-topic-attachment">
 <link rel="stylesheet" href="../../assets/css/topic-detail-overview-evaluation.css" />
 <link rel="stylesheet" href="../../assets/css/student-topic-overview.css" />
@@ -442,9 +442,9 @@
         </a>
       </div>
     </footer>
-    <dialog id="registration-confirm-dialog" class="confirmation-dialog registration-review" aria-labelledby="registration-confirm-title">
+    <dialog id="registration-confirm-dialog" class="confirmation-dialog registration-review" aria-labelledby="registration-confirm-title" aria-describedby="registration-confirm-question">
       <header><h2 id="registration-confirm-title">Xác nhận đăng ký đề tài</h2><button type="button" commandfor="registration-confirm-dialog" command="close" aria-label="Đóng xác nhận đăng ký">×</button></header>
-      <div data-registration-review></div>
+      <p id="registration-confirm-question" class="registration-review__question">Bạn muốn đăng ký đề tài “<strong data-registration-topic-name translate="no"></strong>”?</p>
       <footer>
         <button type="button" data-confirm-registration disabled>Xác nhận đăng ký</button>
       </footer>

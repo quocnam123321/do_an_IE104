@@ -49,6 +49,7 @@ Object.assign(globalThis.ie104English ??= {}, {
   "Bạn có muốn rút đề xuất đề tài": "Do you want to withdraw the topic proposal",
   "Bạn có thể": "You can",
   "Bạn đã đăng ký đề tài này.": "You have already registered for this topic.",
+  "Bạn muốn đăng ký đề tài “": "Do you want to register for the topic “",
   "Bàn giao website, mã nguồn, dữ liệu mẫu, hướng dẫn cài đặt và báo cáo kiểm thử.": "Deliver the website, source code, sample data, setup guide and test report.",
   "Bản hiệu chỉnh báo cáo tiến độ": "Revised progress report",
   "Bản hiệu chỉnh đã cập nhật các mốc tiến độ và thống nhất định dạng báo cáo. Nhóm cần rà soát lỗi trình bày trước khi nộp bản cuối.": "The revision updates project milestones and standardizes report formatting. Check the presentation before submitting the final version.",

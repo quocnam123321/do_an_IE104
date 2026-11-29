@@ -2,9 +2,13 @@
 .registration-form [aria-invalid="true"] { border-color: var(--color-danger-fg); }
 #registration-result { padding: var(--space-4); border-radius: var(--radius-control); background: var(--color-info-bg); color: var(--color-info-fg); }
 .registration-review {
-  width: min(33rem, calc(100% - 2rem));
+  width: min(36rem, calc(100% - 2rem));
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+
+.registration-review::backdrop {
+  backdrop-filter: blur(3px);
 }
 
 .registration-review > :is(header, footer) {
@@ -15,57 +19,29 @@
 
 .registration-review > header {
   justify-content: space-between;
-  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
 }
 
-.registration-review h2,
-.registration-review .registration-review__topic {
+.registration-review h2 {
   margin: 0;
   overflow-wrap: anywhere;
 }
 
-.registration-review [data-registration-review] {
-  font-size: var(--font-size-secondary);
-  overflow-wrap: anywhere;
-}
-
-.registration-review .registration-review__topic {
+.registration-review .registration-review__question {
+  margin: 0;
+  padding-block: var(--space-5);
   font-size: var(--font-size-body);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-control) var(--radius-control) 0 0;
-  background: var(--color-neutral-bg);
-}
-
-.registration-review__details {
-  display: grid;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-top: 0;
-  border-radius: 0 0 var(--radius-control) var(--radius-control);
-}
-
-.registration-review [data-registration-review] p {
-  margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .registration-review > footer {
   justify-content: flex-end;
-  margin-top: var(--space-4);
   padding-top: var(--space-4);
   border-top: 1px solid var(--color-border);
 }
 
-.registration-page .registration-review > header button {
-  flex: 0 0 var(--control-min-height);
-  padding: 0;
-  border-color: transparent;
-  color: var(--color-muted-foreground);
-  font-size: 1.5rem;
-  line-height: 1;
-}
-
-.registration-page .registration-review button:hover:not(:disabled) {
+.registration-page .registration-review > header button:hover {
   background: var(--color-neutral-bg);
 }
 
@@ -74,6 +50,7 @@
   border-color: var(--color-primary);
   background: var(--color-primary);
   color: var(--color-on-primary);
+  font-weight: var(--font-weight-semibold);
 }
 
 .registration-page .registration-review [data-confirm-registration]:hover:not(:disabled) {

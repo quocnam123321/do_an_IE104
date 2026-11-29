@@ -23,7 +23,7 @@
   const add = form.querySelector('.add-member');
   const submit = form.querySelector('.submit-registration');
   const dialog = document.getElementById('registration-confirm-dialog');
-  const review = dialog.querySelector('[data-registration-review]');
+  const reviewTopic = dialog.querySelector('[data-registration-topic-name]');
   const confirm = dialog.querySelector('[data-confirm-registration]');
   const errorBox = document.getElementById('registration-error');
   const resultBox = document.getElementById('registration-result');
@@ -209,23 +209,7 @@
     if (checked.errors.length) return showErrors(checked.errors);
     clearErrors();
     pending = checked.value;
-    const title = document.createElement('h3');
-    title.className = 'registration-review__topic';
-    title.textContent = current.title;
-    const details = document.createElement('div');
-    details.className = 'registration-review__details';
-    const lines = [`Hình thức: ${pending.members.length === 1 ? 'Cá nhân' : 'Theo nhóm'}`];
-    if (pending.groupName) lines.push(`Tên nhóm: ${pending.groupName}`);
-    for (const member of pending.members) {
-      lines.push(`${member.code ? member.code + ' - ' : ''}${member.name}${pending.members.length > 1 ? ` - ${member.role === 'nhom-truong' ? 'Nhóm trưởng' : 'Thành viên'}` : ''}`);
-    }
-    if (pending.message) lines.push(`Lời nhắn: ${pending.message}`);
-    for (const text of lines) {
-      const line = document.createElement('p');
-      line.textContent = text;
-      details.append(line);
-    }
-    review.replaceChildren(title, details);
+    reviewTopic.textContent = current.title;
     confirm.disabled = false;
     dialog.showModal();
   }
