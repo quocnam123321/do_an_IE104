@@ -153,7 +153,8 @@
 }
 
 .supervision__file-picker { position: relative; }
-.supervision__file-trigger { cursor: pointer; }
+.supervision__file-trigger { gap: var(--space-2); cursor: pointer; }
+.supervision__file-trigger svg { flex: none; }
 .supervision__file-input:focus-visible + .supervision__file-trigger {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
