@@ -77,27 +77,19 @@
 
   function listOpenTopics(filters, pagination) {
     let published = [];
-    let registrations = [];
     const warnings = [];
     try { published = app.services.publishedTopics?.list() || []; }
     catch (failure) { warnings.push(failure.message); }
-    try {
-      registrations = (app.storage?.readRegistrations() || [])
-        .filter(record => ['da-dang-ky', 'da-duyet'].includes(record.status));
-    } catch (failure) { warnings.push(failure.message); }
     let samples = app.data?.openTopics || [];
     try { samples = app.data.studentUITCatalog ? [] : globalThis.TeacherTopicStore?.studentTopics(samples) || samples; }
     catch (failure) { warnings.push(failure.message); samples = []; }
-    const key = app.topicIdentity?.titleKey;
-    const registeredIds = new Set(registrations.map(record => record.topic.id));
-    const registeredNames = new Set(key ? registrations.map(record => key(record.topic.title)) : []);
     const catalog = app.services.publishedTopics;
     try {
       samples = samples.filter(topic => !catalog?.findEdited(topic.title));
     } catch (failure) { warnings.push(failure.message); }
     const candidates = [...samples, ...published];
     const openTopics = (app.topicIdentity?.uniqueTitles(candidates) || candidates)
-      .filter(topic => topic.source === 'lecturer-created' || (topic.status !== 'closed' && !registeredIds.has(topic.id) && !registeredNames.has(key?.(topic.title))));
+      .filter(topic => topic.status !== 'closed');
     return { ...listTopics(openTopics, filters, pagination), warning: warnings.join(' ') };
   }
 
@@ -134,7 +126,7 @@
     } catch (error) { warnings.push(error.message); }
     const real = all.filter(topic => topic.isDatabaseProposal || topic.isDatabaseProject);
     const demo = all.filter(topic => !topic.isDatabaseProposal && !topic.isDatabaseProject);
-    const topics = [...real, ...(app.topicIdentity?.uniqueTitles(demo) || demo)].map(normalizeMyTopic);
+    const topics = [...real, ...(app.topicIdentity?.uniqueTitles(demo, app.topicIdentity.projectKey) || demo)].map(normalizeMyTopic);
     return { ...listTopics(topics, filters, pagination), warning: warnings.join(' ') };
   }
 

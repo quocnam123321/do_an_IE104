@@ -93,7 +93,7 @@
           } catch { /* Vẫn đếm được danh mục mẫu khi không đọc được dữ liệu đã lưu. */ }
         }
         entries = entries.filter(listFilters[tabKind]);
-        node.textContent = (globalThis.IE104.topicIdentity?.uniqueTitles(entries) || entries).length;
+        node.textContent = (globalThis.IE104.topicIdentity?.uniqueTitles(entries, globalThis.IE104.topicIdentity.projectKey) || entries).length;
       } catch { node.textContent = '—'; }
     });
     document.dispatchEvent(new Event('ie104:lecturer-topics-rendered'));

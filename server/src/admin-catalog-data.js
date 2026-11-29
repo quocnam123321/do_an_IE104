@@ -36,8 +36,7 @@ async function readCatalogReferences() {
 }
 
 function topicStatus(stored, starts, ends, now) {
-  if (stored !== "open" || ends <= now) return "closed";
-  return starts > now ? "upcoming" : "open";
+  return stored === "open" && !(starts > now || ends <= now) ? "open" : "closed";
 }
 
 export async function readAdminCatalog() {
@@ -90,9 +89,7 @@ export async function readAdminCatalog() {
     }
   }
 
-  const publishedTopics = new Map(topicRows.map(topic => [topic.id, topic]));
   const projectsView = projects.rows.map(row => {
-    const publication = publishedTopics.get(row.registered_topic_code);
     const sample = references.projects.get(row.demo_catalog_id);
     const info = row.topic_snapshot ?? row.content ?? { ...sample, ...row.demo_team_snapshot };
     const name = row.title ?? info.title ?? unknown;
@@ -101,19 +98,15 @@ export async function readAdminCatalog() {
       ...info, groupName, title: name, source: row.topic_code ? "approved-proposal" : info.source,
     }, row.members);
     return {
-      id: row.topic_code ?? row.registered_topic_code ?? row.demo_catalog_id ?? row.id,
+      id: row.topic_code ?? row.demo_catalog_id ?? row.id,
       code: sample?.displayId ?? row.topic_code ?? row.registered_topic_code,
       name,
       type: types[info.topicType] ?? info.topicType ?? types[row.type],
       lecturer: info.supervisor?.name ?? info.supervisorProfile?.name ?? info.lecturer ?? row.lecturer ?? unknown,
       course: info.courseLabel ?? proposalConfiguration.catalog.types[row.type]?.courses[row.course_id] ?? row.course_id,
       term: academicTermId(row.academic_year ?? info.academicYear, row.semester ?? info.semester),
-      roundId: row.proposal_round_id ?? row.registration_round_id,
+      roundId: row.proposal_round_id,
       status: row.status === "hoan-thanh" ? "completed" : "active",
-      ...(publication && {
-        registrationStatus: publication.status,
-        manuallyClosed: publication.manuallyClosed,
-      }),
       memberDetails: row.members, groupName, group: participants.isGroup ? participants.label : null,
       dates: milestones(info), completedOn: info.completedOn ?? info.completedAt,
       publishedOn: row.published_on,
@@ -137,8 +130,7 @@ export async function readAdminCatalog() {
   ].sort((a, b) => b.date.localeCompare(a.date));
   const projectIds = new Set(projectsView.map(project => project.id));
   const allTopics = [...projectsView, ...topicRows.filter(topic => !projectIds.has(topic.id))];
-  const roundTopics = [...allTopics.filter(topic => topic.roundId)
-    .map(topic => topic.registrationStatus ? { ...topic, status: topic.registrationStatus } : topic),
+  const roundTopics = [...allTopics.filter(topic => topic.roundId),
     ...requests.filter(request => request.type === "proposal" && request.roundId && !projectIds.has(request.code))];
   return { topics: allTopics, requests, roundTopics };
 }

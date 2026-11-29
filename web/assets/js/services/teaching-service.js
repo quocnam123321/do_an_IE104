@@ -31,7 +31,7 @@
     const projects = [...dynamic, ...initial].filter(entry => !window.UITLecturerCatalog || window.UITLecturerCatalog.isAvailableTopic(entry.project)).map(entry => entry.project.id === 'DA005' ? { ...entry, project: { ...entry.project, semester: 1 } } : entry);
     const databaseProjects = projects.filter(entry => entry.project.isDatabaseProject || entry.project.isDatabaseProposal);
     const demoProjects = projects.filter(entry => !entry.project.isDatabaseProject && !entry.project.isDatabaseProposal);
-    return [...databaseProjects, ...(app.topicIdentity?.uniqueTitles(demoProjects, entry => entry.project.title) || demoProjects)];
+    return [...databaseProjects, ...(app.topicIdentity?.uniqueTitles(demoProjects, entry => app.topicIdentity.projectKey(entry.project)) || demoProjects)];
   }
 
   function listProjects() {

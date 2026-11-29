@@ -153,10 +153,10 @@
       const title = card.querySelector('.topic-card__title').textContent.trim();
       const fields = Array.from(card.querySelectorAll('[data-topic-search-term], .topic-card__meta-text'), node => node.textContent);
       const terms = normalize([title, card.dataset.topicId, card.dataset.participantSearch, ...fields].join(' '));
-      return { item, card, title, date, terms };
+      return { item, card, title, id: card.dataset.topicId, date, terms };
     });
     topics.sort((a, b) => originalOrder.get(a.item) - originalOrder.get(b.item));
-    const unique = window.IE104?.topicIdentity?.uniqueTitles(topics) || topics;
+    const unique = window.IE104?.topicIdentity?.uniqueTitles(topics, isSupervised ? window.IE104.topicIdentity.projectKey : undefined) || topics;
     window.IE104.ui.renderCourseFilters(form, unique.map(({ card }) => ({
       id: card.dataset.course,
       label: card.querySelectorAll('.topic-card__meta-text')[1]?.textContent.trim(),

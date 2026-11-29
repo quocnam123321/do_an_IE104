@@ -336,20 +336,12 @@
   transition: none;
 }
 
-.admin-preview .admin-donut circle:nth-of-type(5) {
+.admin-preview .admin-donut circle:nth-of-type(4) {
   stroke: var(--color-danger-fg);
 }
 
-.admin-preview .topic-status__legend > div:nth-child(5)::before {
+.admin-preview .topic-status__legend > div:nth-child(4)::before {
   background: var(--color-danger-fg);
-}
-
-.admin-preview .admin-donut circle:nth-of-type(6) {
-  stroke: var(--color-neutral-fg);
-}
-
-.admin-preview .topic-status__legend > div:nth-child(6)::before {
-  background: var(--color-neutral-fg);
 }
 
 .admin-preview .admin-donut text.topic-status__percent {

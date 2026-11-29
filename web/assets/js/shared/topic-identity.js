@@ -13,5 +13,9 @@
     });
   }
 
-  app.topicIdentity = { titleKey, uniqueTitles };
+  function projectKey({ id, title }) {
+    return id?.startsWith('DT-DK-') ? id : title;
+  }
+
+  app.topicIdentity = { titleKey, uniqueTitles, projectKey };
 })();

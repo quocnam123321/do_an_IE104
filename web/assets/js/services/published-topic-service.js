@@ -16,22 +16,20 @@
       if (round?.status !== 'open') {
         const reason = round?.status === 'upcoming' ? 'Đợt đăng ký chưa mở.' :
           round ? 'Đợt đăng ký đã đóng.' : 'Không tìm thấy đợt đăng ký.';
-        return { allowed:false, reason, label: reason.slice(0, -1) };
+        return { allowed:false, reason, label:'Đã đóng đăng ký' };
       }
       return topic.status === 'open' ? { allowed:true, reason:'', label:'Đang mở đăng ký' } :
         { allowed:false, reason:'Giảng viên đã đóng đăng ký đề tài này.', label:'Đã đóng đăng ký' };
     }
     if (topic.status !== 'open') return { allowed:false, reason:'Giảng viên đã đóng đăng ký đề tài này.', label:'Đã đóng đăng ký' };
-    if (Date.parse(topic.registration.deadline) <= now.getTime()) return { allowed:false, reason:'Đề tài đã hết hạn đăng ký.', label:'Đã hết hạn' };
-    if (topic.registration.opensAt && Date.parse(topic.registration.opensAt) > now.getTime()) return { allowed:false, reason:'Chưa đến thời điểm mở đăng ký đề tài.', label:'Chưa mở đăng ký' };
+    if (Date.parse(topic.registration.deadline) <= now.getTime()) return { allowed:false, reason:'Đề tài đã hết hạn đăng ký.', label:'Đã đóng đăng ký' };
+    if (topic.registration.opensAt && Date.parse(topic.registration.opensAt) > now.getTime()) return { allowed:false, reason:'Chưa đến thời điểm mở đăng ký đề tài.', label:'Đã đóng đăng ký' };
     return { allowed:true, reason:'', label:'Đang mở đăng ký' };
   }
   function availability(topic, now = new Date()) {
     if (!complete(topic)) return { allowed:false, reason:'Đề tài chưa có đủ thông tin để nhận đăng ký.', label:'Chưa đủ thông tin' };
     if (demoOnly(topic)) return { allowed:false, reason:'Đề tài mẫu chỉ nhận đăng ký trong chế độ minh họa.', label:'Chưa mở đăng ký' };
-    const window = registrationWindow(topic, now);
-    if (window.allowed && topic.registered) return { ...window, allowed:false, reason:'Đề tài đã có nhóm đăng ký.' };
-    return window;
+    return registrationWindow(topic, now);
   }
 
   function project(topic, now) {
@@ -39,7 +37,7 @@
     return {
       studentListed: Boolean(topic.studentListed), id:publicId(topic), displayId:topic.displayId || topic.id, catalogId:topic.id, source:'lecturer-created', ownerId:topic.ownerId,
       title:topic.title, type:({course:'do-an-mon-hoc',graduation:'do-an-tot-nghiep',thesis:'khoa-luan'})[topic.topicType], typeLabel:topic.typeLabel,
-      isDatabaseTopic: topic.isDatabaseTopic, registrationId: topic.registrationId, registered: topic.registered,
+      isDatabaseTopic: topic.isDatabaseTopic, registrationId: topic.registrationId,
       courseId:topic.courseId || ({web:'IE104',database:'co-so-du-lieu',software:'cong-nghe-phan-mem'})[topic.course] || topic.course, courseLabel:topic.courseLabel || 'Không áp dụng',
       semester:topic.semester === 'summer' ? 'he' : topic.semester, academicYear:topic.academicYear, lecturer:topic.supervisor.name,
       createdAt:topic.createdAt, revision:topic.revision || 0, description:topic.description,

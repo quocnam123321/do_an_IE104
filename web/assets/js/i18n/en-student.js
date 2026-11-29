@@ -230,7 +230,7 @@ Object.assign(globalThis.ie104English ??= {}, {
   "Đã duyệt": "Approved",
   "Đã đăng ký thành công. Bạn có thể bắt đầu thực hiện đề tài.": "Registration successful. You can start working on the topic.",
   "Đã đăng ký thành công trong bản demo. Bạn có thể bắt đầu thực hiện đề tài.": "Demo registration successful. You can start working on the topic.",
-  "Đề tài đã có nhóm đăng ký.": "This topic already has a registered team.",
+  "Bạn hoặc thành viên trong nhóm đã đăng ký đề tài này.": "You or a member of your team has already registered for this topic.",
   "Đã hoàn tất": "Complete",
   "Đã hoàn thành": "Completed",
   "Đã hủy lời mời": "Invitation canceled",

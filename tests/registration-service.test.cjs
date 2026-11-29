@@ -55,7 +55,6 @@ test('ISEDAMH-017 keeps its open badge with current and legacy registrations', a
 
   const record = await services.registrations.submit('GV:GV001:DA002', group, 1);
   const badge = () => setup(saved, true).services.lecturerTopics.list('created').find(topic => topic.id === 'DA002')?.statusLabel;
-  assert.equal(topics.hasRegistration(original), true);
   assert.equal(badge(), 'Đang mở đăng ký');
   for (const id of ['DA002', 'ISEDAMH-017']) {
     storage.writeRegistrations([{ ...record, topic: { id, title: original.title } }]);
@@ -85,9 +84,9 @@ test('đăng ký thành công mở đề tài đang thực hiện và không t�
   assert.equal(listed[0].detailUrl, fresh.registrations.projectUrl(record));
   assert.equal(listed[0].requestDetailUrl, undefined);
   assert.equal(fresh.registrations.listForLecturer().length, 0);
-  assert.equal(fresh.topics.listOpenTopics().items.some(topic => topic.id === 'DT001'), false);
+  assert.equal(fresh.topics.listOpenTopics().items.some(topic => topic.id === 'DT001'), true);
   await assert.rejects(fresh.registrations.decide(record.id, 'approved', '', 0), /đã được xử lý/);
-  await assert.rejects(fresh.registrations.submit('DT001', group), /đã có đăng ký/);
+  await assert.rejects(fresh.registrations.submit('DT001', group), /đã đăng ký đề tài này/);
 });
 
 test('đăng ký chờ duyệt đã lưu vẫn đọc và xử lý được cạnh hồ sơ đăng ký trực tiếp', async () => {
@@ -201,11 +200,11 @@ test('đề tài cùng tên chỉ hiện một lần và không đăng ký lại
   topic.status = 'open';
   const saved = await services.registrations.submit(id, group, 1);
   assert.equal(services.registrations.findByTopic('DT001').id, saved.id);
-  await assert.rejects(services.registrations.submit('DT001', group, 1), /đã có đăng ký/);
+  await assert.rejects(services.registrations.submit('DT001', group, 1), /đã đăng ký đề tài này/);
   assert.deepEqual(Array.from(entries(), item => item.id), [id]);
 });
 
-test('published registration shows the open window even when the database seat is filled', () => {
+test('a database topic keeps receiving registrations after another student has registered', () => {
   const { services } = setup();
   const topic = {
     id: 'DT-DATABASE', ownerId: 'GV001', title: 'Đề tài đăng ký',
@@ -222,10 +221,32 @@ test('published registration shows the open window even when the database seat i
   const opened = service.get(id);
   assert.equal(opened.registrationLabel, 'Đang mở đăng ký');
   assert.equal(opened.registrationOpen, true);
-  assert.equal(opened.availability.allowed, false);
+  assert.equal(opened.availability.allowed, true);
   assert.equal(service.list()[0]?.id, id);
-  assert.throws(() => service.requireOpen(id, 1), /đã có nhóm đăng ký/);
+  assert.equal(service.requireOpen(id, 1).id, id);
   topic.status = 'closed';
   assert.equal(service.get(id).registrationLabel, 'Đã đóng đăng ký');
   assert.equal(service.list().length, 0);
+  topic.status = 'open';
+  topic.registration.opensAt = '2098-12-31T00:00:00Z';
+  assert.equal(service.get(id).registrationLabel, 'Đã đóng đăng ký');
+  assert.equal(service.list().length, 0);
+});
+
+test('hai sinh viên đăng ký cùng một đề tài và có hồ sơ thực hiện riêng', async () => {
+  const { services, data } = setup();
+  const { registrations, topics, approvedProjects } = services;
+  const first = await registrations.submit('DT001', { members: group.members.slice(0, 1) });
+  data.currentStudent = { name: 'Sinh viên thứ hai', code: '24520111' };
+  assert.equal(registrations.findByTopic('DT001'), undefined);
+  assert.ok(topics.listOpenTopics().items.some(topic => topic.id === 'DT001'));
+  const secondMember = { name: data.currentStudent.name, code: data.currentStudent.code, role: 'nhom-truong' };
+  await assert.rejects(registrations.submit('DT001', { members: [
+    secondMember, { ...group.members[0], role: 'thanh-vien' },
+  ] }), /đã đăng ký đề tài này/);
+  const second = await registrations.submit('DT001', { members: [secondMember] });
+  assert.notEqual(first.id, second.id);
+  assert.equal(registrations.findByTopic('DT001').id, second.id);
+  assert.ok(approvedProjects.get('DT-' + first.id));
+  assert.ok(approvedProjects.get('DT-' + second.id));
 });

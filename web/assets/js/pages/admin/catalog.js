@@ -31,7 +31,7 @@
       return `<span class="admin-catalog-person" translate="no">${escapeHtml(topic.group)}</span>`;
     }
     const member = topic.members.find(person => person.role === "nhom-truong") ?? topic.members[0];
-    if (!member) return '<span class="admin-code">Chưa ghi nhận</span>';
+    if (!member) return `<span class="admin-code">${["open", "closed"].includes(topic.status) ? "—" : "Chưa ghi nhận"}</span>`;
     return `<span class="admin-catalog-person" translate="no"><span>${escapeHtml(member.name)}
       ${member.code ? `<span class="admin-code">· ${escapeHtml(member.code)}</span>` : ""}</span></span>`;
   }
@@ -83,10 +83,7 @@
       extra: [["sender", "Người gửi"], ["lecturer", "Giảng viên tiếp nhận"], ["date", "Ngày gửi", (item) => dateMarkup(item.date)]],
     } : {
       nameLabel: "Đề tài", tableClass: "admin-catalog-table",
-      renderStatus: (item) => item.registrationStatus
-        ? `<div class="admin-catalog-statuses">${badge(labels[item.registrationStatus], item.registrationStatus)}
-            ${badge(labels[item.status], item.status)}</div>`
-        : badge(labels[item.status], item.status),
+      statusLabels: labels,
       extra: [["lecturer", "Giảng viên phụ trách"], ["performer", "Người thực hiện", performerCell]],
     };
 
@@ -104,7 +101,7 @@
         if (isRequest) searchable.push(item.sender, item.senderCode ?? "", item.topicId ?? "");
         return (!type.value || item.type === type.value) &&
           (!extra.value || (isRequest ? item.status : item.lecturer) === extra.value) &&
-          (isRequest || !topicStatus || item.status === topicStatus || item.registrationStatus === topicStatus) &&
+          (isRequest || !topicStatus || item.status === topicStatus) &&
           searchable.some((value) => normalizeSearch(value).includes(query));
       });
       count.textContent = matches.length;
@@ -191,11 +188,12 @@
   function showTopic(item) {
     const members = item.members;
     const groupName = item.group;
-    const participants = panel("admin-catalog-performers", item.group ? "Nhóm thực hiện" : "Người thực hiện",
+    const participants = ["active", "completed"].includes(item.status) ? panel(
+      "admin-catalog-performers", item.group ? "Nhóm thực hiện" : "Người thực hiện",
       `${groupName ? `<p class="admin-catalog-group-name" translate="no">${escapeHtml(groupName)}</p>` : ""}
       ${members.length ? `<ul>${members.map((member) => person(member.name,
         item.group ? (member.role === "nhom-truong" ? "Nhóm trưởng" : "Thành viên") : "Sinh viên thực hiện", "", member.code)).join("")}</ul>` :
-        "<p>Chưa ghi nhận</p>"}`);
+        "<p>Chưa ghi nhận</p>"}`) : "";
     const supervisor = panel("admin-catalog-supervisor", "Giảng viên hướng dẫn",
       item.lecturer ? `<ul>${person(item.lecturer, "", "")}</ul>` : "<p>Chưa ghi nhận</p>");
     const timeline = ["Ngày bắt đầu", "Hạn nộp báo cáo tiến độ", "Hạn nộp báo cáo cuối cùng"];
@@ -211,8 +209,7 @@
       field("Mã đề tài", identity(item.code || item.id)) +
       field("Loại đề tài", labels[item.type]) +
       (item.course ? field("Môn học", identity(item.course)) : "") +
-      field("Học kỳ", item.term ? academic.termLabel(item.term) : "Chưa ghi nhận") +
-      (item.registrationStatus ? field("Trạng thái đăng ký", badge(labels[item.registrationStatus], item.registrationStatus)) : "")
+      field("Học kỳ", item.term ? academic.termLabel(item.term) : "Chưa ghi nhận")
     ) + `<div class="admin-catalog-detail-grid">
       <div>${participants}${supervisor}</div>
       <div>${milestones}${completion}</div>
@@ -221,7 +218,8 @@
 
   function showRequest(item) {
     const registration = item.type === "registration";
-    const topic = item.topicId && state.topics.find(({ id, aliases }) => id === item.topicId || aliases.includes(item.topicId));
+    const topic = item.topicId && (state.topics.find(({ id }) => id === item.topicId)
+      ?? state.topics.find(({ aliases }) => aliases.includes(item.topicId)));
     const rejection = item.status === "rejected" ?
       panel("admin-catalog-rejection", "Lý do từ chối", `<p>${item.reason ? identity(item.reason) : "Chưa ghi nhận"}</p>`) : "";
     const content = `<dl class="admin-catalog-completion">

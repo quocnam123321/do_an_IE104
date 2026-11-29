@@ -102,29 +102,6 @@
     return [...published, ...localTopics.map(topic => rounds?.withRegistration(topic) || topic)];
   };
 
-  function registeredTopicIds() {
-    const registrations = app.storage?.readRegistrations() || [];
-    const ids = new Set();
-    const publicId = app.services.publishedTopics?.publicId;
-    for (const record of registrations) {
-      if (record.status !== 'da-dang-ky' && record.status !== 'da-duyet') continue;
-      const { topic } = record;
-      if (topic.id.startsWith('GV:')) ids.add(topic.id);
-      const ownerId = topic.ownerId || record.lecturerId;
-      const legacyId = topic.catalogId || (!topic.id.startsWith('GV:') ? topic.id : '');
-      if (publicId && ownerId && legacyId) ids.add(publicId({ ownerId, id: legacyId }));
-    }
-    return ids;
-  }
-
-  function hasRegistration(topic) {
-    if (topic.isDatabaseTopic) return Boolean(topic.registered);
-    const publicId = app.services.publishedTopics?.publicId;
-    if (!publicId) return false;
-    const registeredIds = registeredTopicIds();
-    return [topic.id, topic.displayId].some(id => id && registeredIds.has(publicId({ ...topic, id })));
-  }
-
   function createdStatus(topic) {
     const window = topic.registration && app.services.publishedTopics?.registrationWindow(topic);
     if (window) return window.allowed
@@ -151,7 +128,7 @@
       ? app.proposalDatabase?.account.role === 'lecturer' : record.ownerId === actorId())
       && record.sourceRecord?.type !== 'Luận văn thạc sĩ' && record.topicType !== 'master');
     const visible = kind === 'created' ? owned.map(topic => ({ ...topic, ...createdStatus(topic) })) : owned;
-    return clone(app.topicIdentity?.uniqueTitles(visible) || visible);
+    return clone(app.topicIdentity?.uniqueTitles(visible, kind === 'supervised' ? app.topicIdentity.projectKey : undefined) || visible);
   }
 
   function get(kind, id, { onSourceError } = {}) {
@@ -261,5 +238,5 @@
     };
   }
 
-  app.services.lecturerTopics = { list, get, isListedInCreatedTab, isListedInSupervisedTab, additionalSupervisedTopics, createdStatus, hasRegistration, detailUrl, returnUrl, workspaceChoices, workspaceState, projectIdentity, supervisedParticipants, allCreated: () => clone(records('created').filter(topic => topic.kind === 'created')) };
+  app.services.lecturerTopics = { list, get, isListedInCreatedTab, isListedInSupervisedTab, additionalSupervisedTopics, createdStatus, detailUrl, returnUrl, workspaceChoices, workspaceState, projectIdentity, supervisedParticipants, allCreated: () => clone(records('created').filter(topic => topic.kind === 'created')) };
 })();

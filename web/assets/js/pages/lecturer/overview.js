@@ -167,7 +167,7 @@
     const entries = [...catalogEntries, ...additional.map(({ project, record }) => ({
       project, record, title: record.title, status: record.topicStatus, date: Date.parse(record.sortDate || record.decidedAt),
     }))];
-    return (app.topicIdentity?.uniqueTitles(entries) || entries)
+    return (app.topicIdentity?.uniqueTitles(entries, entry => app.topicIdentity.projectKey(entry.project || entry)) || entries)
       .filter(entry => entry.status === 'dang-thuc-hien' || entry.status === 'in-progress')
       .sort((first, second) => {
         if (Number.isNaN(first.date) || Number.isNaN(second.date)) return Number.isNaN(first.date) - Number.isNaN(second.date);
@@ -230,7 +230,7 @@
       catalogue = lecturerTopics?.list('supervised', { catalogOnly: filePreview }) || [];
       if (!filePreview) projects = teaching.listSupervisedProjects();
     } catch (failure) { progressError = failure.message; }
-    const unique = entries => app.topicIdentity?.uniqueTitles(entries) || entries;
+    const unique = entries => app.topicIdentity?.uniqueTitles(entries, app.topicIdentity.projectKey) || entries;
     const supervised = unique([...catalogue, ...projects.map(({ project }) => project)]);
     const active = supervised.filter(project => project.status === 'dang-thuc-hien');
     const completed = supervised.filter(project => project.status === 'hoan-thanh');

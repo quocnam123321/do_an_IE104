@@ -126,7 +126,7 @@
       const badge = document.querySelector('[data-topic-status]');
       const status = readOnly ? topic : service.createdStatus(topic);
       if (badge) { badge.textContent = status.statusLabel; badge.className = `status-badge status-badge--${status.status}`; }
-      const canChangeRegistration = !readOnly && !service.hasRegistration(topic);
+      const canChangeRegistration = !readOnly;
       document.querySelectorAll('.registration-close-button').forEach(button => { button.hidden = !canChangeRegistration || status.status !== 'open'; });
       let reopen = document.querySelector('.registration-reopen-button');
       if (canChangeRegistration && !reopen && status.status === 'closed') {

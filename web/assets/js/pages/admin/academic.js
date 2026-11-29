@@ -66,14 +66,14 @@
 
   function topicsInRound(round) {
     if (liveCatalog) return liveCatalog.roundTopics.filter(topic => topic.roundId === round.id)
-      .map(topic => ({ ...topic, status: topic.manuallyClosed === false ? round.status : topic.status }));
+      .map(topic => ({ ...topic, status: topic.manuallyClosed === false ? (round.status === "open" ? "open" : "closed") : topic.status }));
     const samples = topics.filter((topic) => topic.roundId === round.id);
     try {
       const created = globalThis.IE104.services.lecturerTopicRepository.read()
         .filter((topic) => topic.registration?.roundId === round.id)
         .map((topic) => ({
           id: topic.id, name: topic.title, lecturer: topic.supervisor?.name || "",
-          status: topic.status === "closed" ? "closed" : round.status,
+          status: topic.status === "open" && round.status === "open" ? "open" : "closed",
         }));
       return [...samples, ...created];
     } catch {
