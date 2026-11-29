@@ -353,6 +353,17 @@
   @keyframes admin-donut-sweep {
     from { stroke-dasharray: 0 100; }
   }
+
+  .admin-overview-reveal.is-visible {
+    animation: admin-overview-rise 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes admin-overview-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
 }
 
 .admin-preview .admin-donut circle:nth-of-type(4) {

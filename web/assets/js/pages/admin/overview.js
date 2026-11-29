@@ -23,12 +23,13 @@
   let renderedMarkup;
   let updateChartHighlight;
   let donutSwept = false;
+  let metricsAnimated = false;
   const revealedSections = new Set();
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
   const overviewObserver = typeof IntersectionObserver === "function" ? new IntersectionObserver((entries, observer) => {
     for (const { target, isIntersecting, intersectionRatio } of entries) {
       const isChart = target.classList.contains("admin-donut");
-      if (!isIntersecting || intersectionRatio < (isChart ? 0.25 : 0.12)) continue;
+      if (!isIntersecting || (isChart && intersectionRatio < 0.25)) continue;
 
       if (isChart) {
         observer.unobserve(target);
@@ -39,12 +40,36 @@
         revealSection(target);
       }
     }
-  }, { threshold: [0.12, 0.25] }) : null;
+  }, { threshold: [0, 0.25] }) : null;
 
-  function revealSection(section) {
+  function revealSection(section, animate = motion.matches) {
     revealedSections.add(section.id);
-    section.classList.add("is-visible");
+    if (animate) section.classList.add("is-visible");
     overviewObserver?.unobserve(section);
+  }
+
+  function animateMetrics() {
+    if (metricsAnimated || !motion.matches) return;
+    const counters = [...document.querySelectorAll(".admin-metric .summary-card__value strong")]
+      .map((element) => ({ element, target: Number(element.textContent) }))
+      .filter(({ target }) => target > 0);
+    if (!counters.length) return;
+
+    metricsAnimated = true;
+    counters.forEach(({ element }) => { element.textContent = "0"; });
+    let start;
+    function step(now) {
+      if (!counters[0].element.isConnected) return;
+      start ??= now;
+      const progress = motion.matches ? Math.min((now - start) / 700, 1) : 1;
+      const eased = progress * (2 - progress);
+      counters.forEach(({ element, target }) => {
+        const value = String(Math.floor(target * eased));
+        if (element.textContent !== value) element.textContent = value;
+      });
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
   }
 
   function setupOverviewEffects(counts, total) {
@@ -124,10 +149,12 @@
       chart.addEventListener("animationcancel", finishSweep, { once: true });
       overviewObserver.observe(chart);
     }
-    view.querySelectorAll(".fade-in-up").forEach((section) => {
+    view.querySelectorAll(".admin-overview-reveal").forEach((section) => {
       if (revealedSections.has(section.id)) return;
-      section.classList.add("is-animated");
-      section.addEventListener("focusin", () => revealSection(section), { once: true });
+      section.addEventListener("focusin", () => {
+        section.classList.remove("is-visible");
+        revealSection(section, false);
+      }, { once: true });
       overviewObserver.observe(section);
     });
   }
@@ -228,7 +255,7 @@
         </div>
       </section>
       ${topicChart(topicCounts, termTopics.length, topicsUrl)}
-      <section class="pending-requests fade-in-up" id="admin-overview-rounds" aria-labelledby="rounds-heading">
+      <section class="pending-requests admin-overview-reveal" id="admin-overview-rounds" aria-labelledby="rounds-heading">
         <header class="section-header">
           <h2 id="rounds-heading">Đợt đăng ký đang mở</h2>
           <a href="${roundsUrl}"><span>Xem tất cả</span>${arrow}<span class="visually-hidden">đợt đăng ký đang mở</span></a>
@@ -251,7 +278,7 @@
           </li>`).join("")}
         </ul>` : '<p class="admin-empty">Không có đợt đang mở.</p>'}
       </section>
-      <section class="pending-requests fade-in-up" id="admin-overview-requests" aria-labelledby="recent-heading">
+      <section class="pending-requests admin-overview-reveal" id="admin-overview-requests" aria-labelledby="recent-heading">
         <header class="section-header">
           <h2 id="recent-heading">Hồ sơ gần đây</h2>
           <a href="${requestsUrl()}"><span>Xem tất cả</span>${arrow}<span class="visually-hidden">hồ sơ</span></a>
@@ -279,6 +306,7 @@
     if (markup === renderedMarkup) return;
     renderedMarkup = markup;
     view.innerHTML = markup;
+    animateMetrics();
     setupOverviewEffects(topicCounts, termTopics.length);
   }
 
