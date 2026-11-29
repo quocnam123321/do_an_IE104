@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="../../assets/css/base.css" />
     <link rel="stylesheet" href="../../assets/css/components.css" />
     <link rel="stylesheet" href="../../assets/css/common.css" />
-    <link rel="stylesheet" href="../../assets/css/auth.css?v=20261129-google-button" />
+    <link rel="stylesheet" href="../../assets/css/auth.css?v=20261129-signup-required" />
     <link rel="stylesheet" href="../../assets/css/database-auth.css?v=20261129-input-parity" />
     <link rel="stylesheet" href="../../assets/css/project-footer.css" />
     <script defer src="../../assets/js/password-toggle.js"></script>
@@ -34,9 +34,10 @@
           </div>
           <img src="../../assets/images/signup-account.png" width="448" height="448" alt="" />
         </header>
-        <form class="database-auth-form recovery-form" id="database-register-form" method="post" aria-describedby="database-form-error">
+        <form class="database-auth-form recovery-form" id="database-register-form" method="post" aria-describedby="register-required-note database-form-error">
+          <p class="signup-panel__required-note" id="register-required-note">Các trường có dấu <span class="signup-panel__required-mark">*</span> là bắt buộc.</p>
           <div class="form-field">
-            <label for="register-role">Vai trò</label>
+            <label for="register-role">Vai trò <span class="signup-panel__required-mark" aria-hidden="true">*</span></label>
             <div class="signup-panel__select">
               <select id="register-role" name="role" required>
                 <option value="" selected disabled>Chọn vai trò</option>
@@ -49,25 +50,25 @@
             </div>
           </div>
           <div class="form-field">
-            <label for="register-full-name">Họ và tên</label>
+            <label for="register-full-name">Họ và tên <span class="signup-panel__required-mark" aria-hidden="true">*</span></label>
             <input id="register-full-name" name="fullName" autocomplete="name" maxlength="100" required />
           </div>
           <div class="form-field">
-            <label for="register-institution-code" id="register-code-label">MSSV / Mã giảng viên</label>
+            <label for="register-institution-code"><span id="register-code-label">MSSV / Mã giảng viên</span> <span class="signup-panel__required-mark" aria-hidden="true">*</span></label>
             <input id="register-institution-code" name="institutionCode" maxlength="32" pattern="[A-Za-z0-9._\-]+" aria-describedby="register-code-hint" spellcheck="false" required />
             <small id="register-code-hint">Nhập mã do trường cấp theo vai trò đã chọn.</small>
           </div>
           <div class="form-field">
-            <label for="register-username">Tên đăng nhập</label>
+            <label for="register-username">Tên đăng nhập <span class="signup-panel__required-mark" aria-hidden="true">*</span></label>
             <input id="register-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="32" aria-describedby="register-username-hint" required />
             <small id="register-username-hint">3–32 ký tự. Có thể dùng chữ không dấu, số, dấu chấm, gạch dưới và gạch ngang.</small>
           </div>
           <div class="form-field">
-            <label for="register-email">Email (tùy chọn)</label>
+            <label for="register-email">Email</label>
             <input id="register-email" name="email" autocomplete="email" type="email" maxlength="254" />
           </div>
           <div class="form-field">
-              <label for="register-password">Mật khẩu</label>
+              <label for="register-password">Mật khẩu <span class="signup-panel__required-mark" aria-hidden="true">*</span></label>
               <div class="password-field">
                 <input type="password" id="register-password" name="password" autocomplete="new-password" minlength="6" maxlength="128" aria-describedby="password-rules" required />
                 <button class="password-field__toggle" type="button" aria-label="Hiện mật khẩu" aria-controls="register-password" aria-pressed="false" hidden>
@@ -82,7 +83,7 @@
               <small id="password-rules">Từ 6 đến 128 ký tự.</small>
             </div>
           <div class="form-field">
-              <label for="register-confirm">Xác nhận mật khẩu</label>
+              <label for="register-confirm">Xác nhận mật khẩu <span class="signup-panel__required-mark" aria-hidden="true">*</span></label>
               <div class="password-field">
                 <input type="password" id="register-confirm" name="confirmPassword" autocomplete="new-password" minlength="6" maxlength="128" required />
                 <button class="password-field__toggle" type="button" aria-label="Hiện mật khẩu xác nhận" aria-controls="register-confirm" data-password-label="xác nhận" aria-pressed="false" hidden>
