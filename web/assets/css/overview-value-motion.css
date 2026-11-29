@@ -1,0 +1,27 @@
+/* Decorative frames only. Real text, progress.value and accessible values stay intact. */
+@media (prefers-reduced-motion: no-preference) {
+  .lecturer-overview-page .overview-motion-number-container {
+    position: relative;
+    display: inline-block;
+  }
+  .lecturer-overview-page .overview-motion-number.overview-motion-number {
+    color: transparent;
+  }
+  .lecturer-overview-page .overview-motion-frame {
+    position: absolute;
+    inset: 0;
+    color: var(--color-foreground);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .lecturer-overview-page .overview-motion-frame::after { content: attr(data-overview-frame); }
+  .lecturer-overview-page progress.overview-motion-progress::-webkit-progress-value {
+    transform: scaleX(var(--overview-motion-scale, 1));
+    transform-origin: left center;
+  }
+  .lecturer-overview-page progress.overview-motion-progress::-moz-progress-bar {
+    transform: scaleX(var(--overview-motion-scale, 1));
+    transform-origin: left center;
+  }
+}
