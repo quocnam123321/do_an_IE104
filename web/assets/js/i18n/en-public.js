@@ -917,7 +917,7 @@ Object.assign(globalThis.ie104English ??= {}, {
   "Nhập địa chỉ email để trải nghiệm luồng quên mật khẩu.": "Enter an email address to try password recovery.",
   "Nhập 6 chữ số bất kỳ để tiếp tục.": "Enter any six digits to continue.",
   "Nhập và xác nhận mật khẩu mới để hoàn tất bản demo.": "Enter and confirm a new password to finish the demo.",
-  "Bạn đã hoàn tất các bước đặt lại mật khẩu trong bản demo.": "You have completed the password reset demo.",
+  "Đây là bản demo. Mật khẩu của tài khoản đã đăng ký vẫn giữ nguyên. Hãy dùng tên đăng nhập và mật khẩu ban đầu để đăng nhập.": "This is a demo. Your registered account password stays the same. Sign in with your original username and password.",
   "Đang lưu mật khẩu…": "Saving password…",
   "Đã lưu mật khẩu demo": "Demo password saved",
   "Dùng email vừa nhập và mật khẩu mới để đăng nhập Sinh viên demo trên trình duyệt này.": "Sign in to the student demo in this browser with the email you entered and your new password.",
