@@ -83,7 +83,7 @@
       }
     );
 
-    const bars = [...panel.querySelectorAll(".audience-dashboard__progress i")];
+    const bars = [...panel.querySelectorAll(".audience-dashboard__progress i, [data-preview-bar]")];
     const preview = panel.querySelector(".about-audience__preview");
     const images = [...panel.querySelectorAll(".about-audience__preview-image")];
     const benefitItems = [...panel.querySelectorAll(".about-audience__benefits > li")];
@@ -163,6 +163,7 @@
     const image = images.find((item) => getComputedStyle(item).display !== "none");
     const version = entranceVersion;
     if (image && !image.complete) {
+      image.loading = "eager";
       try {
         await image.decode();
       } catch {
@@ -209,21 +210,17 @@
       });
     }
 
-    if (canAnimate && bars.length) {
-      bars.forEach((bar, idx) => {
-        activeAnimations.push(
-          bar.animate(
-            [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
-            {
-              duration: 740,
-              delay: (isScrollEntrance ? 160 : 110) + idx * 95,
-              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-              fill: "backwards"
-            }
-          )
-        );
-      });
-    }
+    const barAnimations = canAnimate ? bars.map((bar, idx) => bar.animate(
+      [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+      {
+        duration: 740,
+        delay: (isScrollEntrance ? 160 : 110) + idx * 95,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "backwards"
+      }
+    )) : [];
+    activeAnimations.push(...barAnimations);
+    const barsFinished = Promise.allSettled(barAnimations.map(animation => animation.finished));
 
     if (canAnimate && chart) {
       activeAnimations.push(
@@ -256,7 +253,11 @@
             circles.forEach(({ circle, finalDash }) => {
               if (finalDash) circle.setAttribute("stroke-dasharray", finalDash);
             });
-            if (image) preview.classList.remove("about-audience__preview--animating-metrics");
+            if (image) {
+              void barsFinished.then(() => {
+                if (version === entranceVersion) preview.classList.remove("about-audience__preview--animating-metrics");
+              });
+            }
             countFrame = 0;
             return;
           }

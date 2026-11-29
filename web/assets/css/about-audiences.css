@@ -105,15 +105,20 @@
 .about-audience__preview--animating-metrics .about-audience__preview-metrics {
   visibility: visible;
 }
-:root:lang(en) :is(.about-audience__preview-chart-bg, .about-audience__preview-chart-position) {
-  transform: translateX(-15.05px);
+:root:lang(en) .about-audience__preview-chart-position {
+  transform: translateX(var(--chart-shift-en, 0px));
 }
 [data-preview-chart] {
   transform-box: fill-box;
   transform-origin: center;
 }
+[data-preview-bar] {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
 .about-audience__preview-frame [data-image-spotlight] {
   position: absolute;
+  inset: var(--spotlight-inset);
   border-radius: var(--radius-control);
   outline: 2px solid var(--color-focus);
   box-shadow: 0 0 0 100vmax rgb(255 255 255 / 0.56);
@@ -121,13 +126,9 @@
   pointer-events: none;
 }
 
-/* Tọa độ tương đối trong ảnh Tổng quan quản trị. Vị trí mục điều hướng thay đổi theo ngôn ngữ. */
-[data-image-spotlight="accounts"] { inset: 2.37% 61.10% 93.76% 32.60%; }
-[data-image-spotlight="rounds"] { inset: 79.28% 7.78% 1.39%; }
-[data-image-spotlight="topics"] { inset: 50.60% 7.78% 22.87%; }
-[data-image-spotlight="communications"] { inset: 2.37% 22.22% 93.76% 61.68%; }
-:root:lang(en) [data-image-spotlight="accounts"] { inset-inline: 28.57% 65.20%; }
-:root:lang(en) [data-image-spotlight="communications"] { inset-inline: 60.20% 19.84%; }
+:root:lang(en) .about-audience__preview-frame [data-image-spotlight] {
+  inset: var(--spotlight-inset-en, var(--spotlight-inset));
+}
 
 .about-audiences .about-audience__preview > .about-audience__image-caption {
   padding: var(--space-2) var(--space-3);
@@ -483,6 +484,9 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  [data-active-spotlight="stats"] [data-image-spotlight="stats"],
+  [data-active-spotlight="registration"] [data-image-spotlight="registration"],
+  [data-active-spotlight="progress"] [data-image-spotlight="progress"],
   [data-active-spotlight="accounts"] [data-image-spotlight="accounts"],
   [data-active-spotlight="rounds"] [data-image-spotlight="rounds"],
   [data-active-spotlight="topics"] [data-image-spotlight="topics"],
