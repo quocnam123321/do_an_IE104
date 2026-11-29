@@ -30,13 +30,11 @@
     const teacher = teachersById.get(savedId.value);
     const name = teacher?.name || savedName;
     const department = teacher ? selectionDepartment(teacher) : '';
-    const receiver = teacher?.demoReceiver ? (database ? 'Hàng chờ minh họa chung' : 'Hàng chờ minh họa của trình duyệt') : '';
-    const specialty = [department, receiver].filter(Boolean).join(' · ');
     const selected = Boolean(savedId.value && name);
     person.hidden = !selected;
     personName.textContent = name;
-    personSpecialty.textContent = specialty;
-    personSpecialty.hidden = !specialty;
+    personSpecialty.textContent = department;
+    personSpecialty.hidden = !department;
     avatar.textContent = name.split(/\s+/).slice(-2).map(part => part.charAt(0)).join('').toLocaleUpperCase('vi');
     action.textContent = selected ? 'Đổi giảng viên' : 'Thêm giảng viên';
     addIcon.toggleAttribute('hidden', selected);
