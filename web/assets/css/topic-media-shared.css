@@ -102,3 +102,10 @@
 
 }
 @media (max-width: 24rem) { #submissions-section .submission-board-card__actions { grid-template-columns: minmax(0,1fr); } }
+
+/* Ảnh mặc định ở thẻ và trang chi tiết đề tài của sinh viên. */
+.student-topic-cover:not(:has(> img:not([hidden]))) {
+  /* Nền cùng màu với ảnh để biểu tượng giữ tỷ lệ trong khung đứng. */
+  background: #eff6ff url("../images/student-topic-cover.png") center / contain no-repeat;
+  border: 1px solid var(--media-placeholder-border);
+}
