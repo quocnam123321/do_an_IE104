@@ -232,7 +232,7 @@
     </div>` : "<p>Chưa có tệp đính kèm.</p>";
 
     return topCard(item,
-      field("Mã hồ sơ", identity(item.id)) +
+      field("Mã đề tài", identity(item.code)) +
       field("Loại hồ sơ", requestTypes[item.type]) +
       field("Học kỳ", item.term ? academic.termLabel(item.term) : "Chưa ghi nhận") +
       field("Người gửi", identity(item.sender, item.senderCode)) +
