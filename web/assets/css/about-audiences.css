@@ -65,6 +65,10 @@
   gap: var(--space-8);
   min-height: 0;
 }
+.about-audiences .about-audience__content--stacked {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
 .about-audiences .about-audience__preview {
   container-type: inline-size;
   margin: 0;
@@ -72,6 +76,10 @@
   border-color: var(--color-secondary-btn-border);
   background: var(--color-surface);
   box-shadow: 0 8px 20px rgb(15 23 42 / 0.08);
+}
+.about-audience__content--stacked .about-audience__preview {
+  width: min(100%, 44rem);
+  margin-inline: auto;
 }
 .about-audiences .about-audience__preview > figcaption {
   min-height: 0;
@@ -109,6 +117,9 @@
   border-radius: var(--radius-surface);
   background: var(--color-surface);
   box-shadow: 0 6px 14px rgb(15 23 42 / 0.07);
+}
+.about-audience__content--stacked .about-audience__benefits li {
+  padding: var(--space-4);
 }
 .about-audiences .about-audience__benefits strong {
   display: block;
