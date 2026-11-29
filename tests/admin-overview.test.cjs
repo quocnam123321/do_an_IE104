@@ -76,20 +76,20 @@ const catalog = {
 };
 
 function metrics(view) {
-  return [...view.innerHTML.matchAll(/<h2><a href="([^"]+)">[^<]+<\/a><\/h2>\s*<p[^>]+><strong>(\d+)<\/strong>/g)]
-    .map(([, href, count]) => [href, Number(count)]);
+  return [...view.innerHTML.matchAll(/<h2>([^<]+)<\/h2>\s*<p[^>]+><strong>(\d+)<\/strong>/g)]
+    .map(([, label, count]) => [label, Number(count)]);
 }
 
-test("admin overview builds its four totals and links from the connected page data", () => {
+test("admin overview builds its four non-interactive totals from the connected page data", () => {
   assert.doesNotMatch(page, /<select\b/);
   const { view, warning } = openOverview({ academic, catalog, search: `?term=${currentTerm}` });
   assert.equal(warning.hidden, true);
   assert.equal(view.hidden, false);
   assert.deepEqual(metrics(view), [
-    ["hoc-ky-va-dot-dang-ky.html?status=open&term=2026-1", 2],
-    ["de-tai-va-ho-so.html?tab=ho-so&status=pending&term=2026-1", 1],
-    ["de-tai-va-ho-so.html?status=active&term=2026-1", 1],
-    ["de-tai-va-ho-so.html?status=completed&term=2026-1", 1],
+    ["Đợt đang mở", 2],
+    ["Hồ sơ chờ duyệt", 1],
+    ["Đề tài đang thực hiện", 1],
+    ["Đề tài hoàn thành", 1],
   ]);
   assert.match(view.innerHTML, /chi-tiet-dot-dang-ky\.html\?id=DOT-41&term=2026-1/);
   assert.doesNotMatch(view.innerHTML, /DOT-42/);
@@ -119,11 +119,12 @@ test("admin overview and the linked catalog include completed projects from past
     },
   };
   const overview = openOverview(data).view;
-  const [completedLink, count] = metrics(overview).find(([url]) => url.includes("status=completed"));
+  const count = new Map(metrics(overview)).get("Đề tài hoàn thành");
   assert.equal(count, 6);
   assert.match(overview.innerHTML, /font-size="28">9<\/text>/);
   const legend = overview.innerHTML.match(/<a href="([^"]+)">Hoàn thành<\/a><\/dt><dd>(\d+)<\/dd>/);
-  assert.equal(legend[1].replace("&amp;", "&"), completedLink);
+  const completedLink = legend[1].replace("&amp;", "&");
+  assert.equal(completedLink, "de-tai-va-ho-so.html?status=completed&term=");
   assert.equal(Number(legend[2]), count);
   const { search } = new URL(completedLink, "https://example.com/");
   const list = openCatalog({ ...data, search });
@@ -131,7 +132,9 @@ test("admin overview and the linked catalog include completed projects from past
   for (const { code } of screenshotTopics) assert.ok(list.results.includes(code), code);
 
   const oldTerm = openOverview({ ...data, search: "?term=2024-2" }).view;
-  const [oldTermLink, oldTermCount] = metrics(oldTerm).find(([url]) => url.includes("status=completed"));
+  const oldTermCount = new Map(metrics(oldTerm)).get("Đề tài hoàn thành");
+  const oldTermLink = oldTerm.innerHTML.match(/<a href="([^"]+)">Hoàn thành<\/a>/)[1].replace("&amp;", "&");
+  assert.equal(oldTermLink, "de-tai-va-ho-so.html?status=completed&term=2024-2");
   assert.equal(oldTermCount, 2);
   assert.equal(openCatalog({ ...data, search: new URL(oldTermLink, "https://example.com/").search }).count, oldTermCount);
 });
@@ -155,7 +158,7 @@ test("admin overview links up to four recent requests from the selected term in 
 test("admin overview preserves old term links and distinguishes real empty results from unavailable data", () => {
   const empty = openOverview({ academic, catalog: { topics: [], requests: [] }, search: "?term=2025-2" });
   assert.deepEqual(metrics(empty.view).map(([, total]) => total), [1, 0, 0, 0]);
-  assert.ok(metrics(empty.view).every(([url]) => url.endsWith("term=2025-2")));
+  assert.match(empty.view.innerHTML, /<a href="hoc-ky-va-dot-dang-ky\.html\?status=open&term=2025-2">/);
   assert.equal(empty.warning.hidden, true);
 
   for (const sources of [{ academic }, { catalog }, { academic, catalog: {} }]) {

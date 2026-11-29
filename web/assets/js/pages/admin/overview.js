@@ -175,9 +175,9 @@
     return `<time datetime="${escapeHtml(value)}">${escapeHtml(text)}</time>`;
   }
 
-  function metric(label, count, href) {
+  function metric(label, count) {
     return `<article class="summary-card admin-metric">
-      <h2><a href="${href}">${label}</a></h2>
+      <h2>${label}</h2>
       <p class="summary-card__value"><strong>${count}</strong></p>
     </article>`;
   }
@@ -235,7 +235,7 @@
     const knownTerms = new Set([...terms, ...topics.map((item) => item.term), ...requests.map((item) => item.term)]);
     const term = knownTerms.has(selectedTerm) ? selectedTerm : "";
     const roundsUrl = pageUrl("hoc-ky-va-dot-dang-ky.html", { status: "open", term });
-    const requestsUrl = (status) => pageUrl("de-tai-va-ho-so.html", { tab: "ho-so", status, term });
+    const requestsUrl = pageUrl("de-tai-va-ho-so.html", { tab: "ho-so", term });
     const topicsUrl = (status) => pageUrl("de-tai-va-ho-so.html", { status, term });
     const termRounds = forTerm(rounds, term).filter((item) => item.status === "open")
       .sort((a, b) => a.end.localeCompare(b.end));
@@ -248,10 +248,10 @@
     const markup = `
       <section class="dashboard-summary" aria-label="Số liệu tổng quan">
         <div class="dashboard-summary__list">
-          ${metric("Đợt đang mở", termRounds.length, roundsUrl)}
-          ${metric("Hồ sơ chờ duyệt", termRequests.filter((item) => item.status === "pending").length, requestsUrl("pending"))}
-          ${metric("Đề tài đang thực hiện", topicCounts.active, topicsUrl("active"))}
-          ${metric("Đề tài hoàn thành", topicCounts.completed, topicsUrl("completed"))}
+          ${metric("Đợt đang mở", termRounds.length)}
+          ${metric("Hồ sơ chờ duyệt", termRequests.filter((item) => item.status === "pending").length)}
+          ${metric("Đề tài đang thực hiện", topicCounts.active)}
+          ${metric("Đề tài hoàn thành", topicCounts.completed)}
         </div>
       </section>
       ${topicChart(topicCounts, termTopics.length, topicsUrl)}
@@ -281,7 +281,7 @@
       <section class="pending-requests admin-overview-reveal" id="admin-overview-requests" aria-labelledby="recent-heading">
         <header class="section-header">
           <h2 id="recent-heading">Hồ sơ gần đây</h2>
-          <a href="${requestsUrl()}"><span>Xem tất cả</span>${arrow}<span class="visually-hidden">hồ sơ</span></a>
+          <a href="${requestsUrl}"><span>Xem tất cả</span>${arrow}<span class="visually-hidden">hồ sơ</span></a>
         </header>
         ${recentRequests.length ? `<ul class="admin-overview-list">
           ${recentRequests.map((item, index) => `<li class="admin-overview-row admin-overview-row--request">
