@@ -16,12 +16,12 @@
     const raw = card.dataset.status;
     const status = projectStatusCodes[raw] || raw || 'unknown';
     card.dataset.status = status;
-    const actions = card.querySelector('.topic-card__actions');
-    let badge = actions.querySelector('.topic-card__project-status');
+    const badges = card.querySelector('.topic-card__badges');
+    let badge = badges.querySelector('.topic-card__project-status');
     if (!badge) {
       badge = document.createElement('span');
       badge.className = 'topic-card__project-status';
-      actions.prepend(badge);
+      badges.prepend(badge);
     }
     if (badge.dataset.status !== status) {
       badge.dataset.status = status;
