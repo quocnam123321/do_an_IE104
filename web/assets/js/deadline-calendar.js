@@ -78,10 +78,27 @@
   let activeEvents = [];
   let activeSnapshot;
   const eventsByDate = new Map();
+  const projectPage = new URL('chi-tiet-de-tai-sinh-vien.html', location.href);
+
+  function hasProjectLink(event, projectIds) {
+    const link = event.detailUrl ?? event.element?.href;
+    if (!link) return false;
+    try {
+      const url = new URL(link, projectPage);
+      const id = url.searchParams.get('project');
+      return url.origin === projectPage.origin && url.pathname === projectPage.pathname &&
+        projectIds.has(id) && (!event.detailUrl || id === event.topicId);
+    } catch {
+      return false;
+    }
+  }
 
   function indexEvents() {
     eventsByDate.clear();
-    const merged = new Map([...events, ...activeEvents].map(event => [event.id, event]));
+    const projects = globalThis.IE104?.services?.deadlines?.listLinkedProjects() ?? [];
+    const projectIds = new Set(projects.map(project => project.id));
+    const merged = new Map([...events, ...activeEvents].filter(event => hasProjectLink(event, projectIds))
+      .map(event => [event.id, event]));
     const topicsWithSubmissions = new Set();
     for (const event of [...merged.values()].sort((first, second) => first.due.localeCompare(second.due))) {
       if (!eventsByDate.has(event.date)) eventsByDate.set(event.date, []);
@@ -447,7 +464,7 @@
     const version = ++refreshVersion;
     try {
       const active = await deadlineService.getActiveDeadlines();
-      const snapshot = JSON.stringify(active);
+      const snapshot = JSON.stringify([active, deadlineService.listLinkedProjects().map(project => project.id)]);
       if (version !== refreshVersion || snapshot === activeSnapshot) return;
       if (activeSnapshot === undefined && active.length && month.value === defaultMonth) {
         today = deadlineService.today();
@@ -665,16 +682,19 @@
           const { events: saved, canExport } = await api.calendarRequest(user, 'events');
           const now = Date.now();
           const samples = new Map(sampleEvents.map((event) => [event.id, event]));
+          const siteRoot = new URL('../../', location.href);
           today = new Date(now + 7 * 3_600_000).toISOString().slice(0, 10);
           events = saved.map(({ id, topic: topicId, due, name, path }) => {
+            if (typeof path !== 'string' || !path) return null;
             const sample = samples.get(id);
-            const element = sample?.element ?? document.createElement('a');
+            const element = sample?.element.cloneNode(true) ?? document.createElement('a');
+            try { element.href = new URL(path, siteRoot); }
+            catch { return null; }
             if (!sample) {
               const number = id.split('--requirement-')[1];
               const label = document.createElement('span');
               label.className = 'calendar-event__title';
               element.className = 'calendar-event calendar-event--submission';
-              element.href = new URL('../../' + path, location.href);
               element.dataset.details = `submission-requirements-${number}`;
               element.dataset.action = `submission-upload-${number}`;
               element.append(label);
@@ -684,7 +704,7 @@
             return { id, element, name, topicId, due, dueTime, date: due.slice(0, 10), fromCatalog: true,
               submitted: sample?.submitted,
               status: status === 'pending' && dueTime < now ? 'overdue' : status };
-          }).sort((first, second) => first.dueTime - second.dueTime);
+          }).filter(Boolean);
           catalogNotice = canExport ? '' : 'Đăng nhập bằng tài khoản sinh viên có email để thêm lịch vào Google Calendar.';
           indexEvents();
           renderCalendar();

@@ -51,15 +51,19 @@
     return vietnamTime.format(new Date(value)).replace(' ', 'T') + '+07:00';
   }
 
-  async function getActiveDeadlines() {
+  function listLinkedProjects() {
     let approved = [];
     try { approved = app.services.approvedProjects?.list('student') ?? []; }
     catch { /* The bundled projects remain available if saved projects cannot be read. */ }
-    const projects = new Map([...app.data.myTopics, ...approved]
-      .filter(project => project.status === 'dang-thuc-hien')
-      .map(project => [project.id, project]));
+    return [...new Map([...app.data.myTopics, ...approved]
+      .filter(project => project.detailUrl && ['dang-thuc-hien', 'hoan-thanh'].includes(project.status))
+      .map(project => [project.id, project])).values()];
+  }
+
+  async function getActiveDeadlines() {
+    const projects = listLinkedProjects().filter(project => project.status === 'dang-thuc-hien');
     const service = app.services.studentSubmissions;
-    const calendars = await Promise.all([...projects.values()].map(async project => {
+    const calendars = await Promise.all(projects.map(async project => {
       let state;
       try { state = service.forStudent(project.id); }
       catch { return null; }
@@ -111,5 +115,5 @@
     return calendars.filter(calendar => calendar?.events.length);
   }
 
-  app.services.deadlines = { today, getState, getActiveDeadlines };
+  app.services.deadlines = { today, getState, listLinkedProjects, getActiveDeadlines };
 })();
