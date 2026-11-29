@@ -1,5 +1,5 @@
 import { pool } from "./db.js";
-import { AuthError, isUuid, systemDemoEnabled, transaction } from "./auth-security.js";
+import { AuthError, demoStudentCode, isUuid, systemDemoEnabled, transaction } from "./auth-security.js";
 import { availableLecturers, proposalStudent } from "./proposal-data.js";
 import { lockTeamProject, readTeamProject } from "./project-data.js";
 import { assertTeamLeader, bumpTeamRevision } from "./project-team-data.js";
@@ -38,11 +38,15 @@ function assertRole(account, role) {
   }
 }
 
-function allowed(account, parameter) {
+function invitationAccess(account, parameter) {
   assertRole(account);
-  if (systemDemoEnabled) return "invitation.is_demo";
+  if (systemDemoEnabled) {
+    return account.role === "student"
+      ? { clause: `invitation.is_demo AND invitation.student_code IN ('', ${parameter})`, values: [demoStudentCode] }
+      : { clause: "invitation.is_demo", values: [] };
+  }
   const actor = account.role === "student" ? "student_account_id" : "lecturer_account_id";
-  return `NOT invitation.is_demo AND invitation.${actor} = ${parameter}`;
+  return { clause: `NOT invitation.is_demo AND invitation.${actor} = ${parameter}`, values: [account.id] };
 }
 
 const selectThreads = `
@@ -79,20 +83,21 @@ function browserThread(row, account) {
 }
 
 export async function listSupervisionInvitations(account, connection = pool) {
+  const access = invitationAccess(account, "$1");
   const { rows } = await connection.query(selectThreads + " WHERE invitation.status <> 'cancelled' AND " +
-    allowed(account, "$1") + " ORDER BY invitation.updated_at DESC, invitation.id",
-  systemDemoEnabled ? [] : [account.id]);
+    access.clause + " ORDER BY invitation.updated_at DESC, invitation.id", access.values);
   return rows.map(row => browserThread(row, account));
 }
 
 async function readInvitation(account, id, client, lock = false) {
   if (!isUuid(id)) throw new AuthError(404, "Không tìm thấy lời mời hướng dẫn.");
-  const query = selectThreads + " WHERE invitation.id = $1 AND invitation.status <> 'cancelled' AND " + allowed(account, "$2");
-  const params = systemDemoEnabled ? [id] : [id, account.id];
+  const access = invitationAccess(account, "$2");
+  const query = selectThreads + " WHERE invitation.id = $1 AND invitation.status <> 'cancelled' AND " + access.clause;
+  const params = [id, ...access.values];
   if (lock) {
     // Khóa bản ghi trước khi lấy nội dung để thấy thông điệp của giao dịch vừa hoàn tất.
     const locked = await client.query("SELECT invitation.id FROM supervision_invitations AS invitation WHERE invitation.id = $1 AND " +
-      allowed(account, "$2") + " FOR UPDATE", params);
+      access.clause + " FOR UPDATE", params);
     if (!locked.rowCount) throw new AuthError(404, "Không tìm thấy lời mời hướng dẫn.");
   }
   const { rows: [row] } = await client.query(query, params);
