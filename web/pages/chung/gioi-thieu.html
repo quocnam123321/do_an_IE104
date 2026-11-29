@@ -9,7 +9,7 @@
       content="Giới thiệu hệ thống quản lý đồ án và khóa luận tốt nghiệp: kết nối sinh viên và giảng viên, theo dõi tiến độ và trao đổi phản hồi.">
     <title>Giới thiệu | Quản lý đồ án và khóa luận</title>
     <script src="../../assets/js/shared/theme.js?v=20261129-stable-header" data-site-header="public"></script>
-    <script defer src="../../assets/js/i18n/en-public.js?v=20261129-admin-four-cards"></script>
+    <script defer src="../../assets/js/i18n/en-public.js?v=20261129-role-overviews"></script>
     <script defer src="../../assets/js/i18n/en-shared.js?v=20261129-feedback"></script>
     <script defer src="../../assets/js/shared/language.js"></script>
     <link rel="stylesheet" href="../../assets/css/tokens.css?v=20261123-theme">
@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="../../assets/css/components.css?v=20261125-account-menu-2">
     <link rel="stylesheet" href="../../assets/css/common.css?v=20261124-public-session">
     <link rel="stylesheet" href="../../assets/css/information.css?v=20261118-feature-no-index-1">
-    <link rel="stylesheet" href="../../assets/css/about-audiences.css?v=20261129-admin-four-cards">
+    <link rel="stylesheet" href="../../assets/css/about-audiences.css?v=20261129-role-overviews">
     <script src="../../assets/js/nav-indicator.js" defer></script>
     <script src="../../assets/js/about-tabs.js?v=20261129-admin-entrance" defer></script>
     <script src="../../assets/js/about-features.js?v=20261118-feedback-1" defer></script>
@@ -879,52 +879,138 @@
             <h3 id="student-role-title">Sinh viên</h3>
             <div class="about-audience__content">
               <figure class="about-audience__preview">
-                <figcaption class="visually-hidden">Minh họa Tổng quan sinh viên: 6 đề tài, 2 đang thực hiện; 3 đã duyệt, 2 chờ duyệt, 1 đã từ chối. Tiến độ hai đề tài mẫu là 23% và 40%.</figcaption>
-                <!-- Minh họa HTML/CSS theo giao diện hiện có, không phải màn hình tương tác hoặc dữ liệu trực tiếp. -->
                 <div class="audience-dashboard" aria-hidden="true">
                   <div class="audience-dashboard__site-header">
-                    <div class="audience-dashboard__brand">
-                      <img src="../../assets/images/images.jpg" alt="" width="40" height="40">
-                      <span class="audience-dashboard__brand-name">QUẢN LÝ ĐỒ ÁN VÀ<br>KHÓA LUẬN TỐT NGHIỆP</span>
+                    <div class="audience-dashboard__site-inner">
+                      <div class="audience-dashboard__brand">
+                        <img src="../../assets/images/images.jpg" alt="" width="40" height="40">
+                        <span class="audience-dashboard__brand-name"><span>QUẢN LÝ ĐỒ ÁN VÀ</span><br><span>KHÓA LUẬN TỐT NGHIỆP</span></span>
+                      </div>
+                      <div class="audience-dashboard__menu">
+                        <span class="is-current">Tổng quan</span>
+                        <span>Đăng ký đề tài</span>
+                        <span>Đề tài của tôi</span>
+                        <span>Lịch hạn nộp</span>
+                        <span><span>Chung</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+                      </div>
+                      <div class="audience-dashboard__toolbar">
+                        <span class="audience-dashboard__tool"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z"/></svg></span>
+                        <span class="audience-dashboard__tool audience-dashboard__language"></span>
+                        <span class="audience-dashboard__tool"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg><span class="audience-dashboard__badge">2</span></span>
+                        <span class="audience-dashboard__account"><span class="audience-dashboard__tool audience-dashboard__avatar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+                      </div>
                     </div>
-                    <div class="audience-dashboard__menu"><span class="is-current">Tổng quan</span><span>Đăng ký đề tài</span><span>Đề tài của tôi</span><span>Lịch hạn nộp</span><span>Chung<svg class="audience-dashboard__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></div>
-                    <span class="audience-dashboard__account"><span class="audience-dashboard__avatar"><span>SV</span></span><svg class="audience-dashboard__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
                   </div>
                   <div class="audience-dashboard__body">
                     <p class="audience-dashboard__breadcrumb">Sinh viên / Tổng quan</p>
                     <p class="audience-dashboard__heading">Tổng quan</p>
+                    <div class="audience-dashboard__welcome">
+                      <span class="audience-dashboard__initials" translate="no">MA</span>
+                      <div>
+                        <p class="audience-dashboard__greeting">Xin chào,</p>
+                        <p class="audience-dashboard__name" translate="no">Nguyễn Minh Anh</p>
+                        <div class="audience-dashboard__meta">
+                          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16a3 3 0 0 1 6 0M14 9h5M14 13h5M14 16h3"/></svg><span translate="no">24520001</span></span>
+                          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M21 21v-3a6 6 0 0 0-3-5"/></svg><span translate="no">CNTT2024.2</span></span>
+                          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 8v1M15 8v1M9 12v1M15 12v1"/></svg><span>Khoa Khoa học và Kỹ thuật Thông tin</span></span>
+                          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m2 8 10-5 10 5-10 5L2 8ZM6 10v6c4 3 8 3 12 0v-6M22 8v8"/></svg><span>Khóa 2024</span></span>
+                        </div>
+                      </div>
+                    </div>
                     <div class="audience-dashboard__stats" data-spotlight-panel="stats">
-                      <div><span>Tổng đề tài</span><strong>6</strong></div>
-                      <div><span>Đang thực hiện</span><strong>2</strong></div>
-                      <div><span>Đã duyệt</span><strong>3</strong></div>
+                      <div><span>Tổng số đề tài</span><strong>31</strong></div>
+                      <div><span>Đang thực hiện</span><strong>18</strong></div>
+                      <div><span>Hoàn thành</span><strong>5</strong></div>
                       <div><span>Chờ duyệt</span><strong>2</strong></div>
-                      <div><span>Đã từ chối</span><strong>1</strong></div>
                     </div>
                     <div class="audience-dashboard__panel" data-spotlight-panel="registration">
-                      <p class="audience-dashboard__panel-title">Trạng thái đăng ký</p>
+                      <p class="audience-dashboard__panel-title">Trạng thái đề tài</p>
                       <div class="audience-dashboard__registration">
-                        <svg class="audience-dashboard__chart" viewBox="0 0 240 240" width="240" height="240" focusable="false">
-                          <g fill="none" stroke-width="44" transform="rotate(-90 120 120)">
-                            <path class="chart-approved" d="M 196 120 A 76 76 0 0 1 120 196 A 76 76 0 0 1 44 120 A 76 76 0 0 1 120 44 A 76 76 0 0 1 196 120 Z" pathLength="6" stroke-dasharray="3 3" />
-                            <path class="chart-pending" d="M 196 120 A 76 76 0 0 1 120 196 A 76 76 0 0 1 44 120 A 76 76 0 0 1 120 44 A 76 76 0 0 1 196 120 Z" pathLength="6" stroke-dasharray="2 4" stroke-dashoffset="-3" />
-                            <path class="chart-rejected" d="M 196 120 A 76 76 0 0 1 120 196 A 76 76 0 0 1 44 120 A 76 76 0 0 1 120 44 A 76 76 0 0 1 196 120 Z" pathLength="6" stroke-dasharray="1 5" stroke-dashoffset="-5" />
+                        <svg class="audience-dashboard__chart" viewBox="0 0 260 240" width="260" height="240" focusable="false">
+                          <g fill="none" stroke-width="48" transform="rotate(-90 130 120)">
+                            <circle class="chart-active" cx="130" cy="120" r="78" pathLength="31" stroke-dasharray="18 13" stroke-dashoffset="0"/>
+                            <circle class="chart-pending" cx="130" cy="120" r="78" pathLength="31" stroke-dasharray="2 29" stroke-dashoffset="-18"/>
+                            <circle class="chart-completed" cx="130" cy="120" r="78" pathLength="31" stroke-dasharray="5 26" stroke-dashoffset="-20"/>
+                            <circle class="chart-rejected" cx="130" cy="120" r="78" pathLength="31" stroke-dasharray="3 28" stroke-dashoffset="-25"/>
+                            <circle class="chart-neutral" cx="130" cy="120" r="78" pathLength="31" stroke-dasharray="3 28" stroke-dashoffset="-28"/>
                           </g>
-                          <g text-anchor="middle" fill="currentColor" font-weight="600">
-                            <text x="120" y="111" font-size="14">Tổng đề tài</text>
-                            <text class="audience-dashboard__chart-total" x="120" y="146" font-size="32">6</text>
+                          <g text-anchor="middle" fill="currentColor" font-weight="700">
+                            <text x="130" y="112" font-size="14">Tổng đề tài</text>
+                            <text class="audience-dashboard__chart-total" x="130" y="145" font-size="28">31</text>
                           </g>
-                          <g class="audience-dashboard__chart-labels" text-anchor="middle" font-size="13" font-weight="600"><text x="196" y="125">50%</text><text x="53" y="164">33,3%</text><text x="82" y="57">16,7%</text></g>
+                          <g class="audience-dashboard__chart-labels" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700">
+                            <text x="205.5" y="139.6">58,1%</text>
+                            <text x="52.9" y="131.8">16,1%</text>
+                            <text x="68.3" y="72.3">9,7%</text>
+                            <text x="106.6" y="45.6">9,7%</text>
+                          </g>
                         </svg>
-                        <div class="audience-dashboard__legend"><span class="is-approved">Đã duyệt: 3</span><span class="is-pending">Chờ duyệt: 2</span><span class="is-rejected">Đã từ chối: 1</span></div>
+                        <div class="audience-dashboard__legend">
+                          <span class="is-active"><span>Đang thực hiện</span><strong>18</strong></span>
+                          <span class="is-pending"><span>Chờ duyệt</span><strong>2</strong></span>
+                          <span class="is-completed"><span>Hoàn thành</span><strong>5</strong></span>
+                          <span class="is-rejected"><span>Đã từ chối</span><strong>3</strong></span>
+                          <span class="is-neutral"><span>Đã rút</span><strong>3</strong></span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="audience-dashboard__panel" data-spotlight-panel="registration">
+                      <div class="audience-dashboard__panel-title"><span>Lời mời hướng dẫn</span><span class="audience-dashboard__more"><span>Xem tất cả</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div>
+                      <div class="audience-dashboard__row">
+                        <div>
+                          <p class="audience-dashboard__row-title">Mời đồng hướng dẫn đề tài Website quản lý hoạt động học tập</p>
+                          <div class="audience-dashboard__meta">
+                            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span translate="no">ThS. Nguyễn Hoàng An</span></span>
+                            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span translate="no">14:20 · 25/11/2026</span></span>
+                          </div>
+                        </div>
+                        <span class="audience-dashboard__row-action"><span>Xem trao đổi</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+                      </div>
+                      <div class="audience-dashboard__row">
+                        <div>
+                          <p class="audience-dashboard__row-title">Xin hướng dẫn đề tài tìm kiếm tài liệu học tập tiếng Việt</p>
+                          <div class="audience-dashboard__meta">
+                            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span translate="no">TS. Nguyễn Văn Kiệt</span></span>
+                            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span translate="no">09:45 · 25/11/2026</span></span>
+                          </div>
+                        </div>
+                        <span class="audience-dashboard__row-action"><span>Xem trao đổi</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
                       </div>
                     </div>
                     <div class="audience-dashboard__panel" data-spotlight-panel="progress">
-                      <p class="audience-dashboard__panel-title">Tiến độ đề tài đang thực hiện</p>
-                      <div class="audience-dashboard__progress-row"><span>Website quản lý thư viện</span><span class="audience-dashboard__progress"><i class="progress-library"></i></span><span class="audience-dashboard__percent">23%</span></div>
-                      <div class="audience-dashboard__progress-row"><span>Website bán sách trực tuyến</span><span class="audience-dashboard__progress"><i class="progress-bookshop"></i></span><span class="audience-dashboard__percent">40%</span></div>
+                      <div class="audience-dashboard__panel-title"><span>Tiến độ đề tài đang thực hiện</span><span class="audience-dashboard__more"><span>Xem tất cả</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div>
+                      <div class="audience-dashboard__row audience-dashboard__progress-row">
+                        <div>
+                          <p class="audience-dashboard__row-title">Website quản lý thư viện</p>
+                          <div class="audience-dashboard__meta">
+                            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 3h8l10 10-8 8L3 11Z"/><circle cx="7.5" cy="7.5" r="1"/></svg><span translate="no">ISEDAMH-001</span></span>
+                            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M21 21v-3a6 6 0 0 0-3-5"/></svg><span>Nhóm 01</span></span>
+                          </div>
+                        </div>
+                        <div class="audience-dashboard__completion">
+                          <span>53% hoàn thành</span>
+                          <span class="audience-dashboard__progress"><i style="width: 53%"></i></span>
+                        </div>
+                        <span class="audience-dashboard__row-action"><span>Xem đề tài</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+                      </div>
+                      <div class="audience-dashboard__row audience-dashboard__progress-row">
+                        <div>
+                          <p class="audience-dashboard__row-title">Ứng dụng quản lý chi tiêu</p>
+                          <div class="audience-dashboard__meta">
+                            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 3h8l10 10-8 8L3 11Z"/><circle cx="7.5" cy="7.5" r="1"/></svg><span translate="no">ISEDAMH-002</span></span>
+                            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M21 21v-3a6 6 0 0 0-3-5"/></svg><span>Nhóm 02</span></span>
+                          </div>
+                        </div>
+                        <div class="audience-dashboard__completion">
+                          <span>48% hoàn thành</span>
+                          <span class="audience-dashboard__progress"><i style="width: 48%"></i></span>
+                        </div>
+                        <span class="audience-dashboard__row-action"><span>Xem đề tài</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+                      </div>
                     </div>
                   </div>
                 </div>
+                <figcaption class="about-audience__image-caption">Tổng quan sinh viên với dữ liệu minh họa</figcaption>
               </figure>
               <ul class="about-audience__benefits about-audience__benefits--student">
                 <li data-spotlight="registration">
@@ -945,52 +1031,136 @@
           <section id="vai-tro-giang-vien" class="about-audience" aria-labelledby="lecturer-role-title">
             <h3 id="lecturer-role-title">Giảng viên</h3>
             <div class="about-audience__content">
-              <figure class="about-audience__preview about-audience__preview--lecturer">
-                <figcaption class="visually-hidden">Minh họa Tổng quan giảng viên với dữ liệu mẫu: 12 đề tài, 8 đã tạo, 6 đang hướng dẫn, 4 yêu cầu chờ xử lý. Hai đề tài minh họa có tiến độ 60% và 25%.</figcaption>
-                <!-- Minh họa HTML/CSS theo giao diện hiện có, không phải màn hình tương tác hoặc dữ liệu trực tiếp. -->
-                <div class="audience-dashboard audience-dashboard--lecturer" aria-hidden="true">
+              <figure class="about-audience__preview">
+                <div class="audience-dashboard" aria-hidden="true">
                   <div class="audience-dashboard__site-header">
-                    <div class="audience-dashboard__brand">
-                      <img src="../../assets/images/images.jpg" alt="" width="40" height="40">
-                      <span class="audience-dashboard__brand-name">QUẢN LÝ ĐỒ ÁN VÀ<br>KHÓA LUẬN TỐT NGHIỆP</span>
+                    <div class="audience-dashboard__site-inner">
+                      <div class="audience-dashboard__brand">
+                        <img src="../../assets/images/images.jpg" alt="" width="40" height="40">
+                        <span class="audience-dashboard__brand-name"><span>QUẢN LÝ ĐỒ ÁN VÀ</span><br><span>KHÓA LUẬN TỐT NGHIỆP</span></span>
+                      </div>
+                      <div class="audience-dashboard__menu">
+                        <span class="is-current">Tổng quan</span>
+                        <span>Quản lý đề tài</span>
+                        <span>Yêu cầu chờ duyệt</span>
+                        <span><span>Chung</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+                      </div>
+                      <div class="audience-dashboard__toolbar">
+                        <span class="audience-dashboard__tool"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z"/></svg></span>
+                        <span class="audience-dashboard__tool audience-dashboard__language"></span>
+                        <span class="audience-dashboard__tool"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg><span class="audience-dashboard__badge">1</span></span>
+                        <span class="audience-dashboard__account"><span class="audience-dashboard__tool audience-dashboard__avatar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+                      </div>
                     </div>
-                    <div class="audience-dashboard__menu"><span class="is-current">Tổng quan</span><span>Quản lý đề tài</span><span>Yêu cầu chờ duyệt</span><span>Chung<svg class="audience-dashboard__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></div>
-                    <span class="audience-dashboard__account"><span class="audience-dashboard__avatar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg></span><svg class="audience-dashboard__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
                   </div>
                   <div class="audience-dashboard__body">
                     <p class="audience-dashboard__breadcrumb">Giảng viên / Tổng quan</p>
                     <p class="audience-dashboard__heading">Tổng quan</p>
+                    <div class="audience-dashboard__welcome">
+                      <span class="audience-dashboard__initials" translate="no">NA</span>
+                      <div>
+                        <p class="audience-dashboard__greeting">Xin chào,</p>
+                        <p class="audience-dashboard__name" translate="no">ThS. Nguyễn Hoàng An</p>
+                        <div class="audience-dashboard__meta">
+                          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span>Giảng viên</span></span>
+                          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16a3 3 0 0 1 6 0M14 9h5M14 13h5M14 16h3"/></svg><span translate="no">GV001</span></span>
+                          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 8v1M15 8v1M9 12v1M15 12v1"/></svg><span>Khoa Khoa học và Kỹ thuật Thông tin</span></span>
+                          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg><span>Bộ môn Thiết bị Di động và Công nghệ Web</span></span>
+                        </div>
+                      </div>
+                    </div>
                     <div class="audience-dashboard__stats" data-spotlight-panel="stats">
-                      <div><span>Tổng số đề tài</span><strong>12</strong></div>
-                      <div><span>Đề tài đã tạo</span><strong>8</strong></div>
-                      <div><span>Đang hướng dẫn</span><strong>6</strong></div>
-                      <div><span>Yêu cầu chờ xử lý</span><strong>4</strong></div>
+                      <div><span>Tổng số đề tài</span><strong>46</strong></div>
+                      <div><span>Đề tài đã tạo</span><strong>19</strong></div>
+                      <div><span>Đang hướng dẫn</span><strong>22</strong></div>
+                      <div><span>Yêu cầu chờ xử lý</span><strong>10</strong></div>
                     </div>
                     <div class="audience-dashboard__panel" data-spotlight-panel="registration">
                       <p class="audience-dashboard__panel-title">Trạng thái đề tài</p>
                       <div class="audience-dashboard__registration">
-                        <svg class="audience-dashboard__chart" viewBox="0 0 240 240" width="240" height="240" focusable="false">
-                          <g fill="none" stroke-width="44" transform="rotate(-90 120 120)">
-                            <path class="chart-active" d="M 196 120 A 76 76 0 0 1 120 196 A 76 76 0 0 1 44 120 A 76 76 0 0 1 120 44 A 76 76 0 0 1 196 120 Z" pathLength="12" stroke-dasharray="6 6" />
-                            <path class="chart-open" d="M 196 120 A 76 76 0 0 1 120 196 A 76 76 0 0 1 44 120 A 76 76 0 0 1 120 44 A 76 76 0 0 1 196 120 Z" pathLength="12" stroke-dasharray="4 8" stroke-dashoffset="-6" />
-                            <path class="chart-completed" d="M 196 120 A 76 76 0 0 1 120 196 A 76 76 0 0 1 44 120 A 76 76 0 0 1 120 44 A 76 76 0 0 1 196 120 Z" pathLength="12" stroke-dasharray="2 10" stroke-dashoffset="-10" />
+                        <svg class="audience-dashboard__chart" viewBox="0 0 260 240" width="260" height="240" focusable="false">
+                          <g fill="none" stroke-width="48" transform="rotate(-90 130 120)">
+                            <circle class="chart-active" cx="130" cy="120" r="78" pathLength="46" stroke-dasharray="22 24" stroke-dashoffset="0"/>
+                            <circle class="chart-pending" cx="130" cy="120" r="78" pathLength="46" stroke-dasharray="15 31" stroke-dashoffset="-22"/>
+                            <circle class="chart-completed" cx="130" cy="120" r="78" pathLength="46" stroke-dasharray="5 41" stroke-dashoffset="-37"/>
+                            <circle class="chart-neutral" cx="130" cy="120" r="78" pathLength="46" stroke-dasharray="4 42" stroke-dashoffset="-42"/>
                           </g>
-                          <g text-anchor="middle" fill="currentColor" font-weight="600">
-                            <text x="120" y="111" font-size="14">Tổng đề tài</text>
-                            <text class="audience-dashboard__chart-total" x="120" y="146" font-size="32">12</text>
+                          <g text-anchor="middle" fill="currentColor" font-weight="700">
+                            <text x="130" y="112" font-size="14">Tổng đề tài</text>
+                            <text class="audience-dashboard__chart-total" x="130" y="145" font-size="28">46</text>
                           </g>
-                          <g class="audience-dashboard__chart-labels" text-anchor="middle" font-size="13" font-weight="600"><text x="196" y="125">50%</text><text x="53" y="164">33,3%</text><text x="82" y="57">16,7%</text></g>
+                          <g class="audience-dashboard__chart-labels" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700">
+                            <text x="207.8" y="114.7">47,8%</text>
+                            <text x="69.5" y="169.2">32,6%</text>
+                            <text x="69.5" y="70.8">10,9%</text>
+                            <text x="109.0" y="44.9">8,7%</text>
+                          </g>
                         </svg>
-                        <div class="audience-dashboard__legend"><span class="is-active">Đang thực hiện: 6</span><span class="is-open">Đang mở đăng ký: 4</span><span class="is-completed">Hoàn thành: 2</span></div>
+                        <div class="audience-dashboard__legend">
+                          <span class="is-active"><span>Đang thực hiện</span><strong>22</strong></span>
+                          <span class="is-pending"><span>Đang mở đăng ký</span><strong>15</strong></span>
+                          <span class="is-completed"><span>Hoàn thành</span><strong>5</strong></span>
+                          <span class="is-neutral"><span>Đã đóng đăng ký</span><strong>4</strong></span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="audience-dashboard__panel" data-spotlight-panel="registration">
+                      <div class="audience-dashboard__panel-title"><span>Lời mời cần phản hồi</span><span class="audience-dashboard__more"><span>Xem tất cả</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div>
+                      <div class="audience-dashboard__row">
+                        <div>
+                          <p class="audience-dashboard__row-title">Mời đồng hướng dẫn đề tài Website quản lý hoạt động học tập</p>
+                          <div class="audience-dashboard__meta">
+                            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span translate="no">Nguyễn Minh Anh</span></span>
+                            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span translate="no">14:20 · 25/11/2026</span></span>
+                          </div>
+                        </div>
+                        <span class="audience-dashboard__row-action"><span>Phản hồi</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+                      </div>
+                      <div class="audience-dashboard__row">
+                        <div>
+                          <p class="audience-dashboard__row-title">Xin hướng dẫn đề tài tìm kiếm tài liệu học tập tiếng Việt</p>
+                          <div class="audience-dashboard__meta">
+                            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span translate="no">Trần Quốc Bảo</span></span>
+                            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span translate="no">09:45 · 25/11/2026</span></span>
+                          </div>
+                        </div>
+                        <span class="audience-dashboard__row-action"><span>Phản hồi</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
                       </div>
                     </div>
                     <div class="audience-dashboard__panel" data-spotlight-panel="progress">
-                      <p class="audience-dashboard__panel-title">Tiến độ đề tài đang hướng dẫn</p>
-                      <div class="audience-dashboard__progress-row"><span>Website quản lý thư viện</span><span class="audience-dashboard__progress"><i class="progress-library"></i></span><span class="audience-dashboard__percent">60%</span></div>
-                      <div class="audience-dashboard__progress-row"><span>Ứng dụng quản lý chi tiêu</span><span class="audience-dashboard__progress"><i class="progress-expenses"></i></span><span class="audience-dashboard__percent">25%</span></div>
+                      <div class="audience-dashboard__panel-title"><span>Tiến độ đề tài đang hướng dẫn</span><span class="audience-dashboard__more"><span>Xem tất cả</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div>
+                      <div class="audience-dashboard__row audience-dashboard__progress-row">
+                        <div>
+                          <p class="audience-dashboard__row-title">Website quản lý thư viện</p>
+                          <div class="audience-dashboard__meta">
+                            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 3h8l10 10-8 8L3 11Z"/><circle cx="7.5" cy="7.5" r="1"/></svg><span translate="no">ISEDAMH-001</span></span>
+                            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M21 21v-3a6 6 0 0 0-3-5"/></svg><span>Nhóm 01</span></span>
+                          </div>
+                        </div>
+                        <div class="audience-dashboard__completion">
+                          <span>53% hoàn thành</span>
+                          <span class="audience-dashboard__progress"><i style="width: 53%"></i></span>
+                        </div>
+                        <span class="audience-dashboard__row-action"><span>Xem đề tài</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+                      </div>
+                      <div class="audience-dashboard__row audience-dashboard__progress-row">
+                        <div>
+                          <p class="audience-dashboard__row-title">Ứng dụng quản lý chi tiêu</p>
+                          <div class="audience-dashboard__meta">
+                            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 3h8l10 10-8 8L3 11Z"/><circle cx="7.5" cy="7.5" r="1"/></svg><span translate="no">ISEDAMH-002</span></span>
+                            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M21 21v-3a6 6 0 0 0-3-5"/></svg><span>Nhóm 02</span></span>
+                          </div>
+                        </div>
+                        <div class="audience-dashboard__completion">
+                          <span>48% hoàn thành</span>
+                          <span class="audience-dashboard__progress"><i style="width: 48%"></i></span>
+                        </div>
+                        <span class="audience-dashboard__row-action"><span>Xem đề tài</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+                      </div>
                     </div>
                   </div>
                 </div>
+                <figcaption class="about-audience__image-caption">Tổng quan giảng viên với dữ liệu minh họa</figcaption>
               </figure>
               <ul class="about-audience__benefits about-audience__benefits--lecturer">
                 <li data-spotlight="stats">
