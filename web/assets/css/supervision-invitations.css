@@ -55,6 +55,14 @@
   text-align: center;
 }
 
+.student-my-topics-list-page .supervision-tabs__count {
+  display: grid;
+  place-items: center;
+  min-block-size: 1.5rem;
+  background: #1d4ed8;
+  color: var(--white);
+}
+
 .supervision-section > .supervision__body,
 .supervision-section > noscript p {
   padding: clamp(var(--space-4), 2vw, var(--space-6));
