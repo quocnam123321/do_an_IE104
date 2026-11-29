@@ -125,11 +125,9 @@
 [data-image-spotlight="accounts"] { inset: 2.37% 61.10% 93.76% 32.60%; }
 [data-image-spotlight="rounds"] { inset: 79.28% 7.78% 1.39%; }
 [data-image-spotlight="topics"] { inset: 50.60% 7.78% 22.87%; }
-[data-image-spotlight="notices"] { inset: 2.37% 31.48% 93.76% 61.68%; }
-[data-image-spotlight="contacts"] { inset: 2.37% 22.22% 93.76% 69.07%; }
+[data-image-spotlight="communications"] { inset: 2.37% 22.22% 93.76% 61.68%; }
 :root:lang(en) [data-image-spotlight="accounts"] { inset-inline: 28.57% 65.20%; }
-:root:lang(en) [data-image-spotlight="notices"] { inset-inline: 60.20% 30.42%; }
-:root:lang(en) [data-image-spotlight="contacts"] { inset-inline: 70.14% 19.84%; }
+:root:lang(en) [data-image-spotlight="communications"] { inset-inline: 60.20% 19.84%; }
 
 .about-audiences .about-audience__preview > .about-audience__image-caption {
   padding: var(--space-2) var(--space-3);
@@ -341,8 +339,7 @@
   [data-active-spotlight="accounts"] [data-image-spotlight="accounts"],
   [data-active-spotlight="rounds"] [data-image-spotlight="rounds"],
   [data-active-spotlight="topics"] [data-image-spotlight="topics"],
-  [data-active-spotlight="notices"] [data-image-spotlight="notices"],
-  [data-active-spotlight="contacts"] [data-image-spotlight="contacts"] {
+  [data-active-spotlight="communications"] [data-image-spotlight="communications"] {
     opacity: 1;
   }
 
