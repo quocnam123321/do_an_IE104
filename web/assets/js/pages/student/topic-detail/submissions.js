@@ -328,21 +328,7 @@
       download.title = 'Chưa có nội dung tệp của lần nộp này.';
     }
     actions.append(download);
-    const notes = record.notes ?? record.studentNote;
-    if (record.feedback) {
-      actions.append(viewFeedbackTrigger(record));
-    } else if (notes) {
-      const action = element('button', 'Xem ghi chú', 'submission-board-card__feedback');
-      action.type = 'button';
-      action.setAttribute('aria-haspopup', 'dialog');
-      action.setAttribute('aria-label', 'Xem ghi chú: ' + title);
-      action.addEventListener('click', () => app.ui.workflowDetails({
-        title: 'Xem ghi chú',
-        fields: [['Tên bài nộp', title], ['Tệp đã nộp', names.join('\n'), names.length > 1], ['Ghi chú cho giảng viên', notes, true]],
-        returnTo: () => [...host.querySelectorAll('[data-record-id]')].find(node => node.dataset.recordId === card.dataset.recordId)?.querySelector('.submission-board-card__feedback'),
-      }));
-      actions.append(action);
-    }
+    if (record.feedback) actions.append(viewFeedbackTrigger(record));
     body.append(details, actions);
     card.append(header, body, error);
     return card;
@@ -377,18 +363,13 @@
     const details = feedbackDialog.querySelector('.student-feedback-dialog__details');
     const history = record.feedbackHistory?.slice().reverse().map(entry =>
       [entry.at && time(entry.at).textContent, entry.content].filter(Boolean).join(' · ')).join('\n\n');
-    const rows = [
-      ['Phản hồi trước', history],
-      ['Ghi chú cho giảng viên', record.notes ?? record.studentNote],
-    ];
     details.replaceChildren();
-    for (const [label, value] of rows) {
-      if (!value) continue;
+    if (history) {
       const row = element('div');
-      row.append(element('dt', label), element('dd', value));
+      row.append(element('dt', 'Phản hồi trước'), element('dd', history));
       details.append(row);
     }
-    details.hidden = !details.childElementCount;
+    details.hidden = !history;
     feedbackTrigger = trigger;
     feedbackDialog.showModal();
   }
@@ -563,7 +544,7 @@
       const deadline = deadlines.get(item.requirementId);
       const originalRequirement = sharedRequirements.get(item.requirementId);
       const originalDeadline = originalRequirement && Date.parse(originalRequirement.deadline);
-      const row = sample && seed?.title === item.title && seed.feedback === item.feedback && !item.notes &&
+      const row = sample && seed?.title === item.title && seed.feedback === item.feedback &&
         deadline === originalDeadline
         ? sharedSubmissionRows.get(item.id) : null;
       (item.feedback ? reviewed : waiting).push(row ?? newRow(submissionFileCard(item, deadline, sample)));

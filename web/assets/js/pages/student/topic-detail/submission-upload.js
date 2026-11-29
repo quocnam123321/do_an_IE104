@@ -22,7 +22,6 @@
     const close = dialog.querySelector('.submission-dialog__close');
     const error = form.querySelector('.submission-upload__error');
     const scope = form.querySelector('.submission-upload__scope');
-    const notes = form.elements['ghi-chu'];
     const isFile = location.protocol === 'file:';
     const scopeText = isFile ? 'Mở website qua localhost để lưu bài nộp.' : scope.textContent;
     const projectId = () => document.body.dataset.projectId;
@@ -50,7 +49,6 @@
       picker.disabled = saving || Boolean(loading) || loadFailed;
       submit.disabled = !files.length || isFile || picker.disabled;
       submit.textContent = saving ? 'Đang lưu…' : editing ? 'Lưu thay đổi' : 'Xác nhận nộp bài';
-      notes.readOnly = saving;
       for (const remove of list.querySelectorAll('button')) remove.disabled = saving;
     }
 
@@ -116,7 +114,9 @@
       updateControls();
       let record;
       try {
-        record = await service.saveUpload(document.body.dataset.projectId, requirement, [...files], notes.value, savedAt);
+        const previous = requirement.latestSubmission;
+        const previousNote = previous?.notes ?? previous?.studentNote ?? '';
+        record = await service.saveUpload(projectId(), requirement, [...files], previousNote, savedAt);
       } catch (failure) {
         showError(failure.message);
       } finally {
@@ -141,8 +141,6 @@
       const previous = item.latestSubmission;
       const fromServer = previous?.isDatabaseSubmission && previous.files.length;
       files = fromServer ? [] : [...(previous?.files || [])];
-      if (service.usesDatabase(projectId())) notes.maxLength = 2000;
-      notes.value = previous?.notes ?? '';
       loadFailed = false;
       showError();
       loading = !isFile && !files.length && (fromServer || sampleFiles.length) ? new AbortController() : null;
