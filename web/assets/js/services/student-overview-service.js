@@ -2,6 +2,8 @@
   const app = globalThis.IE104 = globalThis.IE104 || {};
   app.services = app.services || {};
 
+  const hiddenDemoCodes = new Set(['ISEKTLN-001', 'ISEKTLN-002']);
+
   const statuses = Object.freeze({
     'dang-thuc-hien': 'Đang thực hiện',
     'cho-duyet': 'Chờ duyệt',
@@ -21,7 +23,10 @@
       if (Object.hasOwn(counts, topic.status)) counts[topic.status] += 1;
     }
 
-    const active = result.items.filter(topic => topic.status === 'dang-thuc-hien').slice(0, 5).map(topic => {
+    const active = result.items.filter(topic =>
+      topic.status === 'dang-thuc-hien' &&
+      !(topic.isSharedDemo && hiddenDemoCodes.has(topic.topicCode))
+    ).slice(0, 5).map(topic => {
       let progress = null;
       try {
         const projectId = new URL(topic.detailUrl || '', location.href).searchParams.get('project') || topic.id;

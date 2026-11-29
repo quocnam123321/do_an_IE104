@@ -43,6 +43,7 @@ Object.assign(globalThis.ie104English ??= {}, {
   "Bài nộp của nhóm": "Team submissions",
   "Bạn chưa có đề tài": "You have no topics yet",
   "Bạn chưa có đề tài đang thực hiện.": "You have no active topics.",
+  "Chưa có đề tài để hiển thị tiến độ.": "No projects to show in the progress list.",
   "Bạn có chắc muốn xóa công việc này?": "Are you sure you want to delete this task?",
   "Bạn có muốn hủy lời mời dành cho": "Do you want to cancel the invitation for",
   "Bạn có muốn rút đề xuất đề tài": "Do you want to withdraw the topic proposal",

@@ -177,8 +177,9 @@
       document.querySelectorAll('[data-overview-count]').forEach(node => { node.textContent = values[node.dataset.overviewCount]; });
       emptyChart.textContent = 'Chưa có đề tài để thống kê.';
       drawChart(state.total, state.counts);
+      const emptyProgress = values.active ? 'Chưa có đề tài để hiển thị tiến độ.' : 'Bạn chưa có đề tài đang thực hiện.';
       progressList.replaceChildren(...(state.active.length ? state.active.map(progressCard)
-        : [element('p', '', 'Bạn chưa có đề tài đang thực hiện.')]));
+        : [element('p', '', emptyProgress)]));
       requestList.replaceChildren(...(state.pending.length ? state.pending.map(requestCard)
         : [element('p', '', 'Không có yêu cầu chờ duyệt.')]));
       document.body.dataset.overviewReady = 'true';
