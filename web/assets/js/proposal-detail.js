@@ -83,19 +83,13 @@
     studentNameLabel.classList.toggle('visually-hidden', !registration);
     pageHeading.querySelector('h1').textContent = registration ? 'Chi tiết đăng ký đề tài' : 'Chi tiết đề xuất đề tài';
     text('#proposal-student-title', registration ? 'Nhóm trưởng gửi đăng ký' : 'Sinh viên gửi đề xuất');
-    actions.querySelector('.request-action--approve span').textContent = registration ? 'Duyệt đăng ký' : 'Duyệt đề xuất';
+    const requestType = registration ? 'đăng ký' : 'đề xuất';
+    actions.querySelector('.request-action--approve span').textContent = `Duyệt ${requestType}`;
     for (const [index, action] of ['Duyệt', 'Từ chối'].entries()) {
-      dialogs[index].querySelector('h2').textContent = `${action} ${registration ? 'đăng ký' : 'đề xuất'}`;
-      dialogs[index].querySelector('.topic-dialog__close').setAttribute('aria-label', `Đóng hộp thoại ${action.toLocaleLowerCase('vi')} ${registration ? 'đăng ký' : 'đề xuất'}`);
-      const rejectQuestion = dialogs[index].querySelector('[data-reject-question]');
-      if (rejectQuestion) {
-        rejectQuestion.textContent = registration ? 'Bạn muốn từ chối đăng ký' : 'Bạn muốn từ chối đề xuất';
-      } else {
-        dialogs[index].querySelector('.topic-dialog__desc').textContent = registration
-          ? 'Bạn có chắc muốn duyệt đăng ký này?' : 'Bạn có chắc muốn duyệt đề xuất này?';
-        const label = dialogs[index].querySelector('.topic-dialog__info-row span').firstChild;
-        label.textContent = registration ? 'Đăng ký: ' : 'Đề xuất: ';
-      }
+      const decisionLabel = `${action.toLocaleLowerCase('vi')} ${requestType}`;
+      dialogs[index].querySelector('h2').textContent = `${action} ${requestType}`;
+      dialogs[index].querySelector('.topic-dialog__close').setAttribute('aria-label', `Đóng hộp thoại ${decisionLabel}`);
+      dialogs[index].querySelector('[data-decision-question]').textContent = `Bạn muốn ${decisionLabel}`;
     }
     let group = content.querySelector('[data-registration-group]');
     if (!group) {

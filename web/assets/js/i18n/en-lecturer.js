@@ -239,6 +239,8 @@ Object.assign(globalThis.ie104English ??= {}, {
   "Đã từ chối yêu cầu": "Request rejected",
   "Xong": "Done",
   "Bạn có chắc muốn duyệt đề xuất này?": "Are you sure you want to approve this proposal?",
+  "Bạn muốn duyệt đề xuất": "Do you want to approve the proposal",
+  "Bạn muốn duyệt đăng ký": "Do you want to approve the registration for",
   "Sau khi duyệt, đề tài sẽ chuyển sang trạng thái": "After approval, the topic status changes to",
   "Đang thực hiện trong bản demo.": "In Progress in the demo.",
   "Xác nhận duyệt": "Confirm Approval",

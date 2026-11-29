@@ -57,13 +57,3 @@
   background: var(--color-danger-bg);
   color: var(--color-danger-fg);
 }
-
-@media (max-width: 47.99875rem) {
-  .teacher-request-detail-page .request-proposal-dialog:not(.topic-dialog--confirmation) .topic-dialog__header {
-    padding-inline: var(--space-4);
-  }
-
-  .teacher-request-detail-page .request-proposal-dialog:not(.topic-dialog--confirmation) .topic-dialog__form {
-    padding: var(--space-4);
-  }
-}

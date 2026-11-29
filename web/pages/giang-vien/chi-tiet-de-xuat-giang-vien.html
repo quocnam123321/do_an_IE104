@@ -8,7 +8,7 @@
    Chi tiết đề xuất đề tài | Quản lý đồ án
   </title>
   <script src="../../assets/js/shared/theme.js?v=20261123-language"></script>
-  <script defer src="../../assets/js/i18n/en-lecturer.js?v=20261125-reject-success-compact"></script>
+  <script defer src="../../assets/js/i18n/en-lecturer.js?v=20261129-approval-confirmation"></script>
   <script defer src="../../assets/js/i18n/en-shared.js?v=20261129-feedback"></script>
   <script defer src="../../assets/js/shared/language.js"></script>
     <script defer src="../../assets/js/pages/admin/sample-data.js"></script>
@@ -22,7 +22,7 @@
   <link href="../../assets/css/teacher-layout.css?v=20261129-lecturer-mobile-header" rel="stylesheet">
   <link href="../../assets/css/teacher-dialogs.css?v=20261125-confirmation-dialog" rel="stylesheet">
   <link href="../../assets/css/proposal-request-detail.css" rel="stylesheet">
-  <link href="../../assets/css/teacher-request-detail.css?v=20261125-reject-dialog" rel="stylesheet">
+  <link href="../../assets/css/teacher-request-detail.css?v=20261129-approval-confirmation" rel="stylesheet">
    <script src="../../assets/js/nav-indicator.js?v=20261129-lecturer-mobile-header" defer=""></script>
    <script src="../../assets/js/dialog-commands.js" defer=""></script>
 
@@ -48,7 +48,7 @@
     <script src="../../assets/js/shared/proposal-cover.js" defer></script>
     <script src="../../assets/js/shared/download-file.js" defer></script>
     <script src="../../assets/js/shared/proposal-detail-fields.js?v=20261125-closed-samples" defer></script>
-    <script src="../../assets/js/proposal-detail.js?v=20261129-feedback" defer></script>
+    <script src="../../assets/js/proposal-detail.js?v=20261129-approval-confirmation" defer></script>
     <link rel="stylesheet" href="../../assets/css/project-footer.css" />
   <script src="../../assets/js/shared/logout.js?v=20261125-direct-logout" defer></script>
 
@@ -382,7 +382,7 @@
     </button>
    </header>
    <form class="topic-dialog__form" id="reject-proposal-form" method="dialog">
-    <p class="topic-dialog__desc" id="reject-proposal-question"><span data-reject-question>Bạn muốn từ chối đề xuất</span> <strong translate="no">Website quản lý thư viện</strong>?</p>
+    <p class="topic-dialog__desc" id="reject-proposal-question"><span data-decision-question>Bạn muốn từ chối đề xuất</span> <strong translate="no">Website quản lý thư viện</strong>?</p>
     <p class="topic-dialog__field">
      <label for="rejection-reason">
       Lý do từ chối <span class="rejection-reason-required" aria-hidden="true">*</span>
@@ -400,12 +400,12 @@
     </div>
    </form>
   </dialog>
-  <dialog aria-describedby="approve-proposal-description" aria-labelledby="approve-proposal-title" class="topic-dialog request-proposal-dialog" id="approve-proposal-dialog">
+  <dialog aria-describedby="approve-proposal-question" aria-labelledby="approve-proposal-title" class="topic-dialog request-proposal-dialog topic-dialog--confirmation" id="approve-proposal-dialog">
    <header class="topic-dialog__header">
     <h2 id="approve-proposal-title">
      Duyệt đề xuất
     </h2>
-    <button aria-label="Đóng hộp thoại duyệt đề xuất" class="topic-dialog__close" command="close" commandfor="approve-proposal-dialog" type="button">
+    <button aria-label="Đóng hộp thoại duyệt đề xuất" autofocus class="topic-dialog__close" command="close" commandfor="approve-proposal-dialog" type="button">
      <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24">
       <path d="m6 6 12 12M18 6 6 18">
       </path>
@@ -413,30 +413,9 @@
     </button>
    </header>
    <form class="topic-dialog__form" id="approve-proposal-form" method="dialog">
-    <p class="topic-dialog__desc">
-     Bạn có chắc muốn duyệt đề xuất này?
-    </p>
-    <div class="topic-dialog__submission-info">
-     <p class="topic-dialog__info-row">
-      <span>
-       Đề xuất:
-       <strong>
-        Website quản lý thư viện
-       </strong>
-      </span>
-     </p>
-    </div>
-    <p class="topic-dialog__desc" id="approve-proposal-description">
-     Sau khi duyệt, đề tài sẽ chuyển sang trạng thái
-     <strong>
-      Đang thực hiện.
-     </strong>
-    </p>
+    <p class="topic-dialog__desc" id="approve-proposal-question"><span data-decision-question>Bạn muốn duyệt đề xuất</span> <strong translate="no">Website quản lý thư viện</strong>?</p>
     <p class="proposal-form-error" data-decision-error="" role="alert" hidden=""></p>
     <div class="topic-dialog__actions">
-     <button autofocus="" class="topic-dialog__btn topic-dialog__btn--secondary" command="close" commandfor="approve-proposal-dialog" type="button">
-      Hủy
-     </button>
      <button class="topic-dialog__btn topic-dialog__btn--primary" disabled="" type="submit">
       Xác nhận duyệt
      </button>
