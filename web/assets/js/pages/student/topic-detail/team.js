@@ -14,9 +14,6 @@
   }
   const preview = location.protocol === 'file:';
   const memberDialog = document.getElementById('add-team-member-dialog');
-  const removeMemberDialog = document.getElementById('remove-team-member-dialog');
-  const removeMemberError = removeMemberDialog.querySelector('[data-remove-member-error]');
-  removeMemberDialog.querySelector('[data-close-remove-member]').addEventListener('click', () => removeMemberDialog.close());
   const inviteDialog = document.getElementById('invite-supervisor-dialog');
   const inviteSuccess = document.getElementById('invite-supervisor-success');
   const memberForm = document.getElementById('add-team-member-form');
@@ -44,8 +41,6 @@
   const teamTitle = document.getElementById('team-title');
   let state = null;
   let memberRevision = 0;
-  let editingMemberKey = '';
-  let pendingRemoveMember;
   let inviteRevision = 0;
   let selectedLecturer = '';
   let inviteOptions = [];
@@ -73,7 +68,7 @@
       const full = state.members.length >= state.maxMembers;
       addButton.disabled = !permission.allowed || full;
       inviteButton.disabled = !permission.allowed;
-      memberForm.querySelector('button[type="submit"]').disabled = !permission.allowed || (full && !editingMemberKey);
+      memberForm.querySelector('button[type="submit"]').disabled = !permission.allowed || full;
       inviteSubmit.disabled = !permission.allowed || !selectedLecturer || saving;
       capacityLimit.textContent = `tối đa ${state.maxMembers} thành viên`;
       fullMessage.hidden = !full;
@@ -85,29 +80,6 @@
         item.querySelector('.team-member__id').textContent = (participants.isGroup ? member.code : participants.code || member.code) || 'Chưa có thông tin';
         const role = item.querySelector('.team-member__role');
         role.textContent = member.role === 'nhom-truong' ? 'Nhóm trưởng' : 'Thành viên';
-        if (permission.allowed && state.databaseTeam && member.role === 'thanh-vien') {
-          const actions = document.createElement('div');
-          actions.className = 'team-member__actions';
-          for (const [label, action] of [
-            ['Sửa', () => openMemberEditor(member)],
-            ['Xóa', () => {
-              pendingRemoveMember = { key: member.assignmentKey, revision: state.revision };
-              removeMemberDialog.querySelector('[data-remove-member-name]').textContent = member.name;
-              removeMemberError.hidden = true;
-              removeMemberDialog.showModal();
-            }],
-          ]) {
-            const control = document.createElement('button');
-            control.type = 'button';
-            control.className = 'project-team__add';
-            control.textContent = label;
-            control.setAttribute('aria-label', label + ' thành viên ' + member.name);
-            control.setAttribute('aria-haspopup', 'dialog');
-            control.addEventListener('click', action);
-            actions.append(control);
-          }
-          item.querySelector('.team-member__body').append(actions);
-        }
         return item;
       }));
       renderInvitations(state.invitations, permission.allowed);
@@ -267,22 +239,16 @@
   });
   memberForm.noValidate = true;
   memberDialog.querySelector('.team-member-dialog__close').addEventListener('click', () => memberDialog.close());
-  function openMemberEditor(member) {
-    if (!state || !service.getPermission(state).allowed || (!member && state.members.length >= state.maxMembers)) return;
+  function openAddMemberDialog() {
+    if (!state || !service.getPermission(state).allowed || state.members.length >= state.maxMembers) return;
     memberRevision = state.revision;
-    editingMemberKey = member?.assignmentKey || '';
     memberForm.reset();
-    memberDialog.querySelector('h2').textContent = member ? 'Sửa thành viên' : 'Thêm thành viên';
-    const save = memberForm.querySelector('button[type="submit"]');
-    save.textContent = member ? 'Lưu thay đổi' : 'Thêm thành viên';
-    save.disabled = false;
-    document.getElementById('new-team-member-name').value = member?.name ?? '';
-    document.getElementById('new-team-member-code').value = member?.code ?? '';
+    memberForm.querySelector('button[type="submit"]').disabled = false;
     memberError.hidden = true;
     memberForm.querySelectorAll('[aria-invalid]').forEach(field => field.removeAttribute('aria-invalid'));
     memberDialog.showModal();
   }
-  addButton.addEventListener('click', () => { if (refresh()) openMemberEditor(); });
+  addButton.addEventListener('click', () => { if (refresh()) openAddMemberDialog(); });
   inviteButton.addEventListener('click', async () => {
     if (!refresh() || !service.getPermission(state).allowed) return;
     const load = ++inviteLoad;
@@ -327,7 +293,7 @@
     Object.values(fields).forEach(field => field.removeAttribute('aria-invalid'));
     memberError.hidden = true;
     const input = { name: fields.name.value, code: fields.code.value, role: 'thanh-vien' };
-    const checked = service.validateMember(input, state, editingMemberKey);
+    const checked = service.validateMember(input, state);
     if (checked.errors.length) {
       showError(memberError, new Error(checked.errors.map(error => error.message).join(' ')));
       checked.errors.forEach(error => fields[error.field]?.setAttribute('aria-invalid', 'true'));
@@ -336,30 +302,12 @@
     }
     saving = true;
     try {
-      if (editingMemberKey) await service.updateMember(projectId, editingMemberKey, checked.value, memberRevision);
-      else await service.addMember(projectId, checked.value, memberRevision);
+      await service.addMember(projectId, checked.value, memberRevision);
       memberDialog.close();
       refresh();
       const returnTo = addButton.disabled ? teamTitle : addButton;
-      if (editingMemberKey) {
-        const title = 'Đã cập nhật thành viên';
-        app.ui.studentSuccess(title, 'Danh sách thành viên đã được cập nhật.', { returnTo });
-      } else {
-        returnTo.focus({ preventScroll: true });
-      }
+      returnTo.focus({ preventScroll: true });
     } catch (failure) { showError(memberError, failure); }
-    finally { saving = false; }
-  });
-  removeMemberDialog.querySelector('[data-confirm-remove-member]').addEventListener('click', async () => {
-    if (saving || !pendingRemoveMember) return;
-    saving = true;
-    removeMemberError.hidden = true;
-    try {
-      await service.removeMember(projectId, pendingRemoveMember.key, pendingRemoveMember.revision);
-      removeMemberDialog.close();
-      refresh();
-      app.ui.studentSuccess('Đã xóa thành viên', 'Danh sách thành viên đã được cập nhật.', { returnTo: teamTitle });
-    } catch (failure) { showError(removeMemberError, failure); }
     finally { saving = false; }
   });
   inviteForm.addEventListener('submit', async event => {

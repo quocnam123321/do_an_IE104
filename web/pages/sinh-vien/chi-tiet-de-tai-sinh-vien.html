@@ -51,7 +51,7 @@
 
 
 <link rel="stylesheet" href="../../assets/css/supervisor-dialog.css">
-<link rel="stylesheet" href="../../assets/css/project-team.css?v=20261128-team-action-layout">
+<link rel="stylesheet" href="../../assets/css/project-team.css?v=20261129-add-member-only">
 
 
 
@@ -101,7 +101,7 @@
 <script src="../../assets/js/services/lecturer-topic-service.js?v=20261125-topic-participants" defer></script>
 <script src="../../assets/js/pages/student/topic-detail/workspace.js?v=20261129-feedback" defer></script>
 <script src="../../assets/js/shared/detail-tabs.js" defer></script>
-<script src="../../assets/js/pages/student/topic-detail/team.js?v=20261129-feedback" defer></script>
+<script src="../../assets/js/pages/student/topic-detail/team.js?v=20261129-add-member-only" defer></script>
 <script src="../../assets/js/shared/task-comments.js?v=20261128-student-dialogs-r2" defer></script>
 <link rel="stylesheet" href="../../assets/css/proposal-pickers.css?v=20261128-label-alignment">
 <script src="../../assets/js/pages/student/proposal-pickers.js?v=20261126-picker-parity" defer></script>
@@ -965,16 +965,6 @@
           <button type="submit" disabled>Thêm thành viên</button>
         </footer>
       </form>
-    </dialog>
-    <dialog id="remove-team-member-dialog" class="confirmation-dialog student-destructive-confirm"
-      aria-labelledby="remove-team-member-title" aria-describedby="remove-team-member-message">
-      <h2 id="remove-team-member-title">Xóa thành viên?</h2>
-      <p id="remove-team-member-message"><strong data-remove-member-name></strong> sẽ được xóa khỏi nhóm và danh sách người được giao công việc.</p>
-      <p data-remove-member-error class="team-error" role="alert" tabindex="-1" hidden></p>
-      <footer class="team-member-dialog__actions">
-        <button type="button" data-close-remove-member autofocus>Quay lại</button>
-        <button type="button" class="student-destructive-confirm__submit" data-confirm-remove-member>Xóa thành viên</button>
-      </footer>
     </dialog>
 
 
