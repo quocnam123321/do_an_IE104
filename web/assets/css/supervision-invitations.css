@@ -44,23 +44,17 @@
 .supervision-tabs .detail-tabs-indicator { display: none; }
 
 .supervision-tabs__count {
-  flex: none;
-  min-inline-size: 1.5rem;
-  padding-inline: var(--space-1);
-  border-radius: var(--radius-small);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font-size: var(--font-size-secondary);
-  line-height: 1.5;
-  text-align: center;
-}
-
-.student-my-topics-list-page .supervision-tabs__count {
   display: grid;
   place-items: center;
+  flex: none;
+  min-inline-size: 1.5rem;
   min-block-size: 1.5rem;
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-small);
   background: #1d4ed8;
   color: var(--white);
+  font-size: var(--font-size-secondary);
+  line-height: 1.5;
 }
 
 .supervision-section > .supervision__body,
@@ -191,7 +185,18 @@
 .supervision__selector { max-width: 26rem; }
 .supervision__list,
 .supervision__messages { list-style: none; padding: 0; margin: 0; }
-.supervision__list { display: grid; gap: var(--space-2); margin-block-start: var(--space-3); }
+.supervision__list {
+  display: grid;
+  grid-auto-rows: max-content;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+  max-block-size: var(--supervision-list-height, none);
+  overflow-y: auto;
+}
+
+.supervision .supervision__list-button:focus-visible {
+  outline-offset: -3px;
+}
 
 .main-content .supervision .supervision__list-button {
   display: grid;
@@ -235,6 +240,9 @@
 .supervision__message p,
 .supervision__decision-note { margin-block-start: var(--space-2); white-space: pre-wrap; }
 .supervision__feedback:not(:empty) { margin-block-start: var(--space-3); }
+.supervision__body > .supervision__topline[hidden] + .supervision__error:empty + .supervision__selector {
+  margin-block-start: 0;
+}
 
 .supervision__decision-form .supervision__actions { justify-content: flex-end; }
 

@@ -48,7 +48,7 @@
           </g>
         </svg>
         <dl class="topic-status__legend">
-          ${slices.map(({ status, count }) => `<div><dt>${status === "registered" ? "Đã có nhóm đăng ký" : labels[status]}</dt><dd>${count}</dd></div>`).join("")}
+          ${slices.map(({ status, count }) => `<div><dt>${labels[status]}</dt><dd>${count}</dd></div>`).join("")}
         </dl>
       </div>
     </section>`;

@@ -35,10 +35,8 @@ async function readCatalogReferences() {
   };
 }
 
-function topicStatus(stored, registered, starts, ends, now) {
-  if (registered) return "registered";
-  if (stored !== "open" || ends <= now) return "closed";
-  return starts > now ? "upcoming" : "open";
+function topicStatus(stored, starts, ends, now) {
+  return stored === "open" && !(starts > now || ends <= now) ? "open" : "closed";
 }
 
 export async function readAdminCatalog() {
@@ -71,8 +69,8 @@ export async function readAdminCatalog() {
     return {
       id: row.code, name: row.title, lecturer: row.content.supervisor?.name ?? row.lecturer ?? unknown,
       type: row.content.topicType, term: academicTermId(row.content.academicYear, row.content.semester),
-      roundId: row.registration_round_id, manuallyClosed: row.status !== "open" || row.registered,
-      status: topicStatus(row.status, row.registered, starts, ends, now),
+      roundId: row.registration_round_id, manuallyClosed: row.status !== "open",
+      status: topicStatus(row.status, starts, ends, now),
       course: row.content.courseLabel, dates: milestones(row.content),
     };
   });
@@ -84,7 +82,7 @@ export async function readAdminCatalog() {
       topicRows.push({
         id: code, name: topic.title, lecturer: topic.supervisor?.name ?? unknown,
         type: topic.topicType, term: academicTermId(topic.academicYear, topic.semester),
-        status: topicStatus(topic.status, false, Date.parse(topic.registration?.opensAt),
+        status: topicStatus(topic.status, Date.parse(topic.registration?.opensAt),
           Date.parse(topic.registration?.deadline), now),
         course: topic.courseLabel, dates: milestones(topic),
       });
@@ -100,14 +98,14 @@ export async function readAdminCatalog() {
       ...info, groupName, title: name, source: row.topic_code ? "approved-proposal" : info.source,
     }, row.members);
     return {
-      id: row.topic_code ?? row.registered_topic_code ?? row.demo_catalog_id ?? row.id,
+      id: row.topic_code ?? row.demo_catalog_id ?? row.id,
       code: sample?.displayId ?? row.topic_code ?? row.registered_topic_code,
       name,
       type: types[info.topicType] ?? info.topicType ?? types[row.type],
       lecturer: info.supervisor?.name ?? info.supervisorProfile?.name ?? info.lecturer ?? row.lecturer ?? unknown,
       course: info.courseLabel ?? proposalConfiguration.catalog.types[row.type]?.courses[row.course_id] ?? row.course_id,
       term: academicTermId(row.academic_year ?? info.academicYear, row.semester ?? info.semester),
-      roundId: row.proposal_round_id ?? row.registration_round_id,
+      roundId: row.proposal_round_id,
       status: row.status === "hoan-thanh" ? "completed" : "active",
       memberDetails: row.members, groupName, group: participants.isGroup ? participants.label : null,
       dates: milestones(info), completedOn: info.completedOn ?? info.completedAt,

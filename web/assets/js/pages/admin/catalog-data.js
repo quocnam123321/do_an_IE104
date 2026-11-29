@@ -1,5 +1,5 @@
 (() => {
-  const topicStatuses = ["active", "open", "completed", "upcoming", "closed", "registered"];
+  const topicStatuses = ["active", "open", "completed", "closed"];
   const unavailableMessage = "Chưa tải được dữ liệu đồng bộ. Hãy tải lại trang trên website.";
   const withTimezone = (value) =>
     /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value) ? value + "+07:00" : value;

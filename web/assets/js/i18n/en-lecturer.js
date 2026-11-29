@@ -299,7 +299,6 @@ Object.assign(globalThis.ie104English ??= {}, {
   "Trạng thái": "Status",
   "Đang mở đăng ký": "Open for Registration",
   "Đã đóng đăng ký": "Registration Closed",
-  "Đã có nhóm đăng ký": "Team Registered",
   "Đồ án tốt nghiệp": "Graduation Project",
   "Khóa luận": "Thesis",
   "Học kỳ và năm học": "Semester and Academic Year",

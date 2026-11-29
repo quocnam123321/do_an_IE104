@@ -35,7 +35,7 @@ const group = {
   ],
 };
 
-test('ISEDAMH-017 updates the created-topic badge from current and legacy registrations', async () => {
+test('ISEDAMH-017 keeps its open badge with current and legacy registrations', async () => {
   const saved = new Map();
   const { services, storage } = setup(saved, true);
   const topics = services.lecturerTopics;
@@ -55,10 +55,10 @@ test('ISEDAMH-017 updates the created-topic badge from current and legacy regist
 
   const record = await services.registrations.submit('GV:GV001:DA002', group, 1);
   const badge = () => setup(saved, true).services.lecturerTopics.list('created').find(topic => topic.id === 'DA002')?.statusLabel;
-  assert.equal(badge(), 'Đã có nhóm đăng ký');
+  assert.equal(badge(), 'Đang mở đăng ký');
   for (const id of ['DA002', 'ISEDAMH-017']) {
     storage.writeRegistrations([{ ...record, topic: { id, title: original.title } }]);
-    assert.equal(badge(), 'Đã có nhóm đăng ký');
+    assert.equal(badge(), 'Đang mở đăng ký');
   }
   storage.writeRegistrations([{ ...record, lecturerId: 'GV002', topic: { id: 'DA002', title: original.title } }]);
   assert.equal(badge(), 'Đang mở đăng ký');
@@ -84,9 +84,9 @@ test('đăng ký thành công mở đề tài đang thực hiện và không t�
   assert.equal(listed[0].detailUrl, fresh.registrations.projectUrl(record));
   assert.equal(listed[0].requestDetailUrl, undefined);
   assert.equal(fresh.registrations.listForLecturer().length, 0);
-  assert.equal(fresh.topics.listOpenTopics().items.some(topic => topic.id === 'DT001'), false);
+  assert.equal(fresh.topics.listOpenTopics().items.some(topic => topic.id === 'DT001'), true);
   await assert.rejects(fresh.registrations.decide(record.id, 'approved', '', 0), /đã được xử lý/);
-  await assert.rejects(fresh.registrations.submit('DT001', group), /đã có đăng ký/);
+  await assert.rejects(fresh.registrations.submit('DT001', group), /đã đăng ký đề tài này/);
 });
 
 test('đăng ký chờ duyệt đã lưu vẫn đọc và xử lý được cạnh hồ sơ đăng ký trực tiếp', async () => {
@@ -152,24 +152,27 @@ test('đề tài giảng viên đã mở nhận một sinh viên và giữ số 
   assert.equal(record.status, 'da-dang-ky');
   assert.equal(record.groupName, '');
   assert.equal(record.topic.registrationRules.maxMembers, 2);
-  assert.equal(services.lecturerTopics.list('created')[0]?.status, 'registered');
+  assert.equal(services.lecturerTopics.list('created')[0]?.status, 'open');
   const refreshed = setup(saved).services.lecturerTopics.list('created')[0];
-  assert.equal(refreshed?.status, 'registered');
-  assert.equal(refreshed?.statusLabel, 'Đã có nhóm đăng ký');
+  assert.equal(refreshed?.status, 'open');
+  assert.equal(refreshed?.statusLabel, 'Đang mở đăng ký');
   assert.equal(services.approvedProjects.list('lecturer')[0]?.requestId, record.id);
+  const listed = services.topics.listOpenTopics({ keyword: published.title }).items;
+  assert.equal(listed[0]?.registrationLabel, 'Đang mở đăng ký');
+  assert.equal(registrations.findByTopic(id)?.id, record.id);
   assert.equal(services.lecturerTopics.get('created', published.id).id, published.id);
   assert.equal(services.lecturerTopics.get('created', published.id).status, 'open');
   services.lecturerTopicRepository.write([{ ...published, title: 'Đề tài kiểm thử đã đổi tên', revision: 2 }]);
-  assert.equal(services.lecturerTopics.list('created')[0]?.status, 'registered');
+  assert.equal(services.lecturerTopics.list('created')[0]?.status, 'open');
 
   const olderSnapshot = { ...record, topic: { ...record.topic, id: published.id } };
   storage.writeRegistrations([olderSnapshot]);
-  assert.equal(services.lecturerTopics.list('created')[0]?.status, 'registered');
+  assert.equal(services.lecturerTopics.list('created')[0]?.status, 'open');
 
   storage.writeRegistrations([{ ...olderSnapshot, status: 'cho-duyet' }]);
   assert.equal(services.lecturerTopics.list('created')[0]?.status, 'open');
   await registrations.decide(record.id, 'approved', '', 0);
-  assert.equal(services.lecturerTopics.list('created')[0]?.status, 'registered');
+  assert.equal(services.lecturerTopics.list('created')[0]?.status, 'open');
   assert.equal(services.approvedProjects.list('lecturer')[0]?.requestId, record.id);
 });
 
@@ -197,6 +200,53 @@ test('đề tài cùng tên chỉ hiện một lần và không đăng ký lại
   topic.status = 'open';
   const saved = await services.registrations.submit(id, group, 1);
   assert.equal(services.registrations.findByTopic('DT001').id, saved.id);
-  await assert.rejects(services.registrations.submit('DT001', group, 1), /đã có đăng ký/);
-  assert.equal(entries().length, 0);
+  await assert.rejects(services.registrations.submit('DT001', group, 1), /đã đăng ký đề tài này/);
+  assert.deepEqual(Array.from(entries(), item => item.id), [id]);
+});
+
+test('a database topic keeps receiving registrations after another student has registered', () => {
+  const { services } = setup();
+  const topic = {
+    id: 'DT-DATABASE', ownerId: 'GV001', title: 'Đề tài đăng ký',
+    topicType: 'course', typeLabel: 'Đồ án môn học', course: 'web', semester: '1',
+    academicYear: '2026-2027', createdAt: '2026-10-28', description: 'Mô tả',
+    objectives: ['Mục tiêu'], outcomes: ['Kết quả'], requirements: ['Yêu cầu'],
+    supervisor: { name: 'Nguyễn Văn An' }, status: 'open', revision: 1,
+    isDatabaseTopic: true, registered: true,
+    registration: { minMembers: 1, maxMembers: 3, deadline: '2099-01-01T00:00:00Z' },
+  };
+  services.lecturerTopics.allCreated = () => [topic];
+  const service = services.publishedTopics;
+  const id = service.publicId(topic);
+  const opened = service.get(id);
+  assert.equal(opened.registrationLabel, 'Đang mở đăng ký');
+  assert.equal(opened.registrationOpen, true);
+  assert.equal(opened.availability.allowed, true);
+  assert.equal(service.list()[0]?.id, id);
+  assert.equal(service.requireOpen(id, 1).id, id);
+  topic.status = 'closed';
+  assert.equal(service.get(id).registrationLabel, 'Đã đóng đăng ký');
+  assert.equal(service.list().length, 0);
+  topic.status = 'open';
+  topic.registration.opensAt = '2098-12-31T00:00:00Z';
+  assert.equal(service.get(id).registrationLabel, 'Đã đóng đăng ký');
+  assert.equal(service.list().length, 0);
+});
+
+test('hai sinh viên đăng ký cùng một đề tài và có hồ sơ thực hiện riêng', async () => {
+  const { services, data } = setup();
+  const { registrations, topics, approvedProjects } = services;
+  const first = await registrations.submit('DT001', { members: group.members.slice(0, 1) });
+  data.currentStudent = { name: 'Sinh viên thứ hai', code: '24520111' };
+  assert.equal(registrations.findByTopic('DT001'), undefined);
+  assert.ok(topics.listOpenTopics().items.some(topic => topic.id === 'DT001'));
+  const secondMember = { name: data.currentStudent.name, code: data.currentStudent.code, role: 'nhom-truong' };
+  await assert.rejects(registrations.submit('DT001', { members: [
+    secondMember, { ...group.members[0], role: 'thanh-vien' },
+  ] }), /đã đăng ký đề tài này/);
+  const second = await registrations.submit('DT001', { members: [secondMember] });
+  assert.notEqual(first.id, second.id);
+  assert.equal(registrations.findByTopic('DT001').id, second.id);
+  assert.ok(approvedProjects.get('DT-' + first.id));
+  assert.ok(approvedProjects.get('DT-' + second.id));
 });

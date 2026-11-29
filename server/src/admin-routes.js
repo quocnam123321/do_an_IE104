@@ -5,7 +5,7 @@ import { listContactRequests, updateContactRequest } from "./contact-requests.js
 import { readAdminCatalog, readAdminProposalFile } from "./admin-catalog-data.js";
 import { sendFile } from "./shared-files.js";
 import {
-  AuthError, createToken, fingerprint, hashPassword, isUuid, normalizeUsername, requiredRole,
+  AuthError, createToken, demoStudentCode, fingerprint, hashPassword, isUuid, normalizeUsername, requiredRole,
   requireValidPassword, systemDemoEnabled, transaction, validUsername,
 } from "./auth-security.js";
 
@@ -97,7 +97,12 @@ async function saveAccount(work) {
 
 adminRouter.get("/accounts", async (_request, response) => {
   const result = await pool.query(accountList + " ORDER BY a.created_at DESC, a.id DESC");
-  response.json({ accounts: result.rows });
+  const accounts = result.rows.map(account =>
+    systemDemoEnabled && account.is_demo && account.role === "student"
+      ? { ...account, account_code: demoStudentCode }
+      : account,
+  );
+  response.json({ accounts });
 });
 
 adminRouter.post("/accounts", async (request, response) => {

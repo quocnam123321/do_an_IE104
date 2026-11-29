@@ -49,7 +49,7 @@ const academic = {
     { ...round, id: "UIT-2026-1-DA", name: "Nộp đề cương" }],
 };
 const catalog = {
-  topics: ["active", "completed", "registered"].map(status => ({ status, term: currentTerm }))
+  topics: ["active", "completed", "open"].map(status => ({ status, term: currentTerm }))
     .concat({ status: "active", term: otherTerm }),
   requests: [
     { id: "DK-123", name: "Hồ sơ mới từ PostgreSQL", date: "2026-11-29T09:30", lecturer: "Giảng viên", status: "registered", term: currentTerm },
@@ -77,7 +77,8 @@ test("admin overview builds its four totals and links from the connected page da
   assert.match(view.innerHTML, /chi-tiet-dot-dang-ky\.html\?id=DOT-41&term=2026-1/);
   assert.doesNotMatch(view.innerHTML, /DOT-42/);
   assert.match(view.innerHTML, /id=UIT-2026-1-DA&term=2026-1/);
-  assert.match(view.innerHTML, /Đã có nhóm đăng ký<\/dt><dd>1<\/dd>/);
+  assert.match(view.innerHTML, /Đang mở đăng ký<\/dt><dd>1<\/dd>/);
+  assert.doesNotMatch(view.innerHTML, /Đã có nhóm đăng ký/);
   assert.match(view.innerHTML, /Hồ sơ mới từ PostgreSQL/);
   assert.match(view.innerHTML, /id=DK-123&amp;term=2026-1/);
   assert.match(view.innerHTML, /datetime="2026-11-29T09:30\+07:00"/);

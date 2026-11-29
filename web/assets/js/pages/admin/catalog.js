@@ -9,7 +9,6 @@
   const requestStatuses = ["pending", "approved", "rejected", "withdrawn", "registered"];
   const topicTypes = ["course", "graduation", "thesis"];
   const requestTypes = { registration: "Đăng ký đề tài", proposal: "Đề xuất đề tài" };
-  const topicLabels = { ...labels, registered: "Đã có nhóm đăng ký" };
   const requestLabels = { ...labels, registered: "Đã đăng ký" };
   const isRequest = params.get("tab") === "ho-so";
   const title = isRequest ? "Danh sách hồ sơ" : "Danh sách đề tài";
@@ -32,7 +31,7 @@
       return `<span class="admin-catalog-person" translate="no">${escapeHtml(topic.group)}</span>`;
     }
     const member = topic.members.find(person => person.role === "nhom-truong") ?? topic.members[0];
-    if (!member) return '<span class="admin-code">Chưa ghi nhận</span>';
+    if (!member) return `<span class="admin-code">${["open", "closed"].includes(topic.status) ? "—" : "Chưa ghi nhận"}</span>`;
     return `<span class="admin-catalog-person" translate="no"><span>${escapeHtml(member.name)}
       ${member.code ? `<span class="admin-code">· ${escapeHtml(member.code)}</span>` : ""}</span></span>`;
   }
@@ -84,7 +83,7 @@
       extra: [["sender", "Người gửi"], ["lecturer", "Giảng viên tiếp nhận"], ["date", "Ngày gửi", (item) => dateMarkup(item.date)]],
     } : {
       nameLabel: "Đề tài", tableClass: "admin-catalog-table",
-      statusLabels: topicLabels,
+      statusLabels: labels,
       extra: [["lecturer", "Giảng viên phụ trách"], ["performer", "Người thực hiện", performerCell]],
     };
 
@@ -113,7 +112,7 @@
       requestTab.href = catalogUrl({ tab: "ho-so", term: term.value });
 
       if (!isRequest && topicStatus) {
-        statusFilter.innerHTML = `${badge(topicLabels[topicStatus], topicStatus)}
+        statusFilter.innerHTML = `${badge(labels[topicStatus], topicStatus)}
           <a href="${escapeHtml(catalogUrl({ ...filters, status: null }))}">Xóa lọc trạng thái</a>`;
         statusFilter.hidden = false;
       }
@@ -180,7 +179,7 @@
     return `<section class="admin-panel admin-catalog-detail-top${isRequest ? " admin-catalog-detail-top--request" : ""}">
       <div class="admin-title-row">
         <h1 translate="no">${escapeHtml(item.name)}</h1>
-        ${badge((isRequest ? requestLabels : topicLabels)[item.status], item.status)}
+        ${badge((isRequest ? requestLabels : labels)[item.status], item.status)}
       </div>
       <dl class="admin-catalog-detail-fields">${fields}</dl>
     </section>`;
@@ -189,11 +188,12 @@
   function showTopic(item) {
     const members = item.members;
     const groupName = item.group;
-    const participants = panel("admin-catalog-performers", item.group ? "Nhóm thực hiện" : "Người thực hiện",
+    const participants = ["active", "completed"].includes(item.status) ? panel(
+      "admin-catalog-performers", item.group ? "Nhóm thực hiện" : "Người thực hiện",
       `${groupName ? `<p class="admin-catalog-group-name" translate="no">${escapeHtml(groupName)}</p>` : ""}
       ${members.length ? `<ul>${members.map((member) => person(member.name,
         item.group ? (member.role === "nhom-truong" ? "Nhóm trưởng" : "Thành viên") : "Sinh viên thực hiện", "", member.code)).join("")}</ul>` :
-        "<p>Chưa ghi nhận</p>"}`);
+        "<p>Chưa ghi nhận</p>"}`) : "";
     const supervisor = panel("admin-catalog-supervisor", "Giảng viên hướng dẫn",
       item.lecturer ? `<ul>${person(item.lecturer, "", "")}</ul>` : "<p>Chưa ghi nhận</p>");
     const timeline = ["Ngày bắt đầu", "Hạn nộp báo cáo tiến độ", "Hạn nộp báo cáo cuối cùng"];
@@ -218,7 +218,8 @@
 
   function showRequest(item) {
     const registration = item.type === "registration";
-    const topic = item.topicId && state.topics.find(({ id, aliases }) => id === item.topicId || aliases.includes(item.topicId));
+    const topic = item.topicId && (state.topics.find(({ id }) => id === item.topicId)
+      ?? state.topics.find(({ aliases }) => aliases.includes(item.topicId)));
     const rejection = item.status === "rejected" ?
       panel("admin-catalog-rejection", "Lý do từ chối", `<p>${item.reason ? identity(item.reason) : "Chưa ghi nhận"}</p>`) : "";
     const content = `<dl class="admin-catalog-completion">

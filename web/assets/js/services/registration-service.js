@@ -26,7 +26,7 @@
     if (topic?.isDatabaseTopic) {
       return topic.registrationId ? { id: topic.registrationId, status: 'da-dang-ky', isDatabaseRegistration: true } : undefined;
     }
-    const records = app.storage.readRegistrations();
+    const records = app.storage.readRegistrations().filter(owns);
     const exact = records.find(record => record.topic.id === id);
     if (exact) return exact;
     const key = app.topicIdentity?.titleKey(getTopic(id)?.title);
@@ -64,7 +64,11 @@
     }
     const records = app.storage.readRegistrations();
     const key = app.topicIdentity?.titleKey(topic.title);
-    if (records.some(record => record.topic.id === topic.id || record.topic.id === id || (key && app.topicIdentity.titleKey(record.topic.title) === key))) throw new Error('Đề tài này đã có đăng ký thử trên trình duyệt này.');
+    const memberCodes = new Set(validation.value.members.map(member => member.code));
+    const duplicate = records.some(record =>
+      (record.topic.id === topic.id || record.topic.id === id || (key && app.topicIdentity.titleKey(record.topic.title) === key)) &&
+      record.members.some(member => memberCodes.has(member.code)));
+    if (duplicate) throw new Error('Bạn hoặc thành viên trong nhóm đã đăng ký đề tài này.');
     const suffix = globalThis.crypto?.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
     const lecturerId = topic.ownerId || topic.lecturerId;
     const record = {

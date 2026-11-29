@@ -102,34 +102,11 @@
     return [...published, ...localTopics.map(topic => rounds?.withRegistration(topic) || topic)];
   };
 
-  function registeredTopicIds() {
-    const registrations = app.storage?.readRegistrations() || [];
-    const ids = new Set();
-    const publicId = app.services.publishedTopics?.publicId;
-    for (const record of registrations) {
-      if (record.status !== 'da-dang-ky' && record.status !== 'da-duyet') continue;
-      const { topic } = record;
-      if (topic.id.startsWith('GV:')) ids.add(topic.id);
-      const ownerId = topic.ownerId || record.lecturerId;
-      const legacyId = topic.catalogId || (!topic.id.startsWith('GV:') ? topic.id : '');
-      if (publicId && ownerId && legacyId) ids.add(publicId({ ownerId, id: legacyId }));
-    }
-    return ids;
-  }
-
-  function createdStatus(topic, registeredIds = registeredTopicIds()) {
-    if (topic.isDatabaseTopic) return topic.registered
-      ? { status: 'registered', statusLabel: 'Đã có nhóm đăng ký' }
-      : { status: topic.status, statusLabel: topic.statusLabel };
-    const publicId = app.services.publishedTopics?.publicId;
-    const matches = publicId && [topic.id, topic.displayId].some(id =>
-      id && registeredIds.has(publicId({ ...topic, id })));
-    if (matches) return { status: 'registered', statusLabel: 'Đã có nhóm đăng ký' };
-    if (topic.registration?.roundId) {
-      const round = globalThis.IE104AdminAcademic?.forTopic(topic);
-      if (round?.status !== 'open') return { status: 'closed', statusLabel:
-        round?.status === 'upcoming' ? 'Đợt đăng ký chưa mở' : round ? 'Đợt đăng ký đã đóng' : 'Không tìm thấy đợt đăng ký' };
-    }
+  function createdStatus(topic) {
+    const window = topic.registration && app.services.publishedTopics?.registrationWindow(topic);
+    if (window) return window.allowed
+      ? { status: 'open', statusLabel: 'Đang mở đăng ký' }
+      : { status: 'closed', statusLabel: window.label };
     return { status: topic.status, statusLabel: topic.statusLabel };
   }
 
@@ -150,9 +127,8 @@
     const owned = available.filter(record => record.kind === kind && (record.isDatabaseTopic
       ? app.proposalDatabase?.account.role === 'lecturer' : record.ownerId === actorId())
       && record.sourceRecord?.type !== 'Luận văn thạc sĩ' && record.topicType !== 'master');
-    const registeredIds = kind === 'created' && !catalogOnly ? registeredTopicIds() : new Set();
-    const visible = kind === 'created' ? owned.map(topic => ({ ...topic, ...createdStatus(topic, registeredIds) })) : owned;
-    return clone(app.topicIdentity?.uniqueTitles(visible) || visible);
+    const visible = kind === 'created' ? owned.map(topic => ({ ...topic, ...createdStatus(topic) })) : owned;
+    return clone(app.topicIdentity?.uniqueTitles(visible, kind === 'supervised' ? app.topicIdentity.projectKey : undefined) || visible);
   }
 
   function get(kind, id, { onSourceError } = {}) {

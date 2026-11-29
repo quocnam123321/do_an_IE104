@@ -28,7 +28,7 @@
     topics.forEach(topic => {
       let card = [...container.querySelectorAll('.topic-card:not([data-approved-proposal])')].find(node => node.dataset.topicId === topic.id);
       const catalogCard = catalogCards.get(topic.id);
-      if (catalogCard && !topic.sharedStudentProject && !topic.registration && topic.status !== 'registered') {
+      if (catalogCard && !topic.sharedStudentProject && !topic.registration) {
         if (!card) container.append(catalogCard.cloneNode(true));
         else if (card.dataset.status !== 'catalog') listItemFor(card).replaceWith(catalogCard.cloneNode(true));
         return;
@@ -93,7 +93,7 @@
           } catch { /* Vẫn đếm được danh mục mẫu khi không đọc được dữ liệu đã lưu. */ }
         }
         entries = entries.filter(listFilters[tabKind]);
-        node.textContent = (globalThis.IE104.topicIdentity?.uniqueTitles(entries) || entries).length;
+        node.textContent = (globalThis.IE104.topicIdentity?.uniqueTitles(entries, globalThis.IE104.topicIdentity.projectKey) || entries).length;
       } catch { node.textContent = '—'; }
     });
     document.dispatchEvent(new Event('ie104:lecturer-topics-rendered'));

@@ -11,27 +11,29 @@ const courseIds = { web: "IE104", database: "IT004", "phan-tich-thiet-ke-phan-me
 const courses = Object.fromEntries(Object.entries(courseIds).map(([key, id]) =>
   [key, configuration.catalog.types["do-an-mon-hoc"].courses[id].replace(/^\w+ - /, "")]));
 const selectTopic = `
-  SELECT topic.*, registration.id AS registration_id, registration.student_account_id,
+  SELECT topic.*, registration.id AS registration_id,
     round.starts_at AS round_start, round.ends_at + CASE WHEN round.source IS NULL THEN interval '0 seconds' ELSE interval '1 minute' END AS round_deadline,
     ${fileMetadata("attachment")} AS attachment, ${fileMetadata("cover")} AS cover
   FROM lecturer_topics AS topic
-  LEFT JOIN registrations AS registration ON registration.topic_code = topic.code
+  LEFT JOIN registrations AS registration ON registration.topic_code = topic.code AND registration.student_account_id = $1
   LEFT JOIN registration_rounds AS round ON round.id = topic.registration_round_id
   LEFT JOIN files AS attachment ON attachment.id = topic.attachment_file_id
   LEFT JOIN files AS cover ON cover.id = topic.cover_file_id
 `;
 
-function topicRecord(row, account) {
-  const registered = Boolean(row.registration_id);
-  const showRegistration = account.role === "student" && (systemDemoEnabled || row.student_account_id === account.id);
+function studentAccountId(account) {
+  return account.role === "student" ? account.id : null;
+}
+
+function topicRecord(row) {
   return {
     ...row.content,
     id: row.code, displayId: row.code, kind: "created", title: row.title,
-    ownerId: row.owner_account_id, isDatabaseTopic: true, registered,
+    ownerId: row.owner_account_id, isDatabaseTopic: true,
     attachmentRef: row.attachment ? { ...row.attachment, key: row.attachment_file_id } : null,
     attachmentName: row.attachment?.name || "",
     imageRef: row.cover ? { ...row.cover, key: row.cover_file_id } : null,
-    registrationId: registered && showRegistration ? "DK-" + row.registration_id : null,
+    registrationId: row.registration_id ? "DK-" + row.registration_id : null,
     registration: { ...row.content.registration, deadline: (row.round_deadline || row.deadline).toISOString(),
       ...(row.registration_round_id && { roundId: row.registration_round_id, opensAt: row.round_start.toISOString() }) },
     status: row.status, statusLabel: row.status === "open" ? "Đang mở đăng ký" : "Đã đóng đăng ký",
@@ -42,14 +44,15 @@ function topicRecord(row, account) {
 export async function listLecturerTopics(account) {
   if (!["student", "lecturer"].includes(account.role)) throw new AuthError(403, "Bạn không có quyền truy cập danh mục đề tài.");
   const ownTopics = account.role === "lecturer" && !systemDemoEnabled;
-  const { rows } = await pool.query(selectTopic + " WHERE topic.is_demo = $1"
-    + (ownTopics ? " AND topic.owner_account_id = $2" : "") + " ORDER BY topic.created_at DESC, topic.code",
-  ownTopics ? [systemDemoEnabled, account.id] : [systemDemoEnabled]);
-  return rows.map(row => topicRecord(row, account));
+  const params = [studentAccountId(account), systemDemoEnabled];
+  if (ownTopics) params.push(account.id);
+  const { rows } = await pool.query(selectTopic + " WHERE topic.is_demo = $2"
+    + (ownTopics ? " AND topic.owner_account_id = $3" : "") + " ORDER BY topic.created_at DESC, topic.code", params);
+  return rows.map(topicRecord);
 }
 
 async function readTopic(account, code, connection = pool) {
-  const { rows: [row] } = await connection.query(selectTopic + " WHERE topic.code = $1 AND topic.is_demo = $2", [code, systemDemoEnabled]);
+  const { rows: [row] } = await connection.query(selectTopic + " WHERE topic.code = $2 AND topic.is_demo = $3", [studentAccountId(account), code, systemDemoEnabled]);
   if (!row || !["student", "lecturer"].includes(account.role) ||
       (account.role === "lecturer" && !systemDemoEnabled && row.owner_account_id !== account.id)) {
     throw new AuthError(404, "Không tìm thấy đề tài.");
@@ -73,7 +76,7 @@ export async function lockLecturerTopic(client, account, code) {
   }
   if (row.registration_round_id) await lockRound(client, row.registration_round_id);
   // Đọc lượt đăng ký sau khi khóa để thấy giao dịch đăng ký vừa hoàn tất.
-  return topicRecord(await readTopic(account, code, client), account);
+  return topicRecord(await readTopic(account, code, client));
 }
 
 export function assertTopicRevision(topic, revision) {
@@ -133,7 +136,7 @@ export async function saveLecturerTopic(account, input, { code, revision, topicC
         `, [...shared, code]);
         const replaced = [previousAttachment !== attachment && previousAttachment, previousCover !== cover && previousCover].filter(Boolean);
         if (replaced.length) await client.query("DELETE FROM files WHERE id = ANY($1::uuid[])", [replaced]);
-        return topicRecord(await readTopic(account, code, client), account);
+        return topicRecord(await readTopic(account, code, client));
       }
       const topicCode = await useTopicCode(client, account, types[topicType], topicCodeFormId);
       await client.query(`
@@ -141,7 +144,7 @@ export async function saveLecturerTopic(account, input, { code, revision, topicC
           registration_round_id, code, owner_account_id, is_demo)
         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
       `, [...shared, topicCode, account.id, systemDemoEnabled]);
-      return topicRecord(await readTopic(account, topicCode, client), account);
+      return topicRecord(await readTopic(account, topicCode, client));
     });
   } catch (error) {
     if (error.code === "23505" && ["lecturer_topics_demo_title_key", "lecturer_topics_owner_title_key"].includes(error.constraint)) {
@@ -155,7 +158,6 @@ export async function setLecturerTopicRegistration(account, code, { open, deadli
   if (typeof open !== "boolean") throw new AuthError(400, "Trạng thái đăng ký không hợp lệ.");
   return transaction(async client => {
     const topic = await lockLecturerTopic(client, account, code);
-    if (topic.registered) throw new AuthError(409, "Đề tài đã có nhóm đăng ký.");
     assertTopicRevision(topic, revision);
     const bound = Boolean(topic.registration.roundId);
     if (open && bound && (Date.parse(topic.registration.opensAt) > Date.now() || Date.parse(topic.registration.deadline) <= Date.now())) {
@@ -169,6 +171,6 @@ export async function setLecturerTopicRegistration(account, code, { open, deadli
       UPDATE lecturer_topics SET status = $2, deadline = $3, revision = revision + 1, updated_at = now()
       WHERE code = $1
     `, [code, open ? "open" : "closed", closesAt]);
-    return topicRecord(await readTopic(account, code, client), account);
+    return topicRecord(await readTopic(account, code, client));
   });
 }

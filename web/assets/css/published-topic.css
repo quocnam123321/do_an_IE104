@@ -1,3 +1,4 @@
+.published-topic-page-title { margin-block-end: var(--page-heading-gap); }
 [data-published-content][hidden] { display: none !important; }
 [data-published-content] .content-box { white-space: pre-wrap; }
 [data-published-content] .summary__meta dd { overflow-wrap: anywhere; }
