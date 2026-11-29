@@ -241,22 +241,41 @@
   }
 }
 
-/* Match both sign-in controls without scaling Google's native label or logo. */
-.login-page--portal:has(.database-google--form) .login-card {
-  --login-card-inline-padding: clamp(1.5rem, 3vw, 2rem);
-  max-width: calc(400px + 2 * var(--login-card-inline-padding) + 2px);
-  padding-inline: var(--login-card-inline-padding);
+/* Follow the actual username/password inputs; the Google widget handles all interaction. */
+.database-google--form .database-google__button--input-parity {
+  position: relative;
+  display: block;
+  height: var(--google-control-height, 3rem);
+  min-height: var(--google-control-height, 3rem);
+  border-radius: var(--google-control-radius, var(--radius-control));
+  isolation: isolate;
 }
-.login-page--portal:has(.database-google--form) .login-form__submit {
+.database-google__presentation {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .625rem;
+  padding: 0 1rem;
+  border: 1px solid var(--color-control-border);
+  border-radius: inherit;
+  background: var(--color-surface);
+  color: var(--color-foreground);
+  font-size: var(--google-control-font-size, 1rem);
+  font-weight: 600;
+  line-height: 1.5;
+  pointer-events: none;
+}
+.database-google__presentation svg { width: 20px; height: 20px; flex: 0 0 20px; }
+.database-google__native {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
   height: 32px;
-  min-height: 32px;
-  padding: 0 .75rem;
-  border-radius: 4px;
-  font-size: 14px;
-  line-height: 20px;
+  transform-origin: top left;
+  opacity: 0;
+  z-index: 1;
 }
-@media (max-width: 30rem) {
-  .login-page--portal:has(.database-google--form) .login-card {
-    --login-card-inline-padding: 1.25rem;
-  }
-}
+.database-google__button--input-parity:hover .database-google__presentation { border-color: var(--color-primary); }
+.database-google__button--input-parity:focus-within { outline: 2px solid var(--color-primary); outline-offset: 3px; }

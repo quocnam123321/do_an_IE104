@@ -1,3 +1,4 @@
+import { renderGoogleSignInButton } from "./google-button-surface.js?v=20261129-input-parity";
 import { authConfig, authRequest, databaseAccount, notifyAccountChange, rememberDatabaseRole } from "./auth-api.js";
 
 const destinations = {
@@ -109,13 +110,13 @@ async function showGoogle(config, onCredential, text = "continue_with") {
         const available = host.clientWidth || 240;
         // Preserve Google's native text and logo sizes at every form width.
         const width = formButton ? Math.min(available, 400) : Math.min(available, 320);
-        if (width === lastWidth) return;
-        lastWidth = width;
+        const input = formButton ? document.querySelector('.login-form input:not([type="checkbox"]):not([type="radio"])') : null;
+        const sizeKey = `${available}:${input?.offsetHeight || 0}`;
+        if (sizeKey === lastWidth) return;
+        lastWidth = sizeKey;
         host.replaceChildren();
-        google.accounts.id.renderButton(host, {
-          type: "standard", theme: "outline", shape: "rectangular", size: formButton ? "medium" : "large", text,
-          logo_alignment: formButton ? "center" : "left", width: String(width),
-          locale: document.documentElement.lang || "vi",
+        renderGoogleSignInButton(google.accounts.id, host, {
+          formButton, width, text, locale: document.documentElement.lang || "vi",
         });
       }
       renderButton();
