@@ -1,6 +1,6 @@
 import { pool } from "./db.js";
 import { academicTermId, selectAcademicRound } from "./academic-data.js";
-import { AuthError, demoStudentName, fingerprint, isUuid, systemDemoEnabled, transaction } from "./auth-security.js";
+import { AuthError, demoStudentCode, demoStudentName, fingerprint, isUuid, systemDemoEnabled, transaction } from "./auth-security.js";
 import validators from "../../web/assets/js/shared/validation.js";
 import configuration from "../../web/assets/js/services/proposal-service.js";
 import { combineLecturerDirectory } from "./lecturer-directory.js";
@@ -29,7 +29,11 @@ const readRows = `
 const accountLabel = (account) => account.display_name || account.username || account.email || "Chưa có thông tin";
 
 export function proposalStudent(account) {
-  return { accountId: account.id, name: systemDemoEnabled ? demoStudentName : accountLabel(account), code: "" };
+  return {
+    accountId: account.id,
+    name: systemDemoEnabled ? demoStudentName : accountLabel(account),
+    code: systemDemoEnabled ? demoStudentCode : "",
+  };
 }
 
 function browserRecord(row) {
@@ -177,7 +181,12 @@ async function checkedProposal(input, account, connection, previous = null) {
   const demoDirectoryId = usesDemoDirectory ? input.supervisorId : null;
   const supervisorProfile = profile.directoryId ? profile : undefined;
 
-  const student = { ...proposalStudent(account), name: accountLabel(account) };
+  const student = proposalStudent(account);
+  if (!usesDemoDirectory) student.name = accountLabel(account);
+  else if (previous?.sampleStudent) {
+    student.name = previous.student.name;
+    student.code = previous.student.code;
+  }
   const members = input.outline.members;
   const reviewInput = {
     ...input,
@@ -205,7 +214,7 @@ async function checkedProposal(input, account, connection, previous = null) {
     topicType: ({ "do-an-mon-hoc": "course", "do-an-tot-nghiep": "graduation", "khoa-luan": "thesis" })[type],
   }, { keep: roundId === previous?.roundId });
   const titleKey = fingerprint(title.normalize("NFC").toLocaleLowerCase("vi").replace(/\s+/g, " "));
-  const sampleStudent = usesDemoDirectory ? previous?.sampleStudent : undefined;
+  const sampleStudent = usesDemoDirectory ? { name: student.name, code: student.code } : undefined;
   const content = JSON.stringify({ description, objectives, outcomes, outline, supervisorProfile, sampleStudent });
   if (content.includes("\\u0000")) throw new AuthError(400, "Nội dung đề xuất có ký tự không hợp lệ.");
   return [lecturer.id, type, courseId, semester, academicYear, title, titleKey, content, demoDirectoryId, roundId || null];

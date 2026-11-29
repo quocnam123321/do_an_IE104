@@ -5,6 +5,7 @@ import { pool } from "./db.js";
 export const systemDemoEnabled = process.env.IE104_DEMO_MODE === "1";
 export const adminDemoEnabled = systemDemoEnabled && process.env.IE104_DEMO_ADMIN === "1";
 export const demoStudentName = "Nguyễn Minh Anh";
+export const demoStudentCode = "24520001";
 const demoNames = { student: demoStudentName, lecturer: "ThS. Nguyễn Văn An" };
 
 export function demoDisplayName(role) {
