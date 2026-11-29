@@ -13,7 +13,7 @@
     <script type="module" src="../../assets/js/shared/notification-bell.js"></script>
     <link rel="stylesheet" href="../../assets/css/tokens.css?v=20261123-theme" />
     <link rel="stylesheet" href="../../assets/css/base.css?v=20261123-language" />
-    <link rel="stylesheet" href="../../assets/css/components.css?v=20261125-account-menu-2" />
+    <link rel="stylesheet" href="../../assets/css/components.css?v=20261129-student-account" />
     <link rel="stylesheet" href="../../assets/css/notification-bell.css" />
     <link rel="stylesheet" href="../../assets/css/proposal-request-detail.css" />
     <link rel="stylesheet" href="../../assets/css/topic-media-shared.css" />
@@ -83,11 +83,19 @@
         </nav>
         </details>
         <!-- Menu tài khoản dùng hành vi đóng/mở tự nhiên của HTML. -->
-        <div class="account-menu">
+        <div class="account-menu account-menu--student">
           <details class="account-menu__disclosure">
             <summary class="account-menu__toggle" aria-label="Mở menu tài khoản sinh viên">
-              <span class="account-menu__avatar" aria-hidden="true">SV</span>
+              <span class="account-menu__avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
+                </svg>
+              </span>
               <span class="account-menu__label">Tài khoản sinh viên</span>
+              <svg class="account-menu__chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
             </summary>
             <ul id="account-dropdown" class="account-menu__list">
               <li>
