@@ -53,8 +53,8 @@ const catalog = {
     .concat({ status: "active", term: otherTerm }),
   requests: [
     { id: "DK-123", name: "Hồ sơ mới từ PostgreSQL", date: "2026-11-29T09:30", lecturer: "Giảng viên", status: "registered", term: currentTerm },
-    { status: "pending", date: "2026-11-28T09:30", term: currentTerm },
-    { status: "pending", date: "2026-11-28T09:00", term: otherTerm },
+    { id: "DX-124", name: "Đề xuất cùng học kỳ", status: "pending", date: "2026-11-28T02:30:00Z", term: currentTerm },
+    { id: "DX-125", name: "Đề xuất khác học kỳ", status: "pending", date: "2026-11-28T09:00", term: otherTerm },
   ],
 };
 
@@ -81,7 +81,24 @@ test("admin overview builds its four totals and links from the connected page da
   assert.doesNotMatch(view.innerHTML, /Đã có nhóm đăng ký/);
   assert.match(view.innerHTML, /Hồ sơ mới từ PostgreSQL/);
   assert.match(view.innerHTML, /id=DK-123&amp;term=2026-1/);
-  assert.match(view.innerHTML, /datetime="2026-11-29T09:30\+07:00"/);
+  assert.match(view.innerHTML, /<span>Mở<\/span> <time datetime="2026-11-28T08:00\+07:00">28\/11\/2026 · 08:00<\/time>/);
+  assert.match(view.innerHTML, /<span>Đóng<\/span> <time datetime="2026-12-02T17:00\+07:00">02\/12\/2026 · 17:00<\/time>/);
+  assert.match(view.innerHTML, /datetime="2026-11-29T09:30\+07:00">29\/11\/2026 · 09:30/);
+  assert.match(view.innerHTML, /datetime="2026-11-28T02:30:00Z">28\/11\/2026 · 09:30/);
+});
+
+test("admin overview links up to four recent requests from the selected term in catalog order", () => {
+  const olderRequests = [126, 127, 128].map((id) => ({
+    id: `DX-${id}`, name: `Đề xuất ${id}`, lecturer: "Giảng viên", status: "approved",
+    date: "2026-11-27", term: currentTerm,
+  }));
+  const { view } = openOverview({ academic, catalog: { ...catalog, requests: [...catalog.requests, ...olderRequests] } });
+  const links = [...view.innerHTML.matchAll(/tab=ho-so&amp;id=([^&]+)&amp;term=2026-1/g)].map(([, id]) => id);
+  assert.deepEqual(links, ["DK-123", "DX-124", "DX-126", "DX-127"]);
+  assert.match(view.innerHTML, /datetime="2026-11-27">27\/11\/2026<\/time>/);
+  for (let index = 0; index < links.length; index++) {
+    assert.ok(view.innerHTML.includes(`aria-labelledby="recent-action-${index} recent-title-${index}"`));
+  }
 });
 
 test("admin overview preserves old term links and distinguishes real empty results from unavailable data", () => {

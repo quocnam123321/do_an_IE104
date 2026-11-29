@@ -299,6 +299,7 @@ Object.assign(globalThis.ie104English ??= {}, {
   "Họ và tên": "Full name",
   "Vai trò": "Role",
   "Đợt đăng ký": "Registration period",
+  "Mở": "Opens",
   "Ngày mở": "Opens on",
   "Ngày đóng": "Closes on",
   "Tên đề tài": "Topic title",
