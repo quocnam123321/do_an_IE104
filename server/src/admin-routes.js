@@ -37,7 +37,8 @@ adminRouter.get("/catalog/proposals/:id/file", async (request, response) => {
 
 const accountList = `
   SELECT a.id, a.username, a.email, COALESCE(p.full_name, a.display_name) AS display_name,
-    a.account_code, a.is_locked, a.admin_revision, COALESCE(p.revision, 0) AS profile_revision,
+    COALESCE(a.account_code, a.institution_code) AS account_code,
+    a.is_locked, a.admin_revision, COALESCE(p.revision, 0) AS profile_revision,
     a.is_demo, a.role, a.status, a.created_at, (a.password_hash IS NOT NULL) AS can_reset,
     EXISTS (SELECT 1 FROM google_identities AS g WHERE g.account_id = a.id) AS google_linked
   FROM accounts AS a
@@ -146,7 +147,10 @@ adminRouter.patch("/accounts/:id", async (request, response) => {
       editing: true, hasUsername: current.username !== null, googleLinked: current.google_linked,
     });
     await client.query(`
-      UPDATE accounts SET display_name = $2, account_code = $3, username = $4,
+      UPDATE accounts SET display_name = $2,
+        account_code = CASE WHEN $3 IS DISTINCT FROM COALESCE(account_code, institution_code)
+          THEN NULLIF($3, institution_code) ELSE account_code END,
+        username = $4,
         email = $5, admin_revision = admin_revision + 1 WHERE id = $1
     `, [id, fullName, code, username, current.google_linked ? current.email : email]);
     if (profile) {
