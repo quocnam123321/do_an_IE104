@@ -551,7 +551,6 @@
         } else {
           body.append(feedbackEditor('', true));
         }
-        if (item.notes) body.append(el('p', item.notes, 'teaching-prewrap'));
         item.feedbackHistory?.slice().reverse().forEach(previous => body.append(el('p', `${previous.at ? ui.date(previous.at) : 'Phản hồi trước'}: ${previous.content}`, 'teaching-prewrap')));
       }, (values, snapshot) => {
         const feedback = values.get('submission-feedback');

@@ -41,7 +41,6 @@ Object.assign(globalThis.ie104English ??= {}, {
   "Ẩn bớt": "Show less",
   "Bài nộp": "Submissions",
   "Bài nộp của nhóm": "Team submissions",
-  "Bài nộp được lưu trên trình duyệt này.": "The submission is saved in this browser.",
   "Bạn chưa có đề tài": "You have no topics yet",
   "Bạn chưa có đề tài đang thực hiện.": "You have no active topics.",
   "Bạn có chắc muốn xóa công việc này?": "Are you sure you want to delete this task?",
