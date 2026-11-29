@@ -13,6 +13,7 @@
   const tabCountLabel = document.querySelector('#supervision-tab [data-supervision-count-label]');
   const dateFormat = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'short' });
   const statusLabels = { accepted: 'Đã đồng ý hướng dẫn', rejected: 'Đã từ chối' };
+  const visibleInvitationLimit = 4;
 
   body.innerHTML = `
     <div class="supervision__topline">
@@ -77,6 +78,7 @@
   const login = find('[data-inbox-login]');
   const workspace = find('[data-inbox-workspace]');
   const list = find('.supervision__list');
+  const listResizeObserver = !isTeacher && 'ResizeObserver' in window ? new ResizeObserver(updateListHeight) : null;
   const inboxError = find('[data-inbox-error]');
   const inboxHint = find('[data-inbox-hint]');
   const empty = find('[data-inbox-empty]');
@@ -147,6 +149,13 @@
     });
   }
 
+  function updateListHeight() {
+    const first = list.firstElementChild;
+    const lastVisible = list.children[visibleInvitationLimit - 1];
+    const height = lastVisible.getBoundingClientRect().bottom - first.getBoundingClientRect().top;
+    if (height > 0) list.style.setProperty('--supervision-list-height', `${height}px`);
+  }
+
   function renderList(records) {
     const focusedId = document.activeElement?.dataset.invitationId;
     let focusedButton;
@@ -172,7 +181,18 @@
       row.append(button);
       return row;
     });
+    const scrollTop = list.scrollTop;
     list.replaceChildren(...rows);
+    if (!isTeacher) {
+      listResizeObserver?.disconnect();
+      if (rows.length > visibleInvitationLimit) {
+        updateListHeight();
+        rows.slice(0, visibleInvitationLimit).forEach(row => listResizeObserver?.observe(row));
+      } else {
+        list.style.removeProperty('--supervision-list-height');
+      }
+      list.scrollTop = scrollTop;
+    }
     focusedButton?.focus({ preventScroll: true });
   }
 
