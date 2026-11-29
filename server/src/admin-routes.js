@@ -96,7 +96,11 @@ async function saveAccount(work) {
 }
 
 adminRouter.get("/accounts", async (_request, response) => {
-  const result = await pool.query(accountList + " ORDER BY a.created_at DESC, a.id DESC");
+  // Các hồ sơ từ seed notice-student-recipients chỉ dùng để thử gửi thông báo.
+  const result = await pool.query(accountList + `
+    AND a.id IS DISTINCT FROM md5('ie104:notice-student-sample:' || a.account_code)::uuid
+    ORDER BY a.created_at DESC, a.id DESC
+  `);
   const accounts = result.rows.map(account =>
     systemDemoEnabled && account.is_demo && account.role === "student"
       ? { ...account, account_code: demoStudentCode }
