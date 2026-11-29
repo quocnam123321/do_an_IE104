@@ -240,3 +240,23 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Match both sign-in controls without scaling Google's native label or logo. */
+.login-page--portal:has(.database-google--form) .login-card {
+  --login-card-inline-padding: clamp(1.5rem, 3vw, 2rem);
+  max-width: calc(400px + 2 * var(--login-card-inline-padding) + 2px);
+  padding-inline: var(--login-card-inline-padding);
+}
+.login-page--portal:has(.database-google--form) .login-form__submit {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 .75rem;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 20px;
+}
+@media (max-width: 30rem) {
+  .login-page--portal:has(.database-google--form) .login-card {
+    --login-card-inline-padding: 1.25rem;
+  }
+}
