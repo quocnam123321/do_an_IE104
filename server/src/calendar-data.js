@@ -132,6 +132,13 @@ export async function deferCalendarLink(client, row) {
   `, [row.account_id, row.id, row.google_event_id, row.revision, seconds]);
 }
 
+export async function forgetCalendarLink(client, row) {
+  await client.query(`
+    DELETE FROM calendar_event_links
+    WHERE account_id = $1 AND item_id = $2 AND google_event_id = $3
+  `, [row.account_id, row.id, row.google_event_id]);
+}
+
 export function readCalendarSelection(input) {
   const { ids = [], personalEvents = [] } = input ?? {};
   const invalid = () => new CalendarError(400, "calendar-invalid-events");

@@ -144,24 +144,33 @@ function createGoogleCalendar({ clientId, clientSecret, redirectUri, site, fetch
     throw new CalendarError(503, "calendar-conflict", true);
   }
 
+  async function reuseEvent(token, id, item) {
+    const status = await patch(token, id, item);
+    if (status === "removed" || status === "unlinked") return null;
+    return { id, status: status === "current" ? "existing" : status };
+  }
+
+  async function findExisting(token, item) {
+    for (const key of [item.id, ...item.aliases]) {
+      let pageToken;
+      do {
+        const page = await list(token, {
+          privateExtendedProperty: "ie104Key=" + key,
+          ...(pageToken ? { pageToken } : {}),
+        });
+        for (const event of page.items ?? []) {
+          if (event.status === "cancelled" || eventKey(event) !== key || !/^[a-f0-9]{64}$/.test(event.id)) continue;
+          const existing = await reuseEvent(token, event.id, item);
+          if (existing) return existing;
+        }
+        pageToken = page.nextPageToken;
+      } while (pageToken);
+    }
+    return null;
+  }
+
   return {
     list,
-    async findExisting(token, item) {
-      for (const key of [item.id, ...item.aliases]) {
-        let pageToken;
-        do {
-          const page = await list(token, {
-            privateExtendedProperty: "ie104Key=" + key,
-            ...(pageToken ? { pageToken } : {}),
-          });
-          const existing = page.items?.find(event => event.status !== "cancelled" && eventKey(event) === key
-            && /^[a-f0-9]{64}$/.test(event.id));
-          if (existing) return existing.id;
-          pageToken = page.nextPageToken;
-        } while (pageToken);
-      }
-      return null;
-    },
     authorizationUrl(state, email) {
       const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
       url.search = new URLSearchParams({
@@ -184,22 +193,31 @@ function createGoogleCalendar({ clientId, clientSecret, redirectUri, site, fetch
       if (!data.access_token) throw new CalendarError(409, "calendar-connect-required");
       return data.access_token;
     },
-    async insert(token, id, item) {
+    async upsert(token, firstId, item, linkedId) {
+      const existing = (linkedId && await reuseEvent(token, linkedId, item)) || await findExisting(token, item);
+      if (existing) return existing;
+
       const fields = buildEvent(item, site);
       const body = {
-        ...fields, id, transparency: "transparent", visibility: "private",
+        ...fields, transparency: "transparent", visibility: "private",
         colorId: isTopic(item) ? "6" : "9",
         reminders: { useDefault: false, overrides: [{ method: "popup", minutes: 1440 }, { method: "popup", minutes: 60 }] },
       };
-      try {
-        await authorized(calendarUrl, token, "POST", body);
-        return "added";
-      } catch (error) {
-        if (error.status !== 409) throw error;
-        const result = await patch(token, id, item);
-        if (result === "removed" || result === "unlinked") throw new CalendarError(409, "calendar-event-missing");
-        return result === "updated" ? result : "existing";
-      }
+      let id = firstId;
+      const recoveryDeadline = performance.now() + 30_000;
+      do {
+        try {
+          await authorized(calendarUrl, token, "POST", { ...body, id });
+          return { id, status: "added" };
+        } catch (error) {
+          if (error.status !== 409) throw error;
+          const existing = await reuseEvent(token, id, item);
+          if (existing) return existing;
+          // Google can retain a deleted ID. Retries must try the same replacement IDs.
+          id = digest("ie104:replacement:" + id);
+        }
+      } while (performance.now() < recoveryDeadline);
+      throw new CalendarError(503, "calendar-conflict", true);
     },
     patch,
   };

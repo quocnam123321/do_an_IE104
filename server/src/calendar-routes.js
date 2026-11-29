@@ -3,7 +3,7 @@ import { sameOrigin } from "./auth-routes.js";
 import { activeAccount, createToken, fingerprint, isToken, requiredRole, requireSameAccount,
   systemDemoEnabled, transaction } from "./auth-security.js";
 import { pool } from "./db.js";
-import { calendarItem, deferCalendarLink, discoveryConnection, pendingCalendarLinks, readCalendarIdentity,
+import { calendarItem, deferCalendarLink, discoveryConnection, forgetCalendarLink, pendingCalendarLinks, readCalendarIdentity,
   readCalendarItems, readCalendarSelection, readConnection, recordCalendarLink, saveCalendarConnection,
   suspendConnection, updateDiscovery } from "./calendar-data.js";
 import { CalendarError, createGoogleCalendar, createTokenVault, eventId } from "./google-calendar.cjs";
@@ -95,13 +95,16 @@ calendarRouter.post("/connect", requiredRole("student"), requireSameAccount, asy
 });
 
 async function exportItem(client, google, token, item, connection, links) {
-  const linked = links.get(item.id);
-  const existing = linked ?? await google.findExisting(token, item);
-  const id = existing ?? eventId(connection.google_sub, item.id);
-  const status = existing ? await google.patch(token, id, item) : await google.insert(token, id, item);
-  if (status === "removed" || status === "unlinked") throw new CalendarError(409, "calendar-event-missing");
-  if (!item.selectionId) await recordCalendarLink(client, connection.account_id, item.id, id, item.revision);
-  return { id: item.selectionId ?? item.id, status: status === "current" ? "existing" : status };
+  const accountId = connection.account_id;
+  const linkedId = links.get(item.id);
+  const { id, status } = await google.upsert(token, eventId(connection.google_sub, item.id), item, linkedId);
+  if (!item.selectionId) {
+    if (linkedId && linkedId !== id) {
+      await forgetCalendarLink(client, { account_id: accountId, id: item.id, google_event_id: linkedId });
+    }
+    await recordCalendarLink(client, accountId, item.id, id, item.revision);
+  }
+  return { id: item.selectionId ?? item.id, status };
 }
 
 calendarRouter.post("/add", requiredRole("student"), requireSameAccount, async (request, response) => {

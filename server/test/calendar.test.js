@@ -11,7 +11,7 @@ const hash = text => createHash("sha256").update(text).digest("hex");
 const json = (data, status = 200) => Response.json(data, { status });
 const scope = "https://www.googleapis.com/auth/calendar.events.owned";
 
-test("Express adopts old exports, reuses event IDs and retries a deadline change", { skip: !integration }, async () => {
+test("Express reuses Google Calendar events, replaces deleted copies and updates deadlines", { skip: !integration }, async () => {
   const database = new URL(process.env.DATABASE_URL);
   assert.ok(["localhost", "127.0.0.1", "[::1]"].includes(database.hostname), "Use a local test database");
   const setup = new pg.Client({ connectionString: database.href });
@@ -68,6 +68,9 @@ test("Express adopts old exports, reuses event IDs and retries a deadline change
       extendedProperties: { private: { ie104Key: oldKey, ie104Revision: "old-hash" } } }]]);
     let insertions = 0;
     let failPatch = false;
+    let loseNextInsertResponse = false;
+    let hideNewEventFromList;
+    let goneId;
     let oauthProfile = { email, email_verified: true, sub: googleId };
     globalThis.fetch = async (resource, options = {}) => {
       const url = new URL(resource);
@@ -79,15 +82,23 @@ test("Express adopts old exports, reuses event IDs and retries a deadline change
       const id = url.pathname.split("/events/")[1];
       if (options.method === "GET" && !id) {
         const filter = url.searchParams.get("privateExtendedProperty");
-        return json({ items: [...events.values()].filter(event =>
-          !filter || filter === "ie104Key=" + event.extendedProperties.private.ie104Key) });
+        return json({ items: [...events.values()].filter(event => event.id !== hideNewEventFromList &&
+          (!filter || filter === "ie104Key=" + event.extendedProperties.private.ie104Key)) });
       }
-      if (options.method === "GET") return events.has(id) ? json(events.get(id)) : json({}, 404);
+      if (options.method === "GET") {
+        if (id === goneId) return json({}, 410);
+        return events.has(id) ? json(events.get(id)) : json({}, 404);
+      }
       const body = JSON.parse(options.body);
       if (options.method === "POST") {
         if (events.has(body.id)) return json({}, 409);
         insertions++;
-        events.set(body.id, { ...body, etag: "new" });
+        events.set(body.id, { ...body, etag: "new", status: "confirmed" });
+        if (loseNextInsertResponse) {
+          loseNextInsertResponse = false;
+          hideNewEventFromList = body.id;
+          return json({}, 503);
+        }
         return json(body);
       }
       if (options.method === "PATCH") {
@@ -165,6 +176,52 @@ test("Express adopts old exports, reuses event IDs and retries a deadline change
     assert.equal(events.get(oldEventId).start.dateTime, new Date(updatedDue).toISOString());
     assert.equal(events.get(oldEventId).extendedProperties.private.ie104ExpressRevision, "2");
     assert.equal(events.size, 2);
+
+    const requirementKey = `requirement:${newRequirement}`;
+    const activeFor = key => [...events.values()].filter(event => event.status !== "cancelled" &&
+      event.extendedProperties.private.ie104Key === key);
+    events.get(newEventId).status = "cancelled";
+    assert.deepEqual((await Promise.all([add(newRequirement), add(newRequirement)])).sort(), ["added", "existing"]);
+    const [replacement] = activeFor(requirementKey);
+    assert.ok(replacement);
+    assert.notEqual(replacement.id, newEventId);
+    assert.equal(activeFor(requirementKey).length, 1);
+    const { rows: [relinked] } = await setup.query(
+      "SELECT google_event_id FROM calendar_event_links WHERE account_id = $1 AND item_id = $2",
+      [studentId, requirementKey]);
+    assert.equal(relinked.google_event_id, replacement.id);
+    await setup.query("UPDATE project_submission_requirements SET deadline = $1 WHERE id = $2", [updatedDue, newRequirement]);
+    await syncCalendar();
+    assert.equal(events.get(replacement.id).start.dateTime, new Date(updatedDue).toISOString());
+    assert.equal(events.get(newEventId).status, "cancelled");
+
+    // A live copy found by its IE104 key takes precedence over a stale database link.
+    events.get(replacement.id).status = "cancelled";
+    const recoveredId = hash("existing-replacement");
+    events.set(recoveredId, { ...events.get(replacement.id), id: recoveredId, status: "confirmed" });
+    const beforeRecovery = insertions;
+    assert.equal(await add(newRequirement), "existing");
+    assert.equal(insertions, beforeRecovery);
+    assert.equal(activeFor(requirementKey)[0].id, recoveredId);
+
+    const personalId = "personal-demo";
+    const personalKey = "personal:" + hash(personalId);
+    const personalEvents = [{ id: personalId, name: "Thiết kế sơ đồ dữ liệu", project: "Website quản lý thư viện",
+      due: "2026-11-12T23:59+07:00", kind: "submission" }];
+    const addPersonal = async () => (await (await post("add", { personalEvents })).json()).results[0];
+    assert.deepEqual(await addPersonal(), { id: personalId, status: "added" });
+    const [originalPersonal] = activeFor(personalKey);
+    originalPersonal.status = "cancelled";
+    goneId = originalPersonal.id;
+    loseNextInsertResponse = true;
+    assert.deepEqual(await addPersonal(), { id: personalId, status: "failed" });
+    assert.deepEqual(await addPersonal(), { id: personalId, status: "existing" });
+    assert.equal(activeFor(personalKey).length, 1);
+    hideNewEventFromList = undefined;
+    activeFor(personalKey)[0].status = "cancelled";
+    assert.deepEqual(await addPersonal(), { id: personalId, status: "added" });
+    assert.deepEqual(await addPersonal(), { id: personalId, status: "existing" });
+    assert.equal(activeFor(personalKey).length, 1);
   } finally {
     globalThis.fetch = realFetch;
     if (server) await new Promise(resolve => server.close(resolve));
