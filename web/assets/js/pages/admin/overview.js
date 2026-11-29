@@ -42,13 +42,13 @@
     </article>`;
   }
 
-  function topicChart(items) {
+  function topicChart(counts, total, topicsUrl) {
     const center = { x: 130, y: 108 };
     const radius = 78;
     let offset = 0;
     const slices = topicStatuses.map((status) => {
-      const count = items.filter((topic) => topic.status === status).length;
-      const share = items.length ? count / items.length : 0;
+      const count = counts[status];
+      const share = total ? count / total : 0;
       const angle = (offset + share / 2) * 2 * Math.PI;
       const slice = {
         status, count, share, offset,
@@ -68,7 +68,7 @@
             stroke-dashoffset="${-100 * slice.offset}" transform="rotate(-90 ${center.x} ${center.y})"/>`).join("")}
           <g text-anchor="middle">
             <text x="130" y="102" font-size="14">Tổng đề tài</text>
-            <text x="130" y="134" font-size="28">${items.length}</text>
+            <text x="130" y="134" font-size="28">${total}</text>
           </g>
           <g text-anchor="middle" dominant-baseline="central">
             ${slices.filter((slice) => slice.share >= 0.08).map((slice) => `<text class="topic-status__percent"
@@ -76,7 +76,7 @@
           </g>
         </svg>
         <dl class="topic-status__legend">
-          ${slices.map(({ status, count }) => `<div><dt>${labels[status]}</dt><dd>${count}</dd></div>`).join("")}
+          ${slices.map(({ status, count }) => `<div><dt><a href="${escapeHtml(topicsUrl(status))}">${labels[status]}</a></dt><dd>${count}</dd></div>`).join("")}
         </dl>
       </div>
     </section>`;
@@ -86,26 +86,30 @@
     if (!catalog || !academic.connected) return;
     const { requests, topics } = catalog;
     const { terms, rounds } = academic.snapshot();
-    const term = [params.get("term"), academic.currentTerm].find((id) => terms.includes(id)) ?? terms[0] ?? "";
+    const selectedTerm = params.get("term") ?? "";
+    const knownTerms = new Set([...terms, ...topics.map((item) => item.term), ...requests.map((item) => item.term)]);
+    const term = knownTerms.has(selectedTerm) ? selectedTerm : "";
     const roundsUrl = pageUrl("hoc-ky-va-dot-dang-ky.html", { status: "open", term });
     const requestsUrl = (status) => pageUrl("de-tai-va-ho-so.html", { tab: "ho-so", status, term });
     const topicsUrl = (status) => pageUrl("de-tai-va-ho-so.html", { status, term });
     const termRounds = forTerm(rounds, term).filter((item) => item.status === "open")
       .sort((a, b) => a.end.localeCompare(b.end));
     const termTopics = forTerm(topics, term);
+    const topicCounts = Object.fromEntries(topicStatuses.map((status) =>
+      [status, termTopics.filter((item) => item.status === status).length]));
     const termRequests = forTerm(requests, term);
     const recentRequests = termRequests.slice(0, recentRequestLimit);
 
     view.innerHTML = `
-      <section class="dashboard-summary" aria-label="Số liệu theo học kỳ">
+      <section class="dashboard-summary" aria-label="Số liệu tổng quan">
         <div class="dashboard-summary__list">
           ${metric("Đợt đang mở", termRounds.length, roundsUrl)}
           ${metric("Hồ sơ chờ duyệt", termRequests.filter((item) => item.status === "pending").length, requestsUrl("pending"))}
-          ${metric("Đề tài đang thực hiện", termTopics.filter((item) => item.status === "active").length, topicsUrl("active"))}
-          ${metric("Đề tài hoàn thành", termTopics.filter((item) => item.status === "completed").length, topicsUrl("completed"))}
+          ${metric("Đề tài đang thực hiện", topicCounts.active, topicsUrl("active"))}
+          ${metric("Đề tài hoàn thành", topicCounts.completed, topicsUrl("completed"))}
         </div>
       </section>
-      ${topicChart(termTopics)}
+      ${topicChart(topicCounts, termTopics.length, topicsUrl)}
       <section class="pending-requests" aria-labelledby="rounds-heading">
         <header class="section-header">
           <h2 id="rounds-heading">Đợt đăng ký đang mở</h2>
@@ -127,7 +131,7 @@
               <span id="action-${item.id}">Xem chi tiết</span>${arrow}
             </a>
           </li>`).join("")}
-        </ul>` : '<p class="admin-empty">Học kỳ này không có đợt đang mở.</p>'}
+        </ul>` : '<p class="admin-empty">Không có đợt đang mở.</p>'}
       </section>
       <section class="pending-requests" aria-labelledby="recent-heading">
         <header class="section-header">
@@ -152,7 +156,7 @@
               <span id="recent-action-${index}">Xem hồ sơ</span>${arrow}
             </a>
           </li>`).join("")}
-        </ul>` : '<p class="admin-empty">Học kỳ này chưa có hồ sơ.</p>'}
+        </ul>` : '<p class="admin-empty">Chưa có hồ sơ.</p>'}
       </section>`;
   }
 
