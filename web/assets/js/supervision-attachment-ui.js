@@ -20,7 +20,13 @@
         <div class="supervision__file-picker">
           <input type="file" id="${id}" name="attachment" class="visually-hidden supervision__file-input"
             aria-labelledby="${id}-label" aria-describedby="${id}-hint ${id}-error">
-          <label for="${id}" class="supervision__button supervision__file-trigger">Chọn tệp</label>
+          <label for="${id}" class="supervision__button supervision__file-trigger">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 16V3m-6 6 6-6 6 6M5 16v5h14v-5" />
+            </svg>
+            <span>Chọn tệp</span>
+          </label>
         </div>
         <button type="button" class="supervision__button" data-remove-attachment hidden>Bỏ tệp đính kèm</button>
       </div>
