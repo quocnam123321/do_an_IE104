@@ -68,21 +68,23 @@
     const start = summary.querySelector("[data-round-start]");
     const end = summary.querySelector("[data-round-end]");
     function paint() {
-      const { rounds, unavailable } = academic.snapshot();
-      summary.hidden = unavailable || !rounds.length;
+      const { terms, rounds, unavailable } = academic.snapshot();
+      const termId = terms.includes(academic.currentTerm) ? academic.currentTerm : terms[0];
+      const termRounds = rounds.filter((round) => round.term === termId);
+      summary.hidden = unavailable || !termRounds.length;
       if (summary.hidden) {
         picker?.close();
         return;
       }
-      let current = rounds.find((round) => round.id === select.value);
+      let current = termRounds.find((round) => round.id === select.value);
       if (!current) {
-        const latest = [...rounds].sort((a, b) => b.term.localeCompare(a.term) || b.start.localeCompare(a.start));
+        const latest = [...termRounds].sort((a, b) => b.start.localeCompare(a.start));
         current = latest.find((round) => round.status === "open") || latest[0];
       }
-      const optionsKey = JSON.stringify(rounds.map(({ id, name, code }) => [id, name, code]));
+      const optionsKey = JSON.stringify(termRounds.map(({ id, name, code }) => [id, name, code]));
       if (select.dataset.rounds !== optionsKey) {
         picker?.close();
-        select.replaceChildren(...rounds.map(option));
+        select.replaceChildren(...termRounds.map(option));
         select.dataset.rounds = optionsKey;
       }
       select.value = current.id;
