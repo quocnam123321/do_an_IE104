@@ -107,14 +107,14 @@ async function showGoogle(config, onCredential, text = "continue_with") {
       let lastWidth;
       function renderButton() {
         const available = host.clientWidth || 240;
-        // Google limits the rendered width to 400px. Scale the control uniformly for the form.
-        const width = formButton ? Math.min(Math.floor(available / 1.1), 400) : Math.min(available, 320);
+        // Medium is the documented non-personalized button. Keep its native flow and scale uniformly.
+        const width = formButton ? Math.min(Math.floor(available / 1.5), 400) : Math.min(available, 320);
         if (formButton) host.style.setProperty("--google-button-scale", available / width);
         if (width === lastWidth) return;
         lastWidth = width;
         host.replaceChildren();
         google.accounts.id.renderButton(host, {
-          type: "standard", theme: "outline", shape: "rectangular", size: "large", text,
+          type: "standard", theme: "outline", shape: "rectangular", size: formButton ? "medium" : "large", text,
           logo_alignment: formButton ? "center" : "left", width: String(width),
           locale: document.documentElement.lang || "vi",
         });

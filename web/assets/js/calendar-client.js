@@ -105,3 +105,12 @@ export async function loadCalendarRequirement(projectId, requirementId) {
     throw new Error(calendarMessage(error));
   }
 }
+
+// Every selected item needs exactly one recognized successful result.
+export function calendarSyncComplete(selection, results) {
+  if (!Array.isArray(results) || !selection.length || selection.length !== results.length) return false;
+  const expected = new Set(selection.map(item => typeof item === 'string' ? item : item.id));
+  const returned = new Set(results.map(item => item?.id));
+  return expected.size === selection.length && returned.size === results.length &&
+    results.every(item => expected.has(item?.id) && ['added', 'updated', 'existing'].includes(item.status));
+}

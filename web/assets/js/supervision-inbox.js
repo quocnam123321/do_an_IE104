@@ -344,7 +344,10 @@
         form.reset();
         feedback.textContent = success;
         if (form === replyForm && store.canReply(record)) replyField.focus({ preventScroll: true });
-        else subject.focus({ preventScroll: true });
+        else {
+          subject.focus({ preventScroll: true });
+          if (form === decisionForm) globalThis.IE104.ui.operationSuccess('Đã lưu quyết định', success, { returnTo: subject });
+        }
       }
     } catch (error) {
       if (activeId === submissionId) threadError.textContent = error.message;

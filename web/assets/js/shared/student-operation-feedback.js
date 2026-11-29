@@ -1,5 +1,4 @@
 (() => {
-  if (!location.pathname.includes('/pages/sinh-vien/')) return;
   const app = globalThis.IE104 ||= {};
   app.ui ||= {};
   const dialog = document.createElement('dialog');
@@ -28,7 +27,7 @@
     next();
   });
   // Call only after the operation has completed, never on click or form validation.
-  app.ui.studentSuccess = (title, message, options = {}) => {
+  app.ui.operationSuccess = app.ui.studentSuccess = (title, message, options = {}) => {
     queue.push({ title, message, ...options });
     next();
   };

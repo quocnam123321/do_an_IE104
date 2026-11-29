@@ -38,7 +38,7 @@
       if (profileDetails.hasAttribute('data-content-pending') && databaseProfile) render({});
       status.textContent = failure.message;
       status.classList.add('profile-feedback-error');
-      open.disabled = !databaseProfile;
+      open.disabled = false;
       submit.disabled = true;
       return null;
     } finally {

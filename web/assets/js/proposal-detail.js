@@ -198,8 +198,8 @@
         if (reject) {
           rejectionSuccess.showModal();
         } else {
-          feedback.textContent = `Đã lưu quyết định duyệt ${decision.topicCode || id}.`;
-          feedback.focus();
+          feedback.textContent = 'Đã lưu quyết định duyệt.';
+          globalThis.IE104.ui.operationSuccess('Duyệt yêu cầu thành công', '', { returnTo: feedback });
         }
       } catch (failure) {
         error.textContent = failure.name === 'SecurityError' || failure.name === 'QuotaExceededError'

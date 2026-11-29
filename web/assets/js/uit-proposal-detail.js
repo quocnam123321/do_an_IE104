@@ -117,7 +117,7 @@
         await store.decide(id, reject ? 'rejected' : 'approved', reason.value);
         form.closest('dialog').close();
         feedback.textContent = `Đã lưu quyết định ${reject ? 'từ chối' : 'duyệt'} ${id} trong bản demo trên trình duyệt.`;
-        feedback.focus();
+        globalThis.IE104.ui.operationSuccess(reject ? 'Đã từ chối yêu cầu' : 'Duyệt yêu cầu thành công', '', { returnTo: feedback });
       } catch (failure) {
         error.textContent = failure.name === 'SecurityError' || failure.name === 'QuotaExceededError'
           ? 'Không lưu được quyết định. Hãy cho phép lưu trữ trên trình duyệt và thử lại. Chưa cập nhật kết quả.'

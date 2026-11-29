@@ -492,7 +492,7 @@
     const add = dialog.querySelector('.calendar-export__add');
     const closeButtons = Array.from(dialog.querySelectorAll('[data-calendar-export-close]'));
     const storageKey = 'ie104-calendar-selection-express';
-    const client = location.protocol === 'file:' ? null : import('./calendar-client.js?v=20261128-express');
+    const client = location.protocol === 'file:' ? null : import('./calendar-client.js?v=20261129-feedback');
     const request = client?.then(async (api) => {
       const user = await api.calendarSession();
       return { api, user };
@@ -628,10 +628,16 @@
           message = 'Đang mở trang xác nhận quyền của Google…';
           return;
         }
+        if (api.calendarSyncComplete(selection, response.results)) {
+          dialog.close();
+          globalThis.IE104.ui.studentSuccess('Đồng bộ Google Calendar thành công', 'Tất cả mốc đã chọn đã được thêm, cập nhật hoặc đã có trên Google Calendar.', { returnTo: trigger });
+          return;
+        }
         const statuses = ['added', 'existing', 'updated', 'failed'];
         const counts = statuses.map((status) => response.results.filter((result) => result.status === status).length);
         const labels = ['Đã thêm', 'Đã có', 'Đã cập nhật', 'Cần thử lại'];
         message = counts.map((number, index) => number ? `${labels[index]} ${number} mốc` : '').filter(Boolean).join(' · ');
+        if (counts[3] === 0) message += ' · Chưa xác nhận đầy đủ các mốc đã chọn. Hãy thử lại.';
         if (counts[3]) {
           const retryIds = new Set(response.results.filter(({ status }) => status === 'failed').map(({ id }) => id));
           const selectedToRetry = new Set(selected.filter((_, index) => {

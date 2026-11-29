@@ -24,6 +24,8 @@ test('queued successes keep their own close callback and return focus',()=>{
  app.ui.studentSuccess('First','Saved',{returnTo:target,onClose:()=>closed++});app.ui.studentSuccess('Second','Saved again');
  assert.equal(dialog.parts.h2.textContent,'First');dialog.click();assert.equal(closed,1);assert.equal(focused,1);assert.equal(dialog.parts.h2.textContent,'Second');assert.equal(dialog.open,true);dialog.close();assert.equal(dialog.open,false);assert.equal(closed,1);
 });
-test('student helper does not initialize or change lecturer pages',()=>{
- const {app,dialog}=setup('/pages/giang-vien/example.html');assert.equal(app,undefined);assert.equal(dialog,undefined);
+test('lecturer operations use the same queued feedback without opening it during initialization',()=>{
+ const {app,dialog}=setup('/pages/giang-vien/example.html');assert.equal(dialog.open,false);
+ app.ui.operationSuccess('Saved','');assert.equal(dialog.open,true);assert.equal(dialog.parts.h2.textContent,'Saved');
+ assert.equal(app.ui.operationSuccess,app.ui.studentSuccess);
 });

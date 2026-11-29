@@ -1,0 +1,61 @@
+/* Same compact feedback surface for every role. Business handlers decide when it opens. */
+body dialog.operation-feedback.operation-feedback {
+  position: fixed;
+  box-sizing: border-box;
+  width: min(28rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 2rem 1.5rem;
+  overflow: auto;
+  border: 0;
+  border-radius: var(--radius-surface, 12px);
+  background: var(--color-surface);
+  color: var(--color-foreground);
+  box-shadow: var(--shadow-floating);
+  text-align: center;
+}
+body dialog.operation-feedback::backdrop {
+  background: rgb(15 23 42 / .42);
+  backdrop-filter: blur(3px);
+}
+body dialog.operation-feedback > header,
+body dialog.operation-feedback :is(.profile-dialog__body, .student-operation-success__body, .invitation-dialog__body, .success-dialog__content) {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+body dialog.operation-feedback h2 {
+  margin: 1rem 0 0;
+  padding: 0;
+  color: var(--color-heading, var(--color-foreground));
+  font-size: var(--font-size-section-title, 1.25rem);
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+body dialog.operation-feedback p { margin: .75rem 0 0; line-height: 1.6; overflow-wrap: anywhere; }
+body dialog.operation-feedback p:empty { display: none; }
+body dialog.operation-feedback :is(.success-dialog__icon, .contact-result__icon) { display: none; }
+body dialog.operation-feedback .operation-feedback__check {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-inline: auto;
+  border-radius: 50%;
+  background: var(--green-100);
+  color: var(--color-success-fg);
+}
+body dialog.operation-feedback button:is([aria-label^="Đóng"], [aria-label^="Close"]) {
+  position: absolute;
+  inset-block-start: .375rem;
+  inset-inline-end: .375rem;
+  border-radius: var(--radius-control, 8px);
+}
+body dialog.operation-feedback .success-dialog__link { margin-top: 1rem; }
+@media (max-width: 35.99rem) {
+  body dialog.operation-feedback.operation-feedback { padding: 2rem 1.25rem 1.5rem; }
+}

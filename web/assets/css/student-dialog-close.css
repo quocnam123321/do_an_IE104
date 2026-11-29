@@ -1,4 +1,4 @@
-/* Loaded only by student pages. One drawn close icon for static and dynamic dialogs. */
+/* Shared large, thin close icon for static and dynamic dialogs across roles. */
 body :is(dialog, [popover]) button:is([aria-label^="Đóng"], [aria-label^="Close"]),
 body button.calendar-preview__close {
   display: inline-flex;

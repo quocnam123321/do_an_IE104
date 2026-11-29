@@ -16,6 +16,12 @@
   const fields = { name: document.getElementById('profile-full-name'), email: document.getElementById('profile-email'), phone: document.getElementById('profile-phone'), expertise: document.getElementById('profile-expertise') };
   const demoName = document.querySelector('meta[name="ie104-demo-lecturer"]')?.content;
   if (demoName) fields.name.readOnly = true;
+  const sampleIdentity = databaseProfile?.sampleIdentity ? {
+    id: app.data.currentLecturer.id,
+    faculty: app.data.currentLecturer.faculty || 'Khoa Khoa học và Kỹ thuật Thông tin',
+    department: app.data.currentLecturer.department || 'Thiết bị Di động và Công nghệ Web',
+    degree: app.data.currentLecturer.degree || 'Thạc sĩ',
+  } : {};
   let snapshot;
   let databaseState;
   let loadingProfile = false;
@@ -56,7 +62,7 @@
     open.disabled = true;
     try {
       const profile = await databaseProfile.read();
-      databaseState = { ...profile, id: databaseProfile.sampleIdentity ? app.data.currentLecturer.id : '' };
+      databaseState = { ...sampleIdentity, ...profile };
       message(status, '');
       return databaseState;
     } catch (failure) {
@@ -186,4 +192,5 @@
   if (databaseAvatar) window.addEventListener('focus', loadAvatar);
   if (databaseProfile) message(status, 'Đang tải…');
   void loadProfile();
+  void loadAvatar();
 })();

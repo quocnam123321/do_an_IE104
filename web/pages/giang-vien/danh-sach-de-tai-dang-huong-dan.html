@@ -8,7 +8,7 @@
     <title>Quản lý đề tài | Quản lý đồ án</title>
     <script src="../../assets/js/shared/theme.js?v=20261123-language"></script>
     <script defer src="../../assets/js/i18n/en-lecturer.js?v=20261125-filter-selection"></script>
-    <script defer src="../../assets/js/i18n/en-shared.js?v=20261128-round-lookup"></script>
+    <script defer src="../../assets/js/i18n/en-shared.js?v=20261129-feedback"></script>
     <script defer src="../../assets/js/shared/language.js"></script>
     <script defer src="../../assets/js/pages/admin/sample-data.js"></script>
     <script defer src="../../assets/js/pages/admin/academic-store.js"></script>
@@ -101,7 +101,12 @@
   <script src="../../assets/js/shared/logout.js?v=20261125-direct-logout" defer></script>
   <script src="../../assets/js/supervision-entry.js" defer></script>
   <script src="../../assets/js/services/project-invitation-identity.js?v=20261124-demo-invitation-polish" defer></script>
-</head>
+
+    <link rel="stylesheet" href="../../assets/css/student-dialog-close.css?v=20261129-feedback">
+    <link rel="stylesheet" href="../../assets/css/operation-feedback.css?v=20261129-feedback">
+    <script defer src="../../assets/js/shared/dialog-feedback.js?v=20261129-feedback"></script>
+    <script defer src="../../assets/js/shared/student-operation-feedback.js?v=20261129-feedback"></script>
+  </head>
 
   <body id="page-top" tabindex="-1" data-lecturer-list="supervised" class="teacher-workspace-page teacher-topic-list-page">
     <a class="skip-link" href="#main-content"> Chuyển đến nội dung chính </a>
@@ -1428,7 +1433,7 @@
                     </a>
                   </div>
                 </article>
-                
+
                 <article
                   class="topic-card"
                   aria-labelledby="uit-ISE-015"

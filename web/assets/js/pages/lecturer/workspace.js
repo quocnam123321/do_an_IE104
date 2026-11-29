@@ -83,7 +83,7 @@
       refresh();
       if (message !== null) notify(message || 'Đã lưu thay đổi trên trình duyệt này.');
       if (onSuccess) onSuccess(result);
-      else if (dialog) requestAnimationFrame(() => notice.focus({ preventScroll: true }));
+      else if (dialog) app.ui.operationSuccess(message || 'Đã lưu thay đổi', '', { returnTo: notice });
     } catch (failure) {
       const error = dialog?.querySelector('[data-teaching-error]');
       if (error) { error.textContent = failure.message; error.focus(); }

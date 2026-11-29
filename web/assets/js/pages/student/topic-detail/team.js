@@ -341,8 +341,8 @@
       memberDialog.close();
       refresh();
       const returnTo = addButton.disabled ? teamTitle : addButton;
-      if (state.databaseTeam) {
-        const title = editingMemberKey ? 'Đã cập nhật thành viên' : 'Đã thêm thành viên';
+      if (editingMemberKey) {
+        const title = 'Đã cập nhật thành viên';
         app.ui.studentSuccess(title, 'Danh sách thành viên đã được cập nhật.', { returnTo });
       } else {
         returnTo.focus({ preventScroll: true });

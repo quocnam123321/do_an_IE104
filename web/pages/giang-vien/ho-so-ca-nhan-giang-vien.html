@@ -10,7 +10,7 @@
     </title>
     <script src="../../assets/js/shared/theme.js?v=20261123-language"></script>
     <script defer src="../../assets/js/i18n/en-lecturer.js"></script>
-    <script defer src="../../assets/js/i18n/en-shared.js?v=20261128-profile"></script>
+    <script defer src="../../assets/js/i18n/en-shared.js?v=20261129-feedback"></script>
     <script defer src="../../assets/js/shared/language.js"></script>
     <script type="module" src="../../assets/js/shared/notification-bell.js"></script>
     <link rel="stylesheet" href="../../assets/css/tokens.css?v=20261123-theme" />
@@ -24,11 +24,16 @@
 <script src="../../assets/js/data/proposal-actors.js" defer></script>
 <script src="../../assets/js/services/lecturer-profile-service.js?v=20261128-profile" defer></script>
     <script src="../../assets/js/services/account-password.js?v=20261128-default-password" defer></script>
-    <script src="../../assets/js/pages/common/profile-feedback.js?v=20261128-profile" defer></script>
-<script src="../../assets/js/pages/lecturer/profile.js?v=20261128-profile" defer></script>
+    <script src="../../assets/js/pages/common/profile-feedback.js?v=20261129-feedback" defer></script>
+<script src="../../assets/js/pages/lecturer/profile.js?v=20261129-feedback" defer></script>
   <link rel="stylesheet" href="../../assets/css/project-footer.css" />
     <script src="../../assets/js/shared/logout.js?v=20261125-direct-logout" defer></script>
     <script type="module" src="../../assets/js/auth-pages.js"></script>
+
+    <link rel="stylesheet" href="../../assets/css/student-dialog-close.css?v=20261129-feedback">
+    <link rel="stylesheet" href="../../assets/css/operation-feedback.css?v=20261129-feedback">
+    <script defer src="../../assets/js/shared/dialog-feedback.js?v=20261129-feedback"></script>
+    <script defer src="../../assets/js/shared/student-operation-feedback.js?v=20261129-feedback"></script>
   </head>
   <body id="page-top" tabindex="-1" class="lecturer-profile-page">
     <a class="skip-link" href="#main-content">
@@ -279,7 +284,7 @@
         </p>
         <p id="lecturer-profile-error" role="alert" tabindex="-1" hidden></p>
         <div class="profile-edit__actions">
-          <button type="button" command="close" commandfor="profile-edit-dialog">Hủy</button>
+
           <button type="reset">Đặt lại</button>
           <button data-profile-save disabled="" type="submit">Lưu thay đổi</button>
         </div>
@@ -290,7 +295,7 @@
       <header><h2 id="change-password-title">Đổi mật khẩu</h2><button type="button" commandfor="change-password-dialog" command="close" aria-label="Đóng hộp thoại đổi mật khẩu">×</button></header>
       <form id="change-password-form" class="change-password-form" method="dialog">
         <div class="profile-dialog__body"><div class="password-field"><label for="current-password">Mật khẩu hiện tại</label><div class="password-input"><input id="current-password" autofocus name="current-password" type="password" autocomplete="current-password" required aria-describedby="change-password-notice change-password-error" /><button type="button" class="change-password-form__visibility password-toggle" aria-controls="current-password" aria-label="Hiện mật khẩu hiện tại"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><div class="password-field"><label for="new-password">Mật khẩu mới</label><div class="password-input"><input id="new-password" name="new-password" type="password" autocomplete="new-password" required aria-describedby="change-password-notice change-password-error" /><button type="button" class="change-password-form__visibility password-toggle" aria-controls="new-password" aria-label="Hiện mật khẩu mới"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><div class="password-field"><label for="confirm-new-password">Xác nhận mật khẩu mới</label><div class="password-input"><input id="confirm-new-password" name="confirm-new-password" type="password" autocomplete="new-password" required aria-describedby="change-password-notice change-password-error" /><button type="button" class="change-password-form__visibility password-toggle" aria-controls="confirm-new-password" aria-label="Hiện xác nhận mật khẩu mới"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><p id="change-password-notice">Mật khẩu mới cần từ 8 đến 128 ký tự.</p><p id="change-password-error" role="alert"></p></div>
-        <footer class="change-password-dialog__actions"><button type="button" commandfor="change-password-dialog" command="close">Hủy</button><button class="change-password-dialog__submit" type="submit" disabled>Đổi mật khẩu</button></footer>
+        <footer class="change-password-dialog__actions"><button class="change-password-dialog__submit" type="submit" disabled>Đổi mật khẩu</button></footer>
       </form>
     </dialog>
     <footer class="project-footer">
