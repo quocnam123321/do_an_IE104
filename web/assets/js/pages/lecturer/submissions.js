@@ -154,13 +154,6 @@
     });
   }
 
-  function reopenSubmissions(item) {
-    modal('Mở nhận bài', 'Xác nhận', body => {
-      body.append(el('p', item ? `Mở nhận bài cho yêu cầu “${item.title}”?` : 'Mở nhận bài cho toàn bộ đề tài?'));
-    }, (_, snapshot) => service.setLocked(snapshot.projectId, item?.id || null, false,
-      snapshot.submissionsRevision ?? snapshot.revision),
-    ui.state.submissionsRevision === undefined ? undefined : 'Đã mở nhận bài.');
-  }
   function submissionTime(value) {
     const time = el('time', ui.date(value).replace(' - ', ' · '));
     time.dateTime = value;
@@ -259,12 +252,6 @@
     }
 
     const footer = el('footer', '', 'topic-dialog__actions');
-    if (item.locked) {
-      footer.append(button('Mở nhận bài', () => {
-        dialog.close();
-        reopenSubmissions(item);
-      }, !state.canManageRequirements));
-    }
     const edit = button('Sửa yêu cầu', () => {
       dialog.close();
       editRequirement(item);
@@ -378,9 +365,6 @@
     const create = button('+ Tạo yêu cầu', () => editRequirement(null), !state.canManageRequirements);
     create.classList.add('workflow-primary-action');
     toolbar.append(mode, create);
-    if (state.submissionsLocked && state.canManageRequirements && !state.readOnly) {
-      toolbar.append(button('Mở nhận bài toàn đề tài', () => reopenSubmissions(null)));
-    }
     const requirements = state.requirements.filter(item => !item.deletedAt);
     const activeRequirements = new Map(requirements.map(item => [item.id, item]));
     const local = uploads.filter(item => activeRequirements.has(item.requirementId) && item.files?.length)
