@@ -37,7 +37,9 @@ contactRouter.post("/", sameOrigin, rateLimit({
 });
 
 export async function listContactRequests() {
-  const { rows } = await pool.query("SELECT " + columns + " FROM contact_requests ORDER BY sent_at DESC,id DESC");
+  const { rows } = await pool.query(`
+    SELECT ${columns} FROM contact_requests WHERE NOT is_sample ORDER BY sent_at DESC,id DESC
+  `);
   return rows;
 }
 

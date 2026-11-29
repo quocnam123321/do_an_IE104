@@ -24,7 +24,7 @@ Object.assign(globalThis.ie104English ??= {}, {
   "Không thể cấp mã đặt lại mật khẩu. Vui lòng thử lại.": "Could not issue a password reset code. Try again.",
   "Yêu cầu liên hệ": "Contact requests",
   "Yêu cầu liên hệ | Quản lý đồ án": "Contact requests | Project Management",
-  "Dữ liệu mẫu và lời nhắn lưu trên trình duyệt này.": "Sample data and messages stored in this browser.",
+  "Lời nhắn lưu trên trình duyệt này.": "Messages stored in this browser.",
   "Nộp đề cương đồ án tốt nghiệp": "Submit graduation project outline",
   "Nộp đề cương khóa luận tốt nghiệp": "Submit graduation thesis outline",
   "Đăng ký đề tài đồ án IE207 và DS207": "Register an IE207 or DS207 project topic",

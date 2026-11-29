@@ -5,27 +5,19 @@
   const statuses = ["new", "processing", "resolved"];
   const connected = Boolean(document.querySelector('meta[name="ie104-website-db"]'));
   const remote = async (path, options) => (await import("../services/website-data-api.js")).websiteData(path, options);
-  const samples = [
-    { subject: "Không đăng nhập được", name: "Nguyễn Minh Anh", role: "guest",
-      email: "minh.anh@example.com", phone: "", sentAt: "2026-11-28T10:40:00+07:00", status: "new",
-      message: "Em đã thử đặt lại mật khẩu nhưng vẫn chưa đăng nhập được. Nhờ quản trị viên hỗ trợ giúp em." },
-    { subject: "Hỏi về hạn đăng ký đề tài", name: "Trần Nhật Minh", role: "student",
-      email: "nhat.minh@example.com", phone: "", sentAt: "2026-11-28T09:15:00+07:00", status: "processing",
-      message: "Em muốn hỏi đợt đăng ký đề tài học kỳ này sẽ đóng vào ngày nào ạ?" },
-    { subject: "Góp ý về trang thông báo", name: "Lê Thanh Hà", role: "guest",
-      email: "thanh.ha@example.com", phone: "", sentAt: "2026-11-27T16:20:00+07:00", status: "new",
-      message: "Mình mong có thể tìm các thông báo theo tiêu đề dễ hơn trên điện thoại." },
-    { subject: "Cập nhật thông tin môn học", name: "Phạm Ngọc Linh", role: "lecturer",
-      email: "ngoc.linh@example.com", phone: "", sentAt: "2026-11-27T14:30:00+07:00", status: "resolved",
-      message: "Nhờ cập nhật tên môn học trong đợt đăng ký sắp tới." },
-  ];
+  // Existing browser databases may contain these records from the original seed.
+  const sampleDatesByEmail = new Map([
+    ["minh.anh@example.com", "2026-11-28T10:40:00+07:00"],
+    ["nhat.minh@example.com", "2026-11-28T09:15:00+07:00"],
+    ["thanh.ha@example.com", "2026-11-27T16:20:00+07:00"],
+    ["ngoc.linh@example.com", "2026-11-27T14:30:00+07:00"],
+  ]);
 
   function openDatabase() {
     return new Promise((resolve, reject) => {
       const request = indexedDB.open(databaseName, 1);
       request.onupgradeneeded = () => {
-        const store = request.result.createObjectStore(storeName, { keyPath: "id", autoIncrement: true });
-        for (const sample of samples) store.add({ ...sample, revision: 0 });
+        request.result.createObjectStore(storeName, { keyPath: "id", autoIncrement: true });
       };
       request.onerror = () => reject(request.error);
       request.onsuccess = () => {
@@ -55,7 +47,9 @@
     if (connected) return remote("auth/admin/contacts").then(result => result.requests);
     return transact("readonly", (store, result) => {
       const request = store.getAll();
-      request.onsuccess = () => result(request.result);
+      request.onsuccess = () => result(request.result.filter(entry =>
+        !sampleDatesByEmail.has(entry.email) || sampleDatesByEmail.get(entry.email) !== entry.sentAt
+      ));
     });
   }
 
