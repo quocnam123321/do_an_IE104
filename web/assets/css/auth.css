@@ -330,14 +330,6 @@
   margin-inline-end: calc(var(--recovery-illustration-size) * -0.12);
 }
 
-.signup-panel__preferences {
-  justify-content: flex-start;
-  margin-block-start: var(--space-3);
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-
 .signup-panel .database-auth-form {
   gap: clamp(0.75rem, 1.15vw, 1.125rem);
 }
