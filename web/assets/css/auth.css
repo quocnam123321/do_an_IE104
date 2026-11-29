@@ -330,6 +330,14 @@
   margin-inline-end: calc(var(--recovery-illustration-size) * -0.12);
 }
 
+.signup-panel__preferences {
+  justify-content: flex-start;
+  margin-block-start: var(--space-3);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
 .signup-panel .database-auth-form {
   gap: clamp(0.75rem, 1.15vw, 1.125rem);
 }
@@ -393,19 +401,6 @@
 .signup-panel .form-result {
   color: var(--color-success-fg);
   background: var(--color-success-bg);
-}
-
-.common-page .signup-footer__preferences .theme-toggle {
-  border-color: var(--project-footer-border);
-  color: var(--project-footer-text);
-}
-
-.common-page .signup-footer__preferences .theme-toggle:hover {
-  background: color-mix(in srgb, var(--project-footer-text) 14%, transparent);
-}
-
-.signup-footer__preferences .theme-toggle:focus-visible {
-  outline-color: var(--project-footer-text);
 }
 
 .recovery-otp {
