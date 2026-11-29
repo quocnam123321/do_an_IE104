@@ -482,15 +482,15 @@
   }
 }
 
-/* Menu sinh viên theo mẫu tài khoản giảng viên. */
-.site-header .account-menu--student .account-menu__disclosure > :is(.account-menu__list, .account-menu__panel) {
+/* Menu tài khoản của sinh viên và giảng viên. */
+.site-header :is(.account-menu--student, .account-menu--lecturer) .account-menu__disclosure > :is(.account-menu__list, .account-menu__panel) {
   z-index: var(--z-dropdown);
   inset-inline: auto 0;
   border: 1px solid var(--color-border);
   border-radius: var(--card-radius);
 }
 
-.site-header .account-menu--student :is(.account-menu__profile, .account-menu__logout) {
+.site-header :is(.account-menu--student, .account-menu--lecturer) :is(.account-menu__profile, .account-menu__logout) {
   display: flex;
   align-items: center;
   padding: var(--space-2) var(--space-3);
@@ -499,25 +499,27 @@
   white-space: normal;
 }
 
-.site-header .account-menu--student .account-menu__logout:disabled {
+.site-header :is(.account-menu--student, .account-menu--lecturer) .account-menu__logout:disabled {
   color: var(--color-disabled-fg);
 }
 
 @media (width < 68rem) {
-  .site-header .site-header__inner--theme:has(> .site-preferences + .account-menu--student) {
+  .site-header .site-header__inner--theme:has(> .site-preferences + :is(.account-menu--student, .account-menu--lecturer)) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
     column-gap: var(--space-2);
 
     > .site-brand { justify-self: start; }
     > .site-preferences { grid-column: 2; }
-    > .account-menu--student { grid-column: 3; margin-inline-start: 0; }
+    > :is(.account-menu--student, .account-menu--lecturer) { grid-column: 3; margin-inline-start: 0; }
     > .site-navigation { grid-column: 1 / -1; }
   }
+
+  .site-header__inner:has(> .account-menu--lecturer) .site-navigation .main-nav__chevron { display: none; }
 }
 
 @media (width < 28rem) {
-  .site-header .site-header__inner--theme:has(> .site-preferences + .account-menu--student) {
+  .site-header .site-header__inner--theme:has(> .site-preferences + :is(.account-menu--student, .account-menu--lecturer)) {
     > .site-brand { grid-column: 1 / -1; }
   }
 }
@@ -712,11 +714,11 @@
   color: var(--header-foreground);
 }
 .site-header .account-menu__chevron { color: var(--header-foreground); }
-.account-menu--student .account-menu__toggle { border-radius: var(--control-radius); }
-.account-menu--student .account-menu__toggle::after { content: none; }
-.account-menu--student .account-menu__avatar svg { width: 1.25rem; height: 1.25rem; }
-.account-menu--student .account-menu__chevron { width: 1rem; height: 1rem; }
-.account-menu--student .account-menu__disclosure[open] .account-menu__chevron { transform: rotate(180deg); }
+:is(.account-menu--student, .account-menu--lecturer) .account-menu__toggle { border-radius: var(--control-radius); }
+:is(.account-menu--student, .account-menu--lecturer) .account-menu__toggle::after { content: none; }
+:is(.account-menu--student, .account-menu--lecturer) .account-menu__avatar svg { width: 1.25rem; height: 1.25rem; }
+:is(.account-menu--student, .account-menu--lecturer) .account-menu__chevron { width: 1rem; height: 1rem; }
+:is(.account-menu--student, .account-menu--lecturer) .account-menu__disclosure[open] .account-menu__chevron { transform: rotate(180deg); }
 .site-header .account-menu__disclosure[open] .account-menu__avatar {
   border-color: var(--header-foreground);
   color: var(--header-foreground);

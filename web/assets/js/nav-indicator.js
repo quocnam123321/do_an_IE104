@@ -5,7 +5,9 @@
     const link = event.target.closest('.main-nav a[aria-current="page"], .mobile-nav a[aria-current="page"]');
     if (!link || link.target || link.hasAttribute('download') || link.href !== location.href) return;
     event.preventDefault();
-    const menu = link.closest('.mobile-nav__disclosure');
+    const menu = link.closest('.mobile-nav__disclosure') ||
+      (window.matchMedia('(width < 68rem)').matches &&
+        link.closest('.site-navigation:has(~ .account-menu--lecturer)'));
     if (menu) {
       menu.open = false;
       menu.querySelector('summary')?.focus({ preventScroll: true });

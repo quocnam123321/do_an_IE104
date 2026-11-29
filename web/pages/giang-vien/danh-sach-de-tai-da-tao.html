@@ -16,13 +16,13 @@
     <script type="module" src="../../assets/js/shared/notification-bell.js"></script>
     <link rel="stylesheet" href="../../assets/css/tokens.css?v=20261123-theme">
     <link rel="stylesheet" href="../../assets/css/base.css?v=20261123-language">
-    <link rel="stylesheet" href="../../assets/css/components.css?v=20261125-account-pagination">
+    <link rel="stylesheet" href="../../assets/css/components.css?v=20261129-lecturer-mobile-header">
     <link rel="stylesheet" href="../../assets/css/notification-bell.css" />
-    <link rel="stylesheet" href="../../assets/css/teacher-layout.css?v=20261126-lecturer-heading">
+    <link rel="stylesheet" href="../../assets/css/teacher-layout.css?v=20261129-lecturer-mobile-header">
     <link rel="stylesheet" href="../../assets/css/teacher-supervised-topics.css?v=20261126-lecturer-heading">
     <link rel="stylesheet" href="../../assets/css/teacher-created-topics.css?v=20261123-registration-sync">
     <link rel="stylesheet" href="../../assets/css/topic-filter-panel.css?v=20261125-filter-selection">
-    <script src="../../assets/js/nav-indicator.js" defer=""></script>
+    <script src="../../assets/js/nav-indicator.js?v=20261129-lecturer-mobile-header" defer=""></script>
 
     <link rel="stylesheet" href="../../assets/css/topic-media-shared.css" />
     <script src="../../assets/js/uit-lecturer-catalog.js?v=20261125-proposal-outline" defer></script>
@@ -78,6 +78,13 @@
           <span class="site-brand__name">QUẢN LÝ ĐỒ ÁN VÀ<br>KHÓA LUẬN TỐT NGHIỆP</span>
         </a>
 
+        <details class="site-navigation" open>
+          <summary class="site-navigation__toggle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            Menu
+          </summary>
         <nav class="main-nav" aria-label="Điều hướng giảng viên" data-nav-indicator="">
           <ul class="main-nav__list">
             <li class="main-nav__item">
@@ -115,9 +122,10 @@
             </li>
           </ul>
         </nav>
+        </details>
 
         <!-- Menu tài khoản dùng hành vi đóng/mở tự nhiên của HTML. -->
-        <div class="account-menu">
+        <div class="account-menu account-menu--lecturer">
           <details class="account-menu__disclosure">
             <summary class="account-menu__toggle" aria-label="Mở menu tài khoản giảng viên">
               <span class="account-menu__avatar" aria-hidden="true">
@@ -144,62 +152,6 @@
           </details>
         </div>
 
-        <!-- Menu thu gọn trên điện thoại bằng details/summary thuần HTML -->
-        <div class="mobile-nav">
-          <details class="mobile-nav__disclosure">
-            <summary class="mobile-nav__toggle">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 6h16M4 12h16M4 18h16"></path>
-              </svg>
-              <span>Menu</span>
-            </summary>
-            <div class="mobile-nav__panel">
-              <nav aria-label="Điều hướng giảng viên trên điện thoại">
-                <ul class="mobile-nav__list">
-                  <li>
-                    <a class="mobile-nav__link" href="tong-quan-giang-vien.html">Tổng quan</a>
-                  </li>
-                  <li>
-                    <a class="mobile-nav__link" href="danh-sach-de-tai-dang-huong-dan.html" aria-current="location">Quản lý đề tài</a>
-                  </li>
-                  <li>
-                    <a class="mobile-nav__link" href="yeu-cau-cho-duyet.html">Yêu cầu chờ duyệt</a>
-                  </li>
-                </ul>
-                <div class="mobile-nav__section">
-                  <p class="mobile-nav__section-title">Chung</p>
-                  <ul class="mobile-nav__list">
-                    <li>
-                      <a class="mobile-nav__link" href="../chung/gioi-thieu.html">Giới thiệu</a>
-                    </li>
-                    <li>
-                      <a class="mobile-nav__link" href="../chung/thong-bao.html">Thông báo</a>
-                    </li>
-                    <li>
-                      <a class="mobile-nav__link" href="../chung/huong-nghien-cuu.html">Hướng nghiên cứu</a>
-                    </li>
-                    <li>
-                      <a class="mobile-nav__link" href="../chung/lien-he.html">Liên hệ</a>
-                    </li>
-                  </ul>
-                </div>
-                <div class="mobile-nav__section">
-                  <p class="mobile-nav__section-title">Tài khoản giảng viên</p>
-                  <ul class="mobile-nav__list">
-                    <li>
-                      <a class="mobile-nav__link" href="ho-so-ca-nhan-giang-vien.html">Hồ sơ cá nhân</a>
-                    </li>
-                    <li>
-                      <button class="mobile-nav__logout" type="button" disabled="" aria-controls="logout-dialog">
-                        Đăng xuất
-                      </button>
-                    </li>
-                  </ul>
-                </div>
-              </nav>
-            </div>
-          </details>
-        </div>
       </div>
     </header>
     <dialog id="logout-dialog" class="confirmation-dialog" aria-labelledby="logout-title">

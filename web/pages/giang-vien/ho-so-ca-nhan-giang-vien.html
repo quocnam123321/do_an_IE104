@@ -15,9 +15,9 @@
     <script type="module" src="../../assets/js/shared/notification-bell.js"></script>
     <link rel="stylesheet" href="../../assets/css/tokens.css?v=20261123-theme" />
     <link rel="stylesheet" href="../../assets/css/base.css?v=20261123-language" />
-    <link rel="stylesheet" href="../../assets/css/components.css?v=20261125-account-menu-2" />
+    <link rel="stylesheet" href="../../assets/css/components.css?v=20261129-lecturer-mobile-header" />
     <link rel="stylesheet" href="../../assets/css/notification-bell.css" />
-    <script src="../../assets/js/nav-indicator.js" defer></script>
+    <script src="../../assets/js/nav-indicator.js?v=20261129-lecturer-mobile-header" defer></script>
     <script src="../../assets/js/dialog-commands.js" defer></script>
   <link rel="stylesheet" href="../../assets/css/ho-so-ca-nhan.css?v=20261128-profile">
 <link rel="stylesheet" href="../../assets/css/lecturer-profile.css?v=20261128-profile">
@@ -98,7 +98,7 @@
           </ul>
         </nav>
         </details>
-        <div class="account-menu">
+        <div class="account-menu account-menu--lecturer">
           <details class="account-menu__disclosure">
             <summary class="account-menu__toggle" aria-label="Mở menu tài khoản giảng viên">
               <span class="account-menu__avatar" aria-hidden="true">
@@ -107,6 +107,9 @@
                   <path d="M5.5 20a6.5 6.5 0 0 1 13 0"></path>
                 </svg>
               </span>
+              <svg aria-hidden="true" class="account-menu__chevron" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
             </summary>
             <div class="account-menu__panel">
               <ul class="account-menu__list">
