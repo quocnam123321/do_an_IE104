@@ -4,3 +4,4 @@
 .student-profile-page [aria-invalid="true"] { border-color: var(--color-danger-fg); }
 .student-profile-page .profile-dialog { max-height: calc(100svh - 2rem); overflow-y: auto; }
 .student-profile-page #avatar-preview { object-fit: cover; }
+.student-profile-page .password-toggle[aria-pressed="true"] .password-toggle__slash { display: none; }
