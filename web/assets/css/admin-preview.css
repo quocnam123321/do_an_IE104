@@ -364,6 +364,15 @@
   background: transparent;
 }
 
+.admin-preview .topic-status__legend a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.admin-preview .topic-status__legend a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
 .admin-preview .section-header svg,
 .admin-button svg {
   flex-shrink: 0;
