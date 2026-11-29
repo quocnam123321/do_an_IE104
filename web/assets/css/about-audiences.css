@@ -65,10 +65,6 @@
   gap: var(--space-8);
   min-height: 0;
 }
-.about-audiences .about-audience__content--stacked {
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-6);
-}
 .about-audiences .about-audience__preview {
   container-type: inline-size;
   margin: 0;
@@ -77,16 +73,16 @@
   background: var(--color-surface);
   box-shadow: 0 8px 20px rgb(15 23 42 / 0.08);
 }
-.about-audience__content--stacked .about-audience__preview {
-  width: min(100%, 44rem);
-  margin-inline: auto;
-}
 .about-audiences .about-audience__preview > figcaption {
   min-height: 0;
   padding: 0;
   border: 0;
 }
 .about-audiences .about-audience__preview > figcaption::before { display: none; }
+.about-audience__preview-frame {
+  position: relative;
+  overflow: hidden;
+}
 .about-audience__preview-image {
   display: block;
   width: 100%;
@@ -96,6 +92,25 @@
 :root:not(:lang(en)) .about-audience__preview-image[data-language="en"] {
   display: none;
 }
+.about-audience__preview-frame [data-image-spotlight] {
+  position: absolute;
+  border-radius: var(--radius-control);
+  outline: 2px solid var(--color-focus);
+  box-shadow: 0 0 0 100vmax rgb(255 255 255 / 0.56);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Tọa độ tương đối trong ảnh Tổng quan quản trị. Vị trí mục điều hướng thay đổi theo ngôn ngữ. */
+[data-image-spotlight="accounts"] { inset: 2.37% 61.10% 93.76% 32.60%; }
+[data-image-spotlight="rounds"] { inset: 79.28% 7.78% 1.39%; }
+[data-image-spotlight="topics"] { inset: 50.60% 7.78% 22.87%; }
+[data-image-spotlight="notices"] { inset: 2.37% 31.48% 93.76% 61.68%; }
+[data-image-spotlight="contacts"] { inset: 2.37% 22.22% 93.76% 69.07%; }
+:root:lang(en) [data-image-spotlight="accounts"] { inset-inline: 28.57% 65.20%; }
+:root:lang(en) [data-image-spotlight="notices"] { inset-inline: 60.20% 30.42%; }
+:root:lang(en) [data-image-spotlight="contacts"] { inset-inline: 70.14% 19.84%; }
+
 .about-audiences .about-audience__preview > .about-audience__image-caption {
   padding: var(--space-2) var(--space-3);
   border-top: 1px solid var(--color-border);
@@ -117,9 +132,6 @@
   border-radius: var(--radius-surface);
   background: var(--color-surface);
   box-shadow: 0 6px 14px rgb(15 23 42 / 0.07);
-}
-.about-audience__content--stacked .about-audience__benefits li {
-  padding: var(--space-4);
 }
 .about-audiences .about-audience__benefits strong {
   display: block;
@@ -306,6 +318,14 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  [data-active-spotlight="accounts"] [data-image-spotlight="accounts"],
+  [data-active-spotlight="rounds"] [data-image-spotlight="rounds"],
+  [data-active-spotlight="topics"] [data-image-spotlight="topics"],
+  [data-active-spotlight="notices"] [data-image-spotlight="notices"],
+  [data-active-spotlight="contacts"] [data-image-spotlight="contacts"] {
+    opacity: 1;
+  }
+
   .about-audiences .about-audience__benefits li:hover {
     border-color: var(--color-primary);
     box-shadow: 0 12px 26px rgb(29 78 216 / 0.12);
@@ -344,6 +364,10 @@
   .audience-benefit-icon {
     transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 220ms ease;
+  }
+
+  .about-audience__preview-frame [data-image-spotlight] {
+    transition: opacity 220ms ease;
   }
 
   .audience-dashboard [data-spotlight-panel],
