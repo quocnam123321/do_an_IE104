@@ -10,7 +10,7 @@
     />
     <title>Quên mật khẩu | Quản lý đồ án và khóa luận</title>
     <script src="../../assets/js/shared/theme.js?v=20261123-language"></script>
-    <script defer src="../../assets/js/i18n/en-public.js?v=20261128-demo-password"></script>
+    <script defer src="../../assets/js/i18n/en-public.js?v=20261129-recovery-notice"></script>
     <script defer src="../../assets/js/i18n/en-shared.js"></script>
     <script defer src="../../assets/js/shared/language.js"></script>
     <link rel="stylesheet" href="../../assets/css/tokens.css?v=20261123-theme" />
@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="../../assets/css/auth.css?v=20261128-recovery" />
     <script src="../../assets/js/password-toggle.js?v=20261119-recovery-reset" defer></script>
     <link rel="stylesheet" href="../../assets/css/database-auth.css" />
-    <script defer src="../../assets/js/recovery-otp.js?v=20261128-demo-password"></script>
+    <script defer src="../../assets/js/recovery-otp.js?v=20261129-recovery-notice"></script>
     <script type="module" src="../../assets/js/auth-pages.js?v=20261129-input-parity"></script>
     <link rel="stylesheet" href="../../assets/css/project-footer.css" />
 
@@ -90,7 +90,10 @@
             <p id="recovery-help" data-recovery-step="email">Nhập địa chỉ email để trải nghiệm luồng quên mật khẩu.</p>
             <p id="recovery-otp-help" data-recovery-step="otp" hidden>Nhập 6 chữ số bất kỳ để tiếp tục.</p>
             <p id="recovery-reset-help" data-recovery-step="reset" hidden>Nhập và xác nhận mật khẩu mới để hoàn tất bản demo.</p>
-            <p id="recovery-reset-result" data-recovery-step="done" hidden>Bạn đã hoàn tất các bước đặt lại mật khẩu trong bản demo.</p>
+            <p id="recovery-reset-result" data-recovery-step="done" hidden>
+              Đây là bản demo. Mật khẩu của tài khoản đã đăng ký vẫn giữ nguyên. Hãy dùng tên đăng nhập và mật khẩu ban đầu để đăng nhập.
+              <span id="recovery-demo-login-help"></span>
+            </p>
           </div>
           <img src="../../assets/images/recovery-lock.png" width="384" height="384" alt="" />
         </div>

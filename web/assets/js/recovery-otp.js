@@ -17,7 +17,7 @@
   const save = document.getElementById("recovery-save-password");
   const saveError = document.getElementById("recovery-save-error");
   const resultTitle = document.getElementById("recovery-result-title");
-  const result = document.getElementById("recovery-reset-result");
+  const demoLoginHelp = document.getElementById("recovery-demo-login-help");
   const returnLink = document.getElementById("recovery-reset-return");
   let saving = false;
 
@@ -140,7 +140,7 @@
     try {
       if (await saveDemoPassword()) {
         resultTitle.textContent = "Đã lưu mật khẩu demo";
-        result.textContent = "Dùng email vừa nhập và mật khẩu mới để đăng nhập Sinh viên demo trên trình duyệt này.";
+        demoLoginHelp.textContent = "Dùng email vừa nhập và mật khẩu mới để đăng nhập Sinh viên demo trên trình duyệt này.";
       }
       emailForm.reset();
       resetForm.reset();
