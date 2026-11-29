@@ -20,6 +20,119 @@
     <circle cx="12" cy="7" r="4"/>
   </svg>`;
   let catalog;
+  let renderedMarkup;
+  let updateChartHighlight;
+  let donutSwept = false;
+  const revealedSections = new Set();
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  const overviewObserver = typeof IntersectionObserver === "function" ? new IntersectionObserver((entries, observer) => {
+    for (const { target, isIntersecting, intersectionRatio } of entries) {
+      const isChart = target.classList.contains("admin-donut");
+      if (!isIntersecting || intersectionRatio < (isChart ? 0.25 : 0.12)) continue;
+
+      if (isChart) {
+        observer.unobserve(target);
+        donutSwept = true;
+        if (motion.matches) target.classList.add("is-sweeping");
+        target.classList.remove("admin-donut--awaiting");
+      } else {
+        revealSection(target);
+      }
+    }
+  }, { threshold: [0.12, 0.25] }) : null;
+
+  function revealSection(section) {
+    revealedSections.add(section.id);
+    section.classList.add("is-visible");
+    overviewObserver?.unobserve(section);
+  }
+
+  function setupOverviewEffects(counts, total) {
+    const chart = document.querySelector(".admin-donut");
+    if (!chart) return;
+
+    const circles = [...chart.querySelectorAll("circle")];
+    const legend = view.querySelector(".topic-status__legend");
+    const rows = [...legend.children];
+    const readout = chart.querySelector(".topic-status__readout");
+    const lines = [...readout.querySelectorAll("tspan")];
+    const value = readout.querySelector(".topic-status__readout-value");
+    const percentage = readout.querySelector(".topic-status__readout-percent");
+    let hovered = null;
+    let focused = null;
+    let pinned = null;
+
+    function highlight() {
+      const index = hovered ?? focused ?? pinned;
+      const count = index === null ? 0 : counts[topicStatuses[index]];
+      const active = count > 0;
+      chart.classList.toggle("is-slice-active", active);
+      legend.classList.toggle("has-active", active);
+      circles.forEach((circle, offset) => circle.classList.toggle("is-active", active && offset === index));
+      rows.forEach((row, offset) => row.classList.toggle("is-active", active && offset === index));
+      readout.classList.toggle("is-visible", active);
+      if (!active) return;
+
+      const label = rows[index].querySelector("a").textContent.trim();
+      const words = label.split(/\s+/);
+      const split = label.length > 12 && words.length > 1 ? Math.ceil(words.length / 2) : 0;
+      lines[0].textContent = split ? words.slice(0, split).join(" ") : "";
+      lines[1].textContent = split ? words.slice(split).join(" ") : label;
+      value.textContent = count;
+      percentage.textContent = new Intl.NumberFormat(document.documentElement.lang, {
+        style: "percent", maximumFractionDigits: 1,
+      }).format(count / total);
+    }
+    updateChartHighlight = highlight;
+
+    rows.forEach((row, index) => {
+      const link = row.querySelector("a");
+      const circle = circles[index];
+      for (const target of [row, circle]) {
+        target.addEventListener("pointerenter", (event) => {
+          if (event.pointerType === "touch") return;
+          hovered = index;
+          highlight();
+        });
+        target.addEventListener("pointerleave", () => {
+          hovered = null;
+          highlight();
+        });
+      }
+      link.addEventListener("focus", () => {
+        focused = index;
+        highlight();
+      });
+      link.addEventListener("blur", () => {
+        focused = null;
+        highlight();
+      });
+    });
+
+    chart.addEventListener("click", (event) => {
+      const index = circles.indexOf(event.target);
+      pinned = index < 0 || pinned === index ? null : index;
+      highlight();
+    });
+
+    if (!overviewObserver) return;
+    overviewObserver.disconnect();
+    if (total && !donutSwept) {
+      chart.classList.add("admin-donut--awaiting");
+      const finishSweep = () => chart.classList.remove("is-sweeping");
+      chart.addEventListener("animationend", finishSweep, { once: true });
+      chart.addEventListener("animationcancel", finishSweep, { once: true });
+      overviewObserver.observe(chart);
+    }
+    view.querySelectorAll(".fade-in-up").forEach((section) => {
+      if (revealedSections.has(section.id)) return;
+      section.classList.add("is-animated");
+      section.addEventListener("focusin", () => revealSection(section), { once: true });
+      overviewObserver.observe(section);
+    });
+  }
+
+  document.addEventListener("ie104:languagechange", () => updateChartHighlight?.());
 
   function dateTimeMarkup(value) {
     const timestamp = Date.parse(value);
@@ -74,6 +187,11 @@
             ${slices.filter((slice) => slice.share >= 0.08).map((slice) => `<text class="topic-status__percent"
               x="${slice.x.toFixed(1)}" y="${slice.y.toFixed(1)}">${Math.round(slice.share * 100)}%</text>`).join("")}
           </g>
+          <g class="topic-status__readout" text-anchor="middle" translate="no">
+            <text class="topic-status__readout-label"><tspan x="130" y="76"></tspan><tspan x="130" y="89"></tspan></text>
+            <text class="topic-status__readout-value" x="130" y="122"></text>
+            <text class="topic-status__readout-percent" x="130" y="143"></text>
+          </g>
         </svg>
         <dl class="topic-status__legend">
           ${slices.map(({ status, count }) => `<div><dt><a href="${escapeHtml(topicsUrl(status))}">${labels[status]}</a></dt><dd>${count}</dd></div>`).join("")}
@@ -100,7 +218,7 @@
     const termRequests = forTerm(requests, term);
     const recentRequests = termRequests.slice(0, recentRequestLimit);
 
-    view.innerHTML = `
+    const markup = `
       <section class="dashboard-summary" aria-label="Số liệu tổng quan">
         <div class="dashboard-summary__list">
           ${metric("Đợt đang mở", termRounds.length, roundsUrl)}
@@ -110,7 +228,7 @@
         </div>
       </section>
       ${topicChart(topicCounts, termTopics.length, topicsUrl)}
-      <section class="pending-requests" aria-labelledby="rounds-heading">
+      <section class="pending-requests fade-in-up" id="admin-overview-rounds" aria-labelledby="rounds-heading">
         <header class="section-header">
           <h2 id="rounds-heading">Đợt đăng ký đang mở</h2>
           <a href="${roundsUrl}"><span>Xem tất cả</span>${arrow}<span class="visually-hidden">đợt đăng ký đang mở</span></a>
@@ -133,7 +251,7 @@
           </li>`).join("")}
         </ul>` : '<p class="admin-empty">Không có đợt đang mở.</p>'}
       </section>
-      <section class="pending-requests" aria-labelledby="recent-heading">
+      <section class="pending-requests fade-in-up" id="admin-overview-requests" aria-labelledby="recent-heading">
         <header class="section-header">
           <h2 id="recent-heading">Hồ sơ gần đây</h2>
           <a href="${requestsUrl()}"><span>Xem tất cả</span>${arrow}<span class="visually-hidden">hồ sơ</span></a>
@@ -158,6 +276,10 @@
           </li>`).join("")}
         </ul>` : '<p class="admin-empty">Chưa có hồ sơ.</p>'}
       </section>`;
+    if (markup === renderedMarkup) return;
+    renderedMarkup = markup;
+    view.innerHTML = markup;
+    setupOverviewEffects(topicCounts, termTopics.length);
   }
 
   if (academic.connected) {
