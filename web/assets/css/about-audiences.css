@@ -82,6 +82,7 @@
 .about-audience__preview-frame {
   position: relative;
   overflow: hidden;
+  aspect-ratio: 72 / 59;
 }
 .about-audience__preview-image {
   display: block;
