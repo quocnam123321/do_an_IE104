@@ -1,3 +1,4 @@
+import { registrationIdentity, insertRegisteredAccount } from "./registration-identity.js";
 import express from "express";
 import { rateLimit } from "express-rate-limit";
 import { OAuth2Client } from "google-auth-library";
@@ -121,6 +122,8 @@ authRouter.post("/register", authRateLimit(12), async (request, response) => {
     throw new AuthError(400, "Tên đăng nhập cần 3–32 ký tự, dùng chữ không dấu, số, dấu chấm, gạch dưới hoặc gạch ngang.");
   }
 
+  const identity = registrationIdentity(request.body ?? {}, role);
+  if (identity.error) throw new AuthError(400, identity.error);
   requireValidPassword(password);
   if (rawEmail != null && typeof rawEmail !== "string") throw new AuthError(400, "Email không hợp lệ.");
   const email = rawEmail?.trim() || null;
@@ -129,14 +132,19 @@ authRouter.post("/register", authRateLimit(12), async (request, response) => {
   }
 
   const passwordHash = await hashPassword(password);
-  const result = await pool.query(`
-    INSERT INTO accounts (username, password_hash, email, role, status)
-    VALUES ($1, $2, $3, $4, 'active')
-    ON CONFLICT (username) DO NOTHING
-    RETURNING id, username, email, role, status
-  `, [username, passwordHash, email, role]);
-  if (!result.rowCount) throw new AuthError(409, "Tên đăng nhập đã được sử dụng.");
-  response.status(201).json({ account: publicAccount(result.rows[0]) });
+  let account;
+  try {
+    account = await transaction(client => insertRegisteredAccount(client, {
+      username, passwordHash, email, role, ...identity,
+    }));
+  } catch (error) {
+    if (error.code === "23505" && error.constraint === "accounts_role_institution_code_unique") {
+      throw new AuthError(409, role === "student" ? "MSSV đã được sử dụng." : "Mã giảng viên đã được sử dụng.");
+    }
+    throw error;
+  }
+  if (!account) throw new AuthError(409, "Tên đăng nhập đã được sử dụng.");
+  response.status(201).json({ account: publicAccount(account) });
 });
 
 authRouter.post("/login", authRateLimit(20), async (request, response) => {

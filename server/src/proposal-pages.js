@@ -29,7 +29,7 @@ export function proposalPage(folder, role) {
   return async (request, response, next) => {
     if (!allowed || !["GET", "HEAD"].includes(request.method)) return next();
     const page = decodeURIComponent(request.path.slice(1));
-    const name = role === "lecturer" ? demoDisplayName(role) : null;
+    const name = response.locals.account.is_demo === true && role === "lecturer" ? demoDisplayName(role) : null;
     const profile = page === (role === "lecturer" ? "ho-so-ca-nhan-giang-vien.html" : "ho-so-ca-nhan.html");
     if (!allowed.has(page) && !profile) return next();
 

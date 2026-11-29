@@ -31,8 +31,8 @@ const accountLabel = (account) => account.display_name || account.username || ac
 export function proposalStudent(account) {
   return {
     accountId: account.id,
-    name: systemDemoEnabled ? demoStudentName : accountLabel(account),
-    code: systemDemoEnabled ? demoStudentCode : "",
+    name: systemDemoEnabled && account.is_demo === true ? demoStudentName : accountLabel(account),
+    code: account.institution_code || (systemDemoEnabled && account.is_demo === true ? demoStudentCode : ""),
   };
 }
 

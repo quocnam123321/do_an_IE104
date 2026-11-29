@@ -228,15 +228,27 @@ function login(config) {
   }, "signin_with");
 }
 
-function signup(config) {
+function signup() {
   const form = byId("database-register-form");
   const feedback = byId("database-register-status");
   const links = byId("database-signin-link");
   preserveInvitation(links);
+  const role = form.elements.role;
+  const code = form.elements.institutionCode;
+  function updateCodeField() {
+    const student = role.value === "student";
+    const lecturer = role.value === "lecturer";
+    byId("register-code-label").textContent = student ? "Mã số sinh viên" : lecturer ? "Mã giảng viên" : "MSSV / Mã giảng viên";
+    byId("register-code-hint").textContent = student ? "Nhập MSSV gồm 8 chữ số." : lecturer ? "Nhập mã giảng viên do trường cấp (tối đa 32 ký tự)." : "Nhập mã do trường cấp theo vai trò đã chọn.";
+    code.maxLength = student ? 8 : 32;
+    code.pattern = student ? "[0-9]{8}" : "[A-Za-z0-9._\\-]+";
+    code.inputMode = student ? "numeric" : "text";
+  }
+  role.addEventListener("change", updateCodeField);
+  updateCodeField();
   function showCreated(account) {
     if (!account.username) return openAccount(account);
     form.hidden = true;
-    byId("database-google").hidden = true;
     feedback.hidden = false;
     feedback.textContent = "Đã tạo tài khoản. Bạn có thể đăng nhập bằng tên và mật khẩu vừa đặt.";
     links.focus();
@@ -250,15 +262,6 @@ function signup(config) {
     const result = await authRequest("register", { method: "POST", body: fields });
     showCreated(result.account);
   });
-  void showGoogle(config, async (credential) => {
-    const role = form.elements.role;
-    if (!role.value) {
-      role.focus();
-      throw new Error("Hãy chọn vai trò trước khi đăng ký bằng Google.");
-    }
-    const result = await authRequest("google", { method: "POST", body: { credential, role: role.value } });
-    showCreated(result.account);
-  }, "signup_with");
 }
 
 async function reset() {

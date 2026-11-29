@@ -6,6 +6,9 @@
     <title>Tạo tài khoản | Quản lý đồ án và khóa luận</title>
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon.png?v=2" />
     <script src="../../assets/js/shared/theme.js?v=20261128-signup-layout"></script>
+    <script defer src="../../assets/js/i18n/en-public.js?v=20261129-signup-fields"></script>
+    <script defer src="../../assets/js/i18n/en-shared.js"></script>
+    <script defer src="../../assets/js/shared/language.js"></script>
     <link rel="stylesheet" href="../../assets/css/tokens.css" />
     <link rel="stylesheet" href="../../assets/css/base.css" />
     <link rel="stylesheet" href="../../assets/css/components.css" />
@@ -14,7 +17,7 @@
     <link rel="stylesheet" href="../../assets/css/database-auth.css?v=20261129-input-parity" />
     <link rel="stylesheet" href="../../assets/css/project-footer.css" />
     <script defer src="../../assets/js/password-toggle.js"></script>
-    <script type="module" src="../../assets/js/auth-pages.js?v=20261129-input-parity"></script>
+    <script type="module" src="../../assets/js/auth-pages.js?v=20261129-signup-fields"></script>
 
     <link rel="stylesheet" href="../../assets/css/student-dialog-close.css?v=20261129-feedback">
     <link rel="stylesheet" href="../../assets/css/operation-feedback.css?v=20261129-feedback">
@@ -44,6 +47,15 @@
                 <path d="m6 9 6 6 6-6" />
               </svg>
             </div>
+          </div>
+          <div class="form-field">
+            <label for="register-full-name">Họ và tên</label>
+            <input id="register-full-name" name="fullName" autocomplete="name" maxlength="100" required />
+          </div>
+          <div class="form-field">
+            <label for="register-institution-code" id="register-code-label">MSSV / Mã giảng viên</label>
+            <input id="register-institution-code" name="institutionCode" maxlength="32" pattern="[A-Za-z0-9._\-]+" aria-describedby="register-code-hint" spellcheck="false" required />
+            <small id="register-code-hint">Nhập mã do trường cấp theo vai trò đã chọn.</small>
           </div>
           <div class="form-field">
             <label for="register-username">Tên đăng nhập</label>
@@ -87,13 +99,6 @@
           <button class="button--primary" type="submit" disabled>Tạo tài khoản</button>
         </form>
         <p class="form-result" id="database-register-status" role="status" hidden></p>
-        <div class="database-google database-google--form" id="database-google" role="group" aria-label="Đăng ký bằng Google" hidden>
-          <p class="login-alternative__divider">hoặc</p>
-          <div class="database-google__button" id="database-google-button"></div>
-          <p class="database-google__hint" id="database-google-hint" role="status"></p>
-          <p class="form-error" id="database-google-error" role="alert"></p>
-          <button id="database-google-retry" type="button" hidden>Thử lại với Google</button>
-        </div>
         <a class="button recovery-form__back" id="database-signin-link" href="dang-nhap.html">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 12H5m7 7-7-7 7-7" />

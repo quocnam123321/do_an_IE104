@@ -1,5 +1,25 @@
 /* English copy for the public, sign-in, recovery and announcement pages. */
 Object.assign(globalThis.ie104English ??= {}, {
+  "Tạo tài khoản": "Create account",
+  "Đăng ký tài khoản IE104.": "Create an IE104 account.",
+  "Vai trò": "Role",
+  "Chọn vai trò": "Choose a role",
+  "Mã số sinh viên": "Student ID",
+  "Mã giảng viên": "Lecturer ID",
+  "Email (tùy chọn)": "Email (optional)",
+  "3–32 ký tự. Có thể dùng chữ không dấu, số, dấu chấm, gạch dưới và gạch ngang.": "3\u201332 characters. Use unaccented letters, digits, periods, underscores or hyphens.",
+  "Xác nhận mật khẩu": "Confirm password",
+  "Đã tạo tài khoản. Bạn có thể đăng nhập bằng tên và mật khẩu vừa đặt.": "Account created. You can sign in with your new username and password.",
+  "Nhập họ tên từ 1 đến 100 ký tự.": "Enter a full name between 1 and 100 characters.",
+
+  "MSSV / Mã giảng viên": "Student / Lecturer ID",
+  "Nhập mã do trường cấp theo vai trò đã chọn.": "Enter the institutional ID for your selected role.",
+  "Nhập MSSV gồm 8 chữ số.": "Enter your 8-digit student ID.",
+  "Nhập mã giảng viên do trường cấp (tối đa 32 ký tự).": "Enter your institutional lecturer ID (up to 32 characters).",
+  "MSSV đã được sử dụng.": "This student ID is already in use.",
+  "Mã giảng viên đã được sử dụng.": "This lecturer ID is already in use.",
+  "Mã giảng viên cần 1–32 ký tự, gồm chữ, số, dấu chấm, gạch dưới hoặc gạch ngang.": "Use 1\u201332 letters, digits, periods, underscores or hyphens for the lecturer ID.",
+
   "Quản trị viên": "Administrator",
   "Tài khoản minh họa": "Demo accounts",
   "Dữ liệu minh họa được dùng chung.": "Demo data is shared.",

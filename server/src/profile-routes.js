@@ -14,8 +14,10 @@ profileRouter.use((_request, response, next) => {
   next();
 });
 
+const identityFields = (account) => ({ [account.role === "lecturer" ? "id" : "code"]: account.institution_code || "" });
+
 const fields = "full_name AS name, contact_email AS email, phone, expertise, revision";
-const fixedName = (account) => account.role === "lecturer" ? demoDisplayName(account.role) : undefined;
+const fixedName = (account) => account.is_demo === true && account.role === "lecturer" ? demoDisplayName(account.role) : undefined;
 
 function profileInput(account, input) {
   const lecturer = account.role === "lecturer";
@@ -43,7 +45,7 @@ profileRouter.get("/", async (_request, response) => {
   const account = response.locals.account;
   const { rows: [profile] } = await pool.query(`SELECT ${fields} FROM account_profiles WHERE account_id = $1`, [account.id]);
   response.json({ profile: {
-    email: "", phone: "", expertise: "", revision: 0, ...profile,
+    email: "", phone: "", expertise: "", revision: 0, ...profile, ...identityFields(account),
     name: fixedName(account) ?? profile?.name ?? account.display_name ?? account.username ?? "",
   } });
 });
@@ -63,5 +65,5 @@ profileRouter.patch("/", sameOrigin, express.json({ limit: "8kb" }), async (requ
     RETURNING ${fields}
   `, [...values, revision]);
   if (!result.rowCount) throw new AuthError(409, "Hồ sơ đã thay đổi ở nơi khác. Hãy mở lại hộp thoại để tải thông tin mới.");
-  response.json({ profile: result.rows[0] });
+  response.json({ profile: { ...result.rows[0], ...identityFields(account) } });
 });
