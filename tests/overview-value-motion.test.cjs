@@ -15,7 +15,7 @@ function setup(reduce=false) {
   meter.closest=()=>({querySelector:s=>s==='a'?{getAttribute:()=>'?project=one'}:label});
   let visibility,mutations,change;const queued=new Map();let id=0;const observed=new Set();
   const media={matches:reduce,addEventListener:(e,fn)=>change=fn};
-  const ctx={window:{matchMedia:()=>media},getComputedStyle:()=>({font:'600 24px sans-serif'}),
+  const ctx={window:{matchMedia:()=>media},getComputedStyle:()=>({font:'',fontFamily:'Inter',fontSize:'30px',fontWeight:'700',fontStyle:'normal',fontStretch:'100%',fontVariantNumeric:'tabular-nums',fontFeatureSettings:'normal',fontVariationSettings:'normal',lineHeight:'34.5px',letterSpacing:'normal'}),
     document:{querySelector:()=>({querySelectorAll:s=>s.includes('summary-card')?[counter]:[meter]}),createElement:()=>new Node()},
     IntersectionObserver:class{constructor(fn){visibility=fn;}observe(n){observed.add(n);}unobserve(n){observed.delete(n);}disconnect(){observed.clear();}},
     MutationObserver:class{constructor(fn){mutations=fn;}observe(){}disconnect(){}},
@@ -28,6 +28,9 @@ test('counter and progress animations preserve canonical and accessible values t
   const ui=setup();ui.show();ui.step(0);ui.step(350);
   assert.equal(ui.counter.textContent,'23');assert.equal(ui.label.textContent,'53% hoàn thành');assert.equal(ui.meter.value,53);
   assert.equal(ui.counter.wrapper.children[1].attrs['aria-hidden'],'true');
+  assert.equal(ui.counter.wrapper.children[1].style.fontWeight,'700');
+  assert.equal(ui.counter.wrapper.children[1].style.fontSize,'30px');
+  assert.equal(ui.counter.wrapper.children[1].style.fontVariantNumeric,'tabular-nums');
   assert.equal(ui.counter.wrapper.children[1].attrs['data-overview-frame'],'17');
   assert.equal(ui.meter.attrs['--overview-motion-scale'],'0.75');
   ui.step(700);assert.equal(ui.queued.size,0);assert.equal(ui.counter.classes.size,0);assert.equal(ui.meter.classes.size,0);

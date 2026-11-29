@@ -15,9 +15,15 @@
   function numberSurface(node, source) {
     const wrapper = document.createElement('span');
     wrapper.className = 'overview-motion-number-container';
-    wrapper.style.font = getComputedStyle(node).font;
+    // The font shorthand can be empty when tabular-nums is active.
+    // Copy individual properties so the animated span keeps the source weight.
+    const type = getComputedStyle(node);
+    const fontProperties = ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'fontStretch',
+      'fontVariantNumeric', 'fontFeatureSettings', 'fontVariationSettings', 'lineHeight', 'letterSpacing'];
+    for (const property of fontProperties) wrapper.style[property] = type[property];
     const visual = document.createElement('span');
     visual.className = 'overview-motion-frame';
+    for (const property of fontProperties) visual.style[property] = type[property];
     visual.setAttribute('aria-hidden', 'true');
     visual.setAttribute('data-overview-frame', source);
     node.before(wrapper);
