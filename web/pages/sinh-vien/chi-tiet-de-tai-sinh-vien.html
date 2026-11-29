@@ -565,7 +565,11 @@
             <dialog id="task-add-popover" aria-labelledby="add-task-title" class="task-popover task-editor">
               <header class="popover-header">
                 <h3 id="add-task-title">Thêm công việc</h3>
-                <button type="button" commandfor="task-add-popover" command="close" class="btn-close-popover" aria-label="Đóng hộp thoại">×</button>
+                <button type="button" commandfor="task-add-popover" command="close" class="btn-close-popover" aria-label="Đóng hộp thoại">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 4l16 16M20 4L4 20"></path>
+                  </svg>
+                </button>
               </header>
               <form class="popover-form">
                 <div class="task-editor__body">
