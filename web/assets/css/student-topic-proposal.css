@@ -20,7 +20,7 @@
 .student-proposal-page .page-back-link + .page-header { margin-top: var(--space-4); }
 .student-proposal-page .proposal-layout {
   display: grid;
-  grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   align-items: start;
 }
@@ -195,9 +195,10 @@
 .student-proposal-page .supervisor-dialog__list::-webkit-scrollbar-thumb { background: var(--color-control-border); border-radius: var(--radius-full); }
 .student-proposal-page .supervisor-dialog__list::-webkit-scrollbar-track { background: var(--color-neutral-bg); }
 
-@media (max-width: 63.99rem) {
-  .student-proposal-page .proposal-layout { grid-template-columns: minmax(0, 1fr); }
-  .student-proposal-page .proposal-notes__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+.student-proposal-page .proposal-notes__list { display: grid; gap: var(--space-6); }
+
+@media (min-width: 40rem) {
+  .student-proposal-page .proposal-notes__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .student-proposal-page .proposal-notes__list > li + li { margin-top: 0; padding-top: 0; border-top: 0; }
   .student-proposal-page .proposal-notes__list > li:nth-child(n + 3) { padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
 }
