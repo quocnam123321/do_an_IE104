@@ -1,14 +1,10 @@
-/* Mục vai trò trang Giới thiệu. Preview là minh họa HTML/CSS, không có control giả. */
+/* Mục vai trò trang Giới thiệu và các bản minh họa giao diện. */
 .about-audiences .about-audiences__navigation {
   --audience-tab-active-bg: var(--color-primary);
   --audience-tab-active-shadow: 0 6px 16px rgb(29 78 216 / 0.22);
   position: relative;
   isolation: isolate;
   margin-bottom: var(--space-8);
-}
-.about-audiences__navigation:has(#role-tab-department[aria-selected="true"]) {
-  --audience-tab-active-bg: var(--color-neutral-fg);
-  --audience-tab-active-shadow: 0 6px 16px rgb(51 65 85 / 0.18);
 }
 .about-audiences .about-audiences__navigation ul {
   width: min(100%, 52rem);
@@ -34,10 +30,6 @@
 .about-audiences .about-audiences__navigation svg { flex-shrink: 0; }
 .about-audiences .about-audiences__navigation a:not([aria-selected="true"]):hover {
   background: var(--color-info-hover-bg);
-}
-.about-audiences__navigation #role-tab-department:not([aria-selected="true"]):hover {
-  background: var(--color-border);
-  color: var(--color-neutral-fg);
 }
 .about-audiences .about-audiences__navigation a[aria-selected="true"] {
   background: var(--audience-tab-active-bg);
@@ -68,11 +60,6 @@
   opacity: 1;
 }
 
-.about-audiences .about-audience__coming-soon {
-  border-color: var(--color-border-strong);
-  background: var(--color-neutral-bg);
-}
-
 .about-audiences .about-audience__content {
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: var(--space-8);
@@ -92,6 +79,23 @@
   border: 0;
 }
 .about-audiences .about-audience__preview > figcaption::before { display: none; }
+.about-audience__preview-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+:root:lang(en) .about-audience__preview-image[data-language="vi"],
+:root:not(:lang(en)) .about-audience__preview-image[data-language="en"] {
+  display: none;
+}
+.about-audiences .about-audience__preview > .about-audience__image-caption {
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-muted-foreground);
+  font-size: var(--font-size-secondary);
+  font-weight: 400;
+}
 .about-audiences .about-audience__benefits {
   gap: var(--space-4);
   margin: 0;
@@ -307,7 +311,6 @@
   }
 
   .about-audiences--scroll-pending .about-audience__preview,
-  .about-audiences--scroll-pending .about-audience__coming-soon,
   .about-audiences--scroll-pending .about-audience__benefits > li {
     opacity: 0;
   }
@@ -354,23 +357,6 @@
       transform: scale(1.08);
     }
   }
-
-  .about-audience__coming-soon-icons img:first-child {
-    animation: audience-gear-spin 14s linear infinite;
-  }
-  .about-audience__coming-soon-icons img:last-child {
-    animation: audience-clock-pulse 3.2s ease-in-out infinite;
-  }
-}
-
-@keyframes audience-gear-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes audience-clock-pulse {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-3px) scale(1.06); }
 }
 
 @media (max-width: 64rem) {

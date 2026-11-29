@@ -84,9 +84,7 @@
 
     const chart = panel.querySelector(".audience-dashboard__chart");
     const bars = [...panel.querySelectorAll(".audience-dashboard__progress i")];
-    const preview =
-      panel.querySelector(".about-audience__preview") ||
-      panel.querySelector(".about-audience__coming-soon");
+    const preview = panel.querySelector(".about-audience__preview");
     const benefitItems = [...panel.querySelectorAll(".about-audience__benefits > li")];
 
     return { panel, numbers, circles, chart, bars, preview, benefitItems };

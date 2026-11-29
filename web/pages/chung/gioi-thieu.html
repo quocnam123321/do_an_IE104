@@ -9,7 +9,7 @@
       content="Giới thiệu hệ thống quản lý đồ án và khóa luận tốt nghiệp: kết nối sinh viên và giảng viên, theo dõi tiến độ và trao đổi phản hồi.">
     <title>Giới thiệu | Quản lý đồ án và khóa luận</title>
     <script src="../../assets/js/shared/theme.js?v=20261129-stable-header" data-site-header="public"></script>
-    <script defer src="../../assets/js/i18n/en-public.js"></script>
+    <script defer src="../../assets/js/i18n/en-public.js?v=20261129-admin-audience"></script>
     <script defer src="../../assets/js/i18n/en-shared.js?v=20261129-feedback"></script>
     <script defer src="../../assets/js/shared/language.js"></script>
     <link rel="stylesheet" href="../../assets/css/tokens.css?v=20261123-theme">
@@ -17,9 +17,9 @@
     <link rel="stylesheet" href="../../assets/css/components.css?v=20261125-account-menu-2">
     <link rel="stylesheet" href="../../assets/css/common.css?v=20261124-public-session">
     <link rel="stylesheet" href="../../assets/css/information.css?v=20261118-feature-no-index-1">
-    <link rel="stylesheet" href="../../assets/css/about-audiences.css?v=20261118-student-frame-1">
+    <link rel="stylesheet" href="../../assets/css/about-audiences.css?v=20261129-admin-audience">
     <script src="../../assets/js/nav-indicator.js" defer></script>
-    <script src="../../assets/js/about-tabs.js?v=20261128-svg-path" defer></script>
+    <script src="../../assets/js/about-tabs.js?v=20261129-admin-audience" defer></script>
     <script src="../../assets/js/about-features.js?v=20261118-feedback-1" defer></script>
     <link rel="stylesheet" href="../../assets/css/project-footer.css">
 
@@ -864,11 +864,12 @@
               <li><a id="role-tab-student" href="#vai-tro-sinh-vien"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3-11 6 11 6 9-4.91V17h2V9L12 3Z"/><path d="M5 13v5c4 3 10 3 14 0v-5l-7 3.82L5 13Z"/></svg><span>Sinh viên</span></a></li>
               <li><a id="role-tab-lecturer" href="#vai-tro-giang-vien"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h12v13H11m5 0 3 5m-3-5-2 5"/><circle cx="5" cy="6" r="2"/><path d="M2 21v-9h6v9M5 12v9m3-9 5-4"/></svg><span>Giảng viên</span></a></li>
               <li>
-                <a id="role-tab-department" href="#vai-tro-bo-mon-khoa">
+                <a id="role-tab-admin" href="#vai-tro-quan-tri-vien">
                   <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 21h18M5 21V8l7-4 7 4v13M9 10v1m6-1v1m-6 2v1m6-1v1m-5 7v-4h4v4" />
+                    <path d="M12 22s7-3.5 7-10V5l-7-3-7 3v7c0 6.5 7 10 7 10Z" />
+                    <path d="m9 12 2 2 4-4" />
                   </svg>
-                  <span>Bộ môn / Khoa</span>
+                  <span>Quản trị viên</span>
                 </a>
               </li>
             </ul>
@@ -1011,22 +1012,37 @@
               </ul>
             </div>
           </section>
-          <section id="vai-tro-bo-mon-khoa" class="about-audience about-audience--upcoming" aria-labelledby="department-role-title">
-            <h3 id="department-role-title">Bộ môn / Khoa</h3>
-            <div class="about-audience__coming-soon">
-              <div class="about-audience__coming-soon-icons" aria-hidden="true">
-                <img src="../../assets/images/icons/role-settings.svg" alt="" width="24" height="24">
-                <img src="../../assets/images/icons/role-clock.svg" alt="" width="24" height="24">
-              </div>
-              <h4>Chức năng đang được phát triển</h4>
-              <p>
-                Các công cụ hỗ trợ quản lý và tổng hợp thông tin đồ án, khóa luận
-                dành cho Bộ môn / Khoa sẽ được bổ sung trong thời gian tới.
-              </p>
-              <p>
-                Chọn <a href="#vai-tro-sinh-vien">Sinh viên</a> hoặc
-                <a href="#vai-tro-giang-vien">Giảng viên</a> để khám phá các chức năng hiện có.
-              </p>
+          <section id="vai-tro-quan-tri-vien" class="about-audience" aria-labelledby="admin-role-title">
+            <h3 id="admin-role-title">Quản trị viên</h3>
+            <!-- Giữ liên kết cũ đến tab thứ ba. -->
+            <div id="vai-tro-bo-mon-khoa" class="about-audience__content">
+              <figure class="about-audience__preview">
+                <img class="about-audience__preview-image" data-language="vi" src="../../assets/images/about-admin-overview-vi.webp" width="2160" height="1394" loading="lazy" alt="Số liệu hồ sơ chờ duyệt, biểu đồ trạng thái đề tài và danh sách đợt đăng ký đang mở.">
+                <img class="about-audience__preview-image" data-language="en" src="../../assets/images/about-admin-overview-en.webp" width="2160" height="1394" loading="lazy" translate="no" alt="Pending application totals, a topic status chart, and a list of open registration rounds.">
+                <figcaption class="about-audience__image-caption">Tổng quan quản trị với dữ liệu minh họa</figcaption>
+              </figure>
+              <ul class="about-audience__benefits">
+                <li>
+                  <span class="audience-benefit-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 21v-1.5A5.5 5.5 0 0 1 8 14h2a5.5 5.5 0 0 1 5.5 5.5V21M16 5a3.5 3.5 0 0 1 0 7m2 2a5.5 5.5 0 0 1 3.5 5.1V21"/></svg></span>
+                  <div><strong>Quản lý tài khoản</strong><p>Tạo, cập nhật, khóa hoặc mở khóa tài khoản sinh viên và giảng viên.</p></div>
+                </li>
+                <li>
+                  <span class="audience-benefit-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg></span>
+                  <div><strong>Thiết lập học kỳ và đợt đăng ký</strong><p>Tạo học kỳ và đặt thời gian mở, đóng cho từng đợt đăng ký đề tài.</p></div>
+                </li>
+                <li>
+                  <span class="audience-benefit-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H5a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg></span>
+                  <div><strong>Theo dõi đề tài và hồ sơ</strong><p>Tra cứu đề tài, hồ sơ đăng ký và đề xuất theo học kỳ, trạng thái.</p></div>
+                </li>
+                <li>
+                  <span class="audience-benefit-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg></span>
+                  <div><strong>Đăng và gửi thông báo</strong><p>Đăng thông báo học vụ và chọn người nhận thông báo hệ thống.</p></div>
+                </li>
+                <li>
+                  <span class="audience-benefit-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.8-3A8.5 8.5 0 0 1 4 11.5 8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 10h7m-7 4h5"/></svg></span>
+                  <div><strong>Xử lý yêu cầu liên hệ</strong><p>Xem yêu cầu gửi từ trang Liên hệ và theo dõi trạng thái xử lý.</p></div>
+                </li>
+              </ul>
             </div>
           </section>
         </section>
