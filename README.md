@@ -3,7 +3,7 @@
 Đồ án môn **IE104 · Internet và Công nghệ Web · UIT · Nhóm 7**. Website hỗ trợ sinh viên, giảng viên và quản trị viên theo dõi đồ án môn học và khóa luận tốt nghiệp, từ đợt đăng ký đến khi công bố kết quả đánh giá.
 
 ## Dùng thử website
-
+Xem [trang Giới thiệu của website](https://quanlydoanvakhoaluan.onrender.com/pages/chung/gioi-thieu.html).
 Mở [trang đăng nhập của bản demo](https://quanlydoanvakhoaluan.onrender.com/pages/chung/dang-nhap.html) và chọn vai trò trong mục **Tài khoản minh họa**. Các tài khoản minh họa dùng chung cơ sở dữ liệu của bản demo.
 
 | Vai trò | Cách sử dụng |
