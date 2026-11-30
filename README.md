@@ -80,7 +80,7 @@ Sinh viên mở **Lịch hạn nộp → Thêm vào Google Calendar**, chọn m�
 
 Nếu từng xuất lịch qua bản Firebase/Cloudflare, hãy kết nối lại một lần trên bản Express. Express nhận diện sự kiện IE104 trong lịch chính để dùng lại sự kiện đã có. Khi chuyển bản triển khai, tắt đồng bộ ở hệ thống cũ để tránh hai hệ thống cùng cập nhật lịch.
 
-Ở chế độ OAuth **External / Testing**, quyền làm mới token Calendar hết hạn sau bảy ngày và sinh viên cần cấp quyền lại. [Thời hạn token theo Google](https://developers.google.com/identity/protocols/oauth2#expiration)
+Bản IE104 trên Render dùng OAuth **External / In production**. Quyền Google Calendar cấp ở chế độ này không chịu giới hạn bảy ngày của **Testing**. Sinh viên đã kết nối khi còn ở chế độ **Testing** có thể cần cấp quyền lại một lần khi token cũ hết hạn. [Thời hạn token theo Google](https://developers.google.com/identity/protocols/oauth2#expiration)
 
 ## Kiểm thử và tài liệu
 
