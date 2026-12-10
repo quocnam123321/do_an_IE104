@@ -4,12 +4,12 @@ import { activeAccount, createToken, fingerprint, isToken, requiredRole, require
   systemDemoEnabled, transaction } from "./auth-security.js";
 import { pool } from "./db.js";
 import { calendarItem, deferCalendarLink, discoveryConnection, forgetCalendarLink, pendingCalendarLinks, readCalendarIdentity,
-  readCalendarItems, readCalendarSelection, readConnection, recordCalendarLink, saveCalendarConnection,
+  readCalendarItems, readCalendarSelection, readConnection, readLecturerCalendarReports, recordCalendarLink, saveCalendarConnection,
   suspendConnection, updateDiscovery } from "./calendar-data.js";
 import { CalendarError, createGoogleCalendar, createTokenVault, eventId } from "./google-calendar.cjs";
 
 const callbackPath = "/api/calendar/oauth/callback";
-const deadlinePage = "/pages/sinh-vien/lich-han-nop.html";
+const deadlinePage = role => `/pages/${role === "lecturer" ? "giang-vien" : "sinh-vien"}/lich-han-nop.html`;
 
 function calendarConfig() {
   const clientId = process.env.GOOGLE_CALENDAR_CLIENT_ID?.trim();
@@ -38,28 +38,36 @@ async function accessToken(client, config, connection) {
 }
 
 async function finishAuthorization(request) {
-  const account = await activeAccount(request, "student");
   const { state, code, error } = request.query;
-  if (account?.role !== "student" || !isToken(state)) return "expired";
+  if (!isToken(state)) return { role: "student", result: "expired" };
+  const { rows: [pending] } = await pool.query(`
+    SELECT oauth.account_id, account.role FROM calendar_oauth_states oauth
+    JOIN accounts account ON account.id = oauth.account_id
+    WHERE oauth.state_hash = $1 AND oauth.expires_at > now()
+  `, [fingerprint(state)]);
+  const role = pending?.role === "lecturer" ? "lecturer" : "student";
+  const outcome = result => ({ role, result });
+  const account = await activeAccount(request, role);
+  if (!pending || account?.id !== pending.account_id || account.role !== role) return outcome("expired");
   const { rowCount } = await pool.query(`
     DELETE FROM calendar_oauth_states WHERE state_hash = $1 AND account_id = $2 AND expires_at > now()
   `, [fingerprint(state), account.id]);
-  if (!rowCount) return "expired";
-  if (error || typeof code !== "string" || !code || code.length > 2048) return "denied";
+  if (!rowCount) return outcome("expired");
+  if (error || typeof code !== "string" || !code || code.length > 2048) return outcome("denied");
   try {
     const identity = await readCalendarIdentity(pool, account.id);
-    if (!identity?.email) return "denied";
+    if (!identity?.email) return outcome("denied");
     const { google, vault } = calendarConfig();
     const { profile, refreshToken } = await google.exchange(code);
     if (profile.email_verified !== true || profile.email?.trim().toLowerCase() !== identity.email
         || typeof profile.sub !== "string" || !profile.sub
-        || (identity.google_sub && profile.sub !== identity.google_sub)) return "account-mismatch";
+        || (identity.google_sub && profile.sub !== identity.google_sub)) return outcome("account-mismatch");
     const connected = await saveCalendarConnection(account.id, profile.sub, identity.email, vault.seal(account.id, refreshToken));
-    return connected ? "connected" : "account-mismatch";
+    return outcome(connected ? "connected" : "account-mismatch");
   } catch (error) {
-    if (error.code === "23505") return "account-mismatch";
+    if (error.code === "23505") return outcome("account-mismatch");
     console.warn("Kết nối Google Calendar thất bại:", error.code ?? error.name);
-    return "failed";
+    return outcome("failed");
   }
 }
 
@@ -69,11 +77,24 @@ calendarRouter.use((_request, response, next) => {
   next();
 });
 calendarRouter.get("/oauth/callback", async (request, response) => {
-  response.redirect(303, deadlinePage + "?calendar=" + await finishAuthorization(request));
+  const { role, result } = await finishAuthorization(request);
+  response.redirect(303, deadlinePage(role) + "?calendar=" + result);
 });
 calendarRouter.use(sameOrigin, express.json({ limit: "16kb" }));
 
-calendarRouter.post("/events", requiredRole("student"), requireSameAccount, async (_request, response) => {
+const calendarAccount = [requiredRole(), (request, response, next) => {
+  if (!["student", "lecturer"].includes(response.locals.account.role)) throw new CalendarError(403, "calendar-access-denied");
+  next();
+}, requireSameAccount];
+
+calendarRouter.post("/events", calendarAccount, async (_request, response) => {
+  const account = response.locals.account;
+  if (account.role === "lecturer") {
+    const [identity, events, personalEvents] = await Promise.all([
+      readCalendarIdentity(pool, account.id), readCalendarItems(pool, account.id), readLecturerCalendarReports(pool, account.id),
+    ]);
+    return response.json({ events, personalEvents, canExport: Boolean(identity?.email) });
+  }
   const [identity, { rows }] = await Promise.all([
     readCalendarIdentity(pool, response.locals.account.id),
     pool.query("SELECT * FROM calendar_demo_items WHERE $1 ORDER BY due, id", [systemDemoEnabled]),
@@ -81,7 +102,7 @@ calendarRouter.post("/events", requiredRole("student"), requireSameAccount, asyn
   response.json({ events: rows.map(calendarItem), canExport: Boolean(identity?.email) });
 });
 
-calendarRouter.post("/connect", requiredRole("student"), requireSameAccount, async (request, response) => {
+calendarRouter.post("/connect", calendarAccount, async (request, response) => {
   const identity = await readCalendarIdentity(pool, response.locals.account.id);
   if (!identity?.email) throw new CalendarError(403, "calendar-account-required");
   const config = calendarConfig();
@@ -107,7 +128,7 @@ async function exportItem(client, google, token, item, connection, links) {
   return { id: item.selectionId ?? item.id, status };
 }
 
-calendarRouter.post("/add", requiredRole("student"), requireSameAccount, async (request, response) => {
+calendarRouter.post("/add", calendarAccount, async (request, response) => {
   const account = response.locals.account;
   const identity = await readCalendarIdentity(pool, account.id);
   if (!identity?.email) throw new CalendarError(403, "calendar-account-required");
@@ -117,6 +138,12 @@ calendarRouter.post("/add", requiredRole("student"), requireSameAccount, async (
     await client.query("SELECT pg_advisory_xact_lock(hashtextextended($1::text, 104))", [account.id]);
     const shared = await readCalendarItems(client, account.id, ids);
     if (shared.length !== ids.length) throw new CalendarError(403, "calendar-access-denied");
+    let personalItems = personal;
+    if (account.role === "lecturer" && personal.length) {
+      const reports = new Map((await readLecturerCalendarReports(client, account.id)).map(item => [item.selectionId, item]));
+      personalItems = personal.map(item => reports.get(item.selectionId));
+      if (personalItems.some(item => !item)) throw new CalendarError(403, "calendar-access-denied");
+    }
     const config = calendarConfig();
     const connection = await readConnection(client, account.id);
     if (!connection) return null;
@@ -126,7 +153,7 @@ calendarRouter.post("/add", requiredRole("student"), requireSameAccount, async (
         SELECT item_id, google_event_id FROM calendar_event_links WHERE account_id = $1 AND item_id = ANY($2)
       `, [account.id, ids]);
       const links = new Map(rows.map(row => [row.item_id, row.google_event_id]));
-      const items = [...shared, ...personal];
+      const items = [...shared, ...personalItems];
       const outcomes = await Promise.allSettled(items.map(item => exportItem(client, config.google, token, item, connection, links)));
       if (outcomes.every(result => result.reason?.code === "calendar-connect-required")) {
         await suspendConnection(client, connection);

@@ -69,6 +69,7 @@
   let displayedMonth = month.value;
   let displayedTopic = topic?.value;
   let refreshExport;
+  let refreshExportCatalog;
 
   const sampleEvents = Array.from(calendar.querySelectorAll('.calendar-event'), (element) => {
     const { topic: topicId, status, submitted, deadline: due } = element.dataset;
@@ -491,6 +492,7 @@
       const currentDay = deadlineService.today();
       const snapshot = JSON.stringify([active, state?.warning, lecturerCalendar ? currentDay : deadlineService.listLinkedProjects().map(project => project.id)]);
       if (version !== refreshVersion || snapshot === activeSnapshot) return;
+      const hadSnapshot = activeSnapshot !== undefined;
       if (activeSnapshot === undefined && active.length && month.value === defaultMonth) {
         today = deadlineService.today();
         month.value = today.slice(0, 7);
@@ -519,6 +521,7 @@
       }
       indexEvents();
       renderCalendar();
+      if (lecturerCalendar && hadSnapshot) void refreshExportCatalog?.();
     } catch {
       if (version !== refreshVersion) return;
       if (lecturerCalendar && loadStatus) {
@@ -546,10 +549,10 @@
     const feedback = dialog.querySelector('.calendar-export__feedback');
     const add = dialog.querySelector('.calendar-export__add');
     const closeButtons = Array.from(dialog.querySelectorAll('[data-calendar-export-close]'));
-    const storageKey = 'ie104-calendar-selection-express';
-    const client = location.protocol === 'file:' ? null : import('./calendar-client.js?v=20261129-feedback');
+    const storageKey = lecturerCalendar ? 'ie104-calendar-selection-express-lecturer' : 'ie104-calendar-selection-express';
+    const client = location.protocol === 'file:' ? null : import('./calendar-client.js?v=20261210-lecturer-export');
     const request = client?.then(async (api) => {
-      const user = await api.calendarSession();
+      const user = await api.calendarSession(lecturerCalendar ? 'lecturer' : 'student');
       return { api, user };
     });
     let catalogNotice = request
@@ -558,6 +561,7 @@
     let rows = [];
     let results = [];
     let busy = false;
+    let lecturerExportIds = new Set();
 
     function normalize(value) {
       return value.toLocaleLowerCase('vi').normalize('NFD')
@@ -617,7 +621,8 @@
       monthLabel.textContent = `Tháng ${Number(number)}/${year}`;
       rows = catalogNotice ? [] : [...eventsByDate]
         .filter(([date]) => date.startsWith(`${displayedMonth}-`))
-        .flatMap(([, day]) => day.filter(event => matchesTopic(event) && Number.isFinite(Date.parse(event.due))))
+        .flatMap(([, day]) => day.filter(event => matchesTopic(event) && Number.isFinite(Date.parse(event.due)) &&
+          (!lecturerCalendar || lecturerExportIds.has(event.calendarId || event.id))))
         .map(createRow);
       const checkedIds = new Set(selectedIds);
       for (const row of rows) row.input.checked = checkedIds.has(row.event.id);
@@ -649,7 +654,7 @@
     async function submit(allowConnect = true) {
       const selected = selectedRows();
       if (busy || !selected.length) return;
-      const selection = selected.map(({ event, projectName, isTopic }) => event.fromCatalog ? event.id
+      const selection = selected.map(({ event, projectName, isTopic }) => lecturerCalendar && event.calendarId ? event.calendarId : event.fromCatalog ? event.id
         : event.isDatabaseRequirement ? `requirement:${event.requirementId}` : {
         id: event.id, name: event.name, project: projectName.trim(), due: event.due,
         kind: isTopic ? 'topic' : 'submission',
@@ -685,7 +690,8 @@
         }
         if (api.calendarSyncComplete(selection, response.results)) {
           dialog.close();
-          globalThis.IE104.ui.studentSuccess('Đồng bộ Google Calendar thành công', 'Tất cả mốc đã chọn đã được thêm, cập nhật hoặc đã có trên Google Calendar.', { returnTo: trigger });
+          const success = lecturerCalendar ? globalThis.IE104.ui.operationSuccess : globalThis.IE104.ui.studentSuccess;
+          success('Đồng bộ Google Calendar thành công', 'Tất cả mốc đã chọn đã được thêm, cập nhật hoặc đã có trên Google Calendar.', { returnTo: trigger });
           return;
         }
         const statuses = ['added', 'existing', 'updated', 'failed'];
@@ -717,7 +723,13 @@
         api = session.api;
         const { user } = session;
         if (user) {
-          const { events: saved, canExport } = await api.calendarRequest(user, 'events');
+          const { events: saved, personalEvents = [], canExport } = await api.calendarRequest(user, 'events');
+          if (lecturerCalendar) {
+            lecturerExportIds = new Set([...saved.map(item => item.id), ...personalEvents.map(item => item.selectionId)]);
+            catalogNotice = canExport ? '' : 'Đăng nhập bằng tài khoản IE104 có email để thêm lịch vào Google Calendar.';
+            renderCalendar();
+            return;
+          }
           const now = Date.now();
           const samples = new Map(sampleEvents.map((event) => [event.id, event]));
           const siteRoot = new URL('../../', location.href);
@@ -748,7 +760,8 @@
           renderCalendar();
           return;
         }
-        catalogNotice = 'Đăng nhập bằng tài khoản sinh viên IE104 để thêm lịch vào Google Calendar.';
+        catalogNotice = lecturerCalendar ? 'Đăng nhập bằng tài khoản giảng viên IE104 để thêm lịch vào Google Calendar.'
+          : 'Đăng nhập bằng tài khoản sinh viên IE104 để thêm lịch vào Google Calendar.';
       } catch (error) {
         catalogNotice = api && error?.code?.startsWith('calendar-')
           ? api.calendarMessage(error)
@@ -809,6 +822,7 @@
       if (dialog.open && !busy) showRows(selectedIds());
     };
     trigger.disabled = false;
+    if (lecturerCalendar) refreshExportCatalog = async () => { if (!busy) await loadSavedCalendar(); };
     const calendarLoaded = loadSavedCalendar();
     void resumeAuthorization();
     return calendarLoaded;
@@ -869,7 +883,7 @@
     });
     initialActiveDeadlines = refreshActiveDeadlines();
   }
-  void Promise.all([initialActiveDeadlines, lecturerCalendar ? null : setupGoogleCalendarDialog()]).then(([, calendarWarning]) => {
+  void Promise.all([initialActiveDeadlines, setupGoogleCalendarDialog()]).then(([, calendarWarning]) => {
     if (loadStatus && !lecturerCalendar) {
       loadStatus.textContent = databaseCalendar ? calendarWarning || '' : '';
       loadStatus.hidden = !loadStatus.textContent;

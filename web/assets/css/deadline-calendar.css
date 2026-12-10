@@ -9,7 +9,7 @@
   --calendar-event-height: max(var(--control-min-height), calc(2 * var(--calendar-event-line-height) + 0.75rem + 2px));
 }
 
-/* Giảng viên dùng cùng lịch, với ba điều khiển theo phạm vi xem hạn. */
+/* Trạng thái tải lịch giảng viên dùng cùng token với lịch sinh viên. */
 .lecturer-deadline-page :is(#calendar-load-status, #calendar-empty) {
   margin: 0;
   padding: var(--space-3) var(--space-4);
@@ -1027,11 +1027,5 @@
   .deadline-page .calendar-event--topic {
     border-style: dashed;
     border-left-width: 4px;
-  }
-}
-
-@container deadline-calendar (min-width: 53rem) {
-  .lecturer-deadline-page .deadline-calendar__toolbar {
-    grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.8fr) minmax(5.5rem, 0.3fr);
   }
 }

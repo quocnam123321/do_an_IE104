@@ -12,7 +12,7 @@ const requirementTopics = new Map([
 const messages = {
   "calendar-file": "Mở website qua HTTP hoặc HTTPS để sử dụng Google Calendar.",
   "calendar-login-required": "Vui lòng đăng nhập tài khoản IE104 để tiếp tục.",
-  "calendar-account-required": "Đăng nhập bằng tài khoản sinh viên có email để thêm lịch vào Google Calendar.",
+  "calendar-account-required": "Đăng nhập bằng tài khoản IE104 có email để thêm lịch vào Google Calendar.",
   "calendar-access-denied": "Tài khoản của bạn chưa được cấp quyền đối với đề tài này.",
   "calendar-origin-denied": "Địa chỉ website này chưa được cấu hình cho Google Calendar.",
   "calendar-unconfigured": "Dịch vụ Google Calendar chưa được cấu hình cho dự án.",

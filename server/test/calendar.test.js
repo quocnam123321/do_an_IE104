@@ -28,11 +28,13 @@ test("Express reuses Google Calendar events, replaces deleted copies and updates
         is_demo boolean NOT NULL DEFAULT false, is_locked boolean NOT NULL DEFAULT false);
       CREATE TABLE sessions (token_hash text PRIMARY KEY, account_id uuid, expires_at timestamptz);
       CREATE TABLE google_identities (account_id uuid PRIMARY KEY, google_sub text, authoritative_email text);
-      CREATE TABLE proposals (id uuid PRIMARY KEY, demo_directory_id text);
-      CREATE TABLE registrations (id uuid PRIMARY KEY, topic_code text);
+      CREATE TABLE proposals (id uuid PRIMARY KEY, demo_directory_id text, title text, content jsonb);
+      CREATE TABLE registrations (id uuid PRIMARY KEY, topic_code text, topic_snapshot jsonb);
       CREATE TABLE lecturer_topics (code text PRIMARY KEY, is_demo boolean);
-      CREATE TABLE projects (id uuid PRIMARY KEY, proposal_id uuid, registration_id uuid, demo_catalog_id text);
+      CREATE TABLE projects (id uuid PRIMARY KEY, proposal_id uuid, registration_id uuid, demo_catalog_id text,
+        supervisor_account_id uuid, status text DEFAULT 'dang-thuc-hien');
       CREATE TABLE project_members (project_id uuid, account_id uuid);
+      CREATE TABLE supervision_invitations (project_id uuid, lecturer_account_id uuid, status text);
       CREATE TABLE project_submission_requirements (id uuid PRIMARY KEY, project_id uuid, title text,
         content text, deadline timestamptz);
     `);
@@ -53,7 +55,9 @@ test("Express reuses Google Calendar events, replaces deleted copies and updates
     const oldRequirement = randomUUID();
     const newRequirement = randomUUID();
     const deniedRequirement = randomUUID();
-    await setup.query("INSERT INTO projects VALUES ($1,$1,NULL,NULL), ($2,$2,NULL,NULL)", [project, outsiderProject]);
+    await setup.query("INSERT INTO projects (id,proposal_id,supervisor_account_id) VALUES ($1,$1,$3), ($2,$2,NULL)", [project, outsiderProject, lecturerId]);
+    await setup.query("INSERT INTO proposals (id,title,content) VALUES ($1,'Đề tài đang hướng dẫn',$2)",
+      [project, { outline: { progressReportDate: "2027-01-10", finalReportDate: "2027-02-10" } }]);
     await setup.query("INSERT INTO project_members VALUES ($1,$2)", [project, studentId]);
     const oldDue = "2027-01-01T19:30:00+07:00";
     await setup.query(`
@@ -64,7 +68,7 @@ test("Express reuses Google Calendar events, replaces deleted copies and updates
     const oldKey = "personal:" + hash(`DT-DX-${project}--${oldRequirement}`);
     const oldEventId = hash("old-event-id");
     const newEventId = hash(`ie104:${googleId}:requirement:${newRequirement}`);
-    const events = new Map([[oldEventId, { id: oldEventId, etag: "old", status: "confirmed",
+    const events = new Map([[oldEventId, { id: oldEventId, owner: googleId, etag: "old", status: "confirmed",
       extendedProperties: { private: { ie104Key: oldKey, ie104Revision: "old-hash" } } }]]);
     let insertions = 0;
     let failPatch = false;
@@ -75,25 +79,27 @@ test("Express reuses Google Calendar events, replaces deleted copies and updates
     globalThis.fetch = async (resource, options = {}) => {
       const url = new URL(resource);
       if (url.origin === "https://oauth2.googleapis.com") {
-        return json({ access_token: "access", refresh_token: "refresh", scope });
+        const owner = options.body.get("refresh_token")?.slice("refresh:".length) || oauthProfile.sub;
+        return json({ access_token: "access:" + owner, refresh_token: "refresh:" + owner, scope });
       }
       if (url.origin === "https://openidconnect.googleapis.com") return json(oauthProfile);
       if (url.origin !== "https://www.googleapis.com") return realFetch(resource, options);
+      const owner = options.headers.Authorization.slice("Bearer access:".length);
       const id = url.pathname.split("/events/")[1];
       if (options.method === "GET" && !id) {
         const filter = url.searchParams.get("privateExtendedProperty");
-        return json({ items: [...events.values()].filter(event => event.id !== hideNewEventFromList &&
+        return json({ items: [...events.values()].filter(event => event.owner === owner && event.id !== hideNewEventFromList &&
           (!filter || filter === "ie104Key=" + event.extendedProperties.private.ie104Key)) });
       }
       if (options.method === "GET") {
         if (id === goneId) return json({}, 410);
-        return events.has(id) ? json(events.get(id)) : json({}, 404);
+        return events.get(id)?.owner === owner ? json(events.get(id)) : json({}, 404);
       }
       const body = JSON.parse(options.body);
       if (options.method === "POST") {
         if (events.has(body.id)) return json({}, 409);
         insertions++;
-        events.set(body.id, { ...body, etag: "new", status: "confirmed" });
+        events.set(body.id, { ...body, owner, etag: "new", status: "confirmed" });
         if (loseNextInsertResponse) {
           loseNextInsertResponse = false;
           hideNewEventFromList = body.id;
@@ -129,16 +135,16 @@ test("Express reuses Google Calendar events, replaces deleted copies and updates
     const post = (route, body = {}, overrides = {}) => fetch(origin + "/api/calendar/" + route, {
       method: "POST", headers: { ...headers, ...overrides }, body: JSON.stringify(body),
     });
-    const authorize = async () => {
-      const response = await post("connect");
+    const authorize = async (overrides = {}) => {
+      const response = await post("connect", {}, overrides);
       assert.equal(response.status, 200);
       const url = new URL((await response.json()).url);
       assert.equal(url.searchParams.get("redirect_uri"), callback);
       assert.equal(url.searchParams.get("access_type"), "offline");
       return callback + "?code=test&state=" + url.searchParams.get("state");
     };
-    const finish = async url => {
-      const response = await fetch(url, { headers: { Cookie: headers.Cookie }, redirect: "manual" });
+    const finish = async (url, cookie = headers.Cookie) => {
+      const response = await fetch(url, { headers: { Cookie: cookie }, redirect: "manual" });
       assert.equal(response.status, 303);
       return response.headers.get("location");
     };
@@ -217,6 +223,58 @@ test("Express reuses Google Calendar events, replaces deleted copies and updates
     assert.deepEqual(await addPersonal(), { id: personalId, status: "failed" });
     assert.deepEqual(await addPersonal(), { id: personalId, status: "existing" });
     assert.equal(activeFor(personalKey).length, 1);
+
+    // A lecturer has a separate OAuth connection and can export only supervised records.
+    const lecturerEmail = "lecturer@example.test";
+    const lecturerGoogle = "google-lecturer";
+    const lecturerHeaders = { Cookie: "ie104_session=" + lecturerToken, "X-IE104-Role": "lecturer" };
+    const postLecturer = (route, body = {}) => post(route, body, lecturerHeaders);
+    await setup.query("UPDATE accounts SET email = $2 WHERE id = $1", [lecturerId, lecturerEmail]);
+    await setup.query("INSERT INTO google_identities VALUES ($1,$2,$3)", [lecturerId, lecturerGoogle, lecturerEmail]);
+    const lecturerCatalog = await (await postLecturer("events")).json();
+    assert.equal(lecturerCatalog.canExport, true);
+    assert.deepEqual(lecturerCatalog.events.map(item => item.id).sort(), [`requirement:${oldRequirement}`, `requirement:${newRequirement}`].sort());
+    assert.ok(lecturerCatalog.events.every(item => item.path.startsWith("pages/giang-vien/")));
+    assert.equal(lecturerCatalog.personalEvents.length, 2);
+    assert.equal((await postLecturer("add", { ids: [`requirement:${deniedRequirement}`] })).status, 403);
+    assert.equal((await post("connect", {}, { ...lecturerHeaders, "X-IE104-Account": studentId })).status, 409);
+
+    oauthProfile = { email: lecturerEmail, email_verified: true, sub: lecturerGoogle };
+    const lecturerAuthorization = await authorize(lecturerHeaders);
+    assert.match(await finish(lecturerAuthorization), /giang-vien\/lich-han-nop.html\?calendar=expired$/);
+    assert.match(await finish(lecturerAuthorization, lecturerHeaders.Cookie), /giang-vien\/lich-han-nop.html\?calendar=connected$/);
+    const addLecturer = async () => (await (await postLecturer("add", { ids: [`requirement:${oldRequirement}`] })).json()).results[0];
+    assert.equal((await addLecturer()).status, "added");
+    assert.equal((await addLecturer()).status, "existing");
+    const lecturerEventId = hash(`ie104:${lecturerGoogle}:requirement:${oldRequirement}`);
+    assert.match(events.get(lecturerEventId).source.url, /\/pages\/giang-vien\/.*#bai-nop$/);
+    const newLecturerDue = "2027-02-12T09:00:00+07:00";
+    await setup.query("UPDATE project_submission_requirements SET deadline = $1 WHERE id = $2", [newLecturerDue, oldRequirement]);
+    await syncCalendar();
+    assert.equal(events.get(lecturerEventId).start.dateTime, new Date(newLecturerDue).toISOString());
+    assert.match(events.get(lecturerEventId).source.url, /\/pages\/giang-vien\//);
+
+    // The server supplies report titles and dates, ignoring tampered browser values.
+    const report = lecturerCatalog.personalEvents.find(item => item.selectionId.endsWith("--deadline"));
+    const reportInput = { id: report.selectionId, name: "Giả mạo", project: "Sai đề tài", kind: "topic", due: "2099-01-01" };
+    const reportBody = { personalEvents: [reportInput] };
+    const reportResult = await (await postLecturer("add", reportBody)).json();
+    assert.deepEqual(reportResult.results, [{ id: report.selectionId, status: "added" }]);
+    assert.equal((await (await postLecturer("add", reportBody)).json()).results[0].status, "existing");
+    const [reportEvent] = activeFor(report.id);
+    assert.equal(reportEvent.start.date, "2027-02-10");
+    assert.ok(!reportEvent.summary.includes("Giả mạo"));
+    assert.match(reportEvent.source.url, /\/pages\/giang-vien\/.*#tong-quan$/);
+    assert.equal((await postLecturer("add", { personalEvents: [{ ...reportInput, id: `DT-DX-${outsiderProject}--deadline` }] })).status, 403);
+    assert.equal((await postLecturer("add", { personalEvents: [{ ...reportInput, id: "unrelated-event" }] })).status, 403);
+
+    // Co-supervision follows accepted invitations and immediately loses access on revocation.
+    await setup.query("INSERT INTO supervision_invitations VALUES ($1,$2,'accepted')", [outsiderProject, lecturerId]);
+    assert.ok((await (await postLecturer("events")).json()).events.some(item => item.id === `requirement:${deniedRequirement}`));
+    await setup.query("DELETE FROM supervision_invitations WHERE project_id = $1", [outsiderProject]);
+    assert.equal((await postLecturer("add", { ids: [`requirement:${deniedRequirement}`] })).status, 403);
+    await setup.query("UPDATE accounts SET is_locked = true WHERE id = $1", [lecturerId]);
+    assert.equal((await postLecturer("events")).status, 401);
     hideNewEventFromList = undefined;
     activeFor(personalKey)[0].status = "cancelled";
     assert.deepEqual(await addPersonal(), { id: personalId, status: "added" });

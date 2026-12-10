@@ -1,12 +1,19 @@
 import { pool } from "./db.js";
 import { isUuid, systemDemoEnabled } from "./auth-security.js";
 import { CalendarError, digest } from "./google-calendar.cjs";
+import { loadCatalog } from "./demo-workspace-catalog.js";
 
 const access = parameter => `(CASE WHEN ${parameter} THEN item.demo ELSE NOT item.demo AND EXISTS (
-  SELECT 1 FROM project_members member
-  WHERE member.project_id = item.project_id AND member.account_id = account.id
+  SELECT 1 FROM projects project WHERE project.id = item.project_id AND (
+    (account.role = 'student' AND EXISTS (SELECT 1 FROM project_members member
+      WHERE member.project_id = project.id AND member.account_id = account.id))
+    OR (account.role = 'lecturer' AND (project.supervisor_account_id = account.id OR EXISTS (
+      SELECT 1 FROM supervision_invitations invitation WHERE invitation.project_id = project.id
+        AND invitation.lecturer_account_id = account.id AND invitation.status = 'accepted'
+    )))
+  )
 ) END)`;
-const eligible = `account.role = 'student' AND account.status = 'active' AND NOT account.is_locked AND NOT account.is_demo`;
+const eligible = `account.role IN ('student', 'lecturer') AND account.status = 'active' AND NOT account.is_locked AND NOT account.is_demo`;
 const email = "lower(btrim(COALESCE(identity.authoritative_email, account.email)))";
 const validConnection = `${eligible} AND ${email} = connection.email
   AND (identity.google_sub IS NULL OR identity.google_sub = connection.google_sub)
@@ -22,17 +29,62 @@ export function calendarItem(row) {
     ? [personalKey(`${row.topic}--${row.requirement_id}`)]
     : [personalKey(row.id), personalKey(`${row.topic === "thu-vien" ? "DA001" : "DA002"}--${row.id.split("--")[1]}`)];
   return {
-    id: row.id, topic: row.topic, name: row.title, description: row.description, path: row.path,
+    id: row.id, topic: row.topic, name: row.title, description: row.description,
+    path: row.calendar_role === "lecturer" && row.project_id
+      ? `pages/giang-vien/chi-tiet-de-tai-dang-huong-dan-giang-vien.html?project=${encodeURIComponent(row.topic)}#bai-nop` : row.path,
     due: calendarTime.format(row.due).replace(" ", "T") + "+07:00", revision: row.revision, aliases,
   };
 }
 
 export async function readCalendarItems(client, accountId, ids = null) {
   const { rows } = await client.query(`
-    SELECT item.* FROM calendar_items item JOIN accounts account ON account.id = $1
+    SELECT item.*, account.role AS calendar_role FROM calendar_items item JOIN accounts account ON account.id = $1
     WHERE ${eligible} AND ${access("$2")} AND ($3::text[] IS NULL OR item.id = ANY($3))
   `, [accountId, systemDemoEnabled, ids]);
   return rows.map(calendarItem);
+}
+
+let sampleCatalog;
+export async function readLecturerCalendarReports(client, accountId) {
+  const { rows } = await client.query(`
+    SELECT project.id, project.demo_catalog_id, project.proposal_id,
+      proposal.title, proposal.content, registration.topic_snapshot
+    FROM projects project
+    LEFT JOIN proposals proposal ON proposal.id = project.proposal_id
+    LEFT JOIN registrations registration ON registration.id = project.registration_id
+    LEFT JOIN lecturer_topics lecturer_topic ON lecturer_topic.code = registration.topic_code
+    CROSS JOIN LATERAL (SELECT project.id AS project_id,
+      COALESCE(project.demo_catalog_id IS NOT NULL OR lecturer_topic.is_demo OR proposal.demo_directory_id IS NOT NULL, false) AS demo) item
+    JOIN accounts account ON account.id = $1
+    WHERE ${eligible} AND account.role = 'lecturer' AND project.status = 'dang-thuc-hien' AND ${access("$2")}
+  `, [accountId, systemDemoEnabled]);
+  const samples = systemDemoEnabled && rows.some(row => row.demo_catalog_id)
+    ? (await (sampleCatalog ??= loadCatalog())).myTopics : [];
+  return rows.flatMap(row => {
+    const source = row.demo_catalog_id ? samples.find(project => project.id === row.demo_catalog_id)
+      : row.proposal_id ? row.content : row.topic_snapshot;
+    if (!source) return [];
+    const topic = row.demo_catalog_id || `${row.proposal_id ? "DT-DX-" : "DT-DK-"}${row.id}`;
+    const outline = source.outline;
+    const title = row.demo_catalog_id ? source.title : row.title || source.title;
+    const dates = [
+      ["progress-report", "Hạn nộp báo cáo tiến độ", outline?.progressReportDate || source.progressReportDate],
+      ["deadline", "Hạn nộp báo cáo cuối cùng", outline?.finalReportDate || outline?.endDate || source.finalReportDate || source.completesAt],
+    ];
+    return dates.flatMap(([key, name, due]) => {
+      if (!due) return [];
+      try {
+        const { personal: [item] } = readCalendarSelection({ personalEvents: [{
+          id: `${topic}--${key}`, name, project: title || "", due, kind: "topic",
+        }] });
+        return [{ ...item, topic,
+          path: `pages/giang-vien/chi-tiet-de-tai-dang-huong-dan-giang-vien.html?project=${encodeURIComponent(topic)}#tong-quan` }];
+      } catch (error) {
+        if (error instanceof CalendarError) return [];
+        throw error;
+      }
+    });
+  });
 }
 
 export async function readCalendarIdentity(client, accountId) {
@@ -110,7 +162,7 @@ export async function updateDiscovery(client, connection, pageToken, failed = fa
 
 export async function pendingCalendarLinks(client) {
   const { rows } = await client.query(`
-    SELECT item.*, link.account_id, link.google_event_id, link.attempts,
+    SELECT item.*, account.role AS calendar_role, link.account_id, link.google_event_id, link.attempts,
       connection.refresh_token
     FROM calendar_event_links link
     JOIN calendar_connections connection ON connection.account_id = link.account_id

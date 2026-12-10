@@ -66,6 +66,7 @@
             : Date.parse(due) < Date.now() ? 'overdue' : 'pending';
           events.push({ id: `${project.id}--${requirement.id}`, topicId: project.id, kind: 'submission',
             due, date: due.slice(0, 10), name: requirement.title, status,
+            calendarId: `requirement:${requirement.id}`,
             submitted: dateTime(latest?.submittedAt), detailUrl: `${base}#bai-nop` });
         }
         const group = app.services.lecturerTopics.supervisedParticipants(state.project, state.team.members).label;

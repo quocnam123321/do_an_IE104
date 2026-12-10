@@ -4,6 +4,28 @@ Object.assign(globalThis.ie104English ??= {}, {
   'Lịch hạn nộp của các đề tài đang hướng dẫn.': 'Deadline calendar for supervised projects.',
   'Theo dõi hạn nộp của các đề tài đang hướng dẫn.': 'Track deadlines for your supervised projects.',
   'Lịch': 'Calendar',
+  'Thêm vào Google Calendar': 'Add to Google Calendar',
+  'Chọn các mốc bạn muốn thêm vào lịch.': 'Choose deadlines to add to your calendar.',
+  'Đóng hộp thoại thêm lịch': 'Close calendar export',
+  'Tìm theo tên mốc hoặc đề tài': 'Search by deadline or project',
+  'Tìm theo tên mốc hoặc đề tài…': 'Search by deadline or project…',
+  'Chọn tất cả kết quả': 'Select all results',
+  'Các mốc phù hợp': 'Matching deadlines',
+  'Thêm lịch': 'Add deadlines',
+  'Đang tải các mốc có thể thêm vào Google Calendar…': 'Loading deadlines available for Google Calendar…',
+  'Không tìm thấy mốc phù hợp.': 'No matching deadlines.',
+  'Thử chọn tháng hoặc đề tài khác để tìm mốc có thể thêm vào Google Calendar.': 'Try another month or project to find deadlines to add to Google Calendar.',
+  'Đang gửi các mốc đã chọn đến Google Calendar…': 'Sending selected deadlines to Google Calendar…',
+  'Đang mở trang xác nhận quyền của Google…': 'Opening Google authorization…',
+  'Đồng bộ Google Calendar thành công': 'Google Calendar sync completed',
+  'Tất cả mốc đã chọn đã được thêm, cập nhật hoặc đã có trên Google Calendar.': 'All selected deadlines were added, updated, or already present in Google Calendar.',
+  'Không kết nối được dịch vụ lịch. Vui lòng thử lại.': 'Could not connect to the calendar service. Please try again.',
+  'Không tải được danh sách mốc đồng bộ. Tải lại trang để thử lại.': 'Could not load deadlines for syncing. Reload the page to retry.',
+  'Đăng nhập bằng tài khoản IE104 có email để thêm lịch vào Google Calendar.': 'Sign in with an IE104 account with an email address to add deadlines to Google Calendar.',
+  'Đăng nhập bằng tài khoản giảng viên IE104 để thêm lịch vào Google Calendar.': 'Sign in with an IE104 lecturer account to add deadlines to Google Calendar.',
+  'Đã kết nối Google Calendar. Hãy chọn mốc muốn thêm.': 'Google Calendar connected. Choose deadlines to add.',
+  'Chọn tài khoản Google có cùng email với tài khoản IE104.': 'Choose the Google account with the same email as your IE104 account.',
+  'Chưa kết nối được Google Calendar. Bạn có thể bấm Thêm lịch để thử lại.': 'Could not connect to Google Calendar. Select Add deadlines to retry.',
   'Bật JavaScript để xem lịch hạn nộp.': 'Enable JavaScript to view deadlines.',
   'Chú giải loại hạn': 'Deadline types',
   'Hạn đề tài': 'Project deadline',
@@ -45,6 +67,12 @@ Object.assign(globalThis.ie104English ??= {}, {
 });
 const calendarMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 (globalThis.ie104EnglishPatterns ??= []).push(
+  [/^Đã chọn (\d+) mốc$/, 'Selected $1 deadlines'],
+  [/^(?:Đã thêm|Đã có|Đã cập nhật|Cần thử lại) \d+ mốc.*$/, source => source
+    .replace('Chưa xác nhận đầy đủ các mốc đã chọn. Hãy thử lại.', 'Not all selected deadlines were confirmed. Please retry.')
+    .replace(/Đã thêm/g, 'Added').replace(/Đã có/g, 'Already present').replace(/Đã cập nhật/g, 'Updated')
+    .replace(/Cần thử lại/g, 'Retry').replace(/mốc/g, 'deadlines')],
+  [/^Tháng (\d{1,2})\/(\d{1,4})$/, (_, month, year) => `${calendarMonths[Number(month) - 1]} ${year}`],
   [/^Tháng (\d{1,2})\/(\d{1,4}) · Giờ Việt Nam \(UTC\+7\)$/, (_, month, year) => `${calendarMonths[Number(month) - 1]} ${year} · Vietnam time (UTC+7)`],
   [/^Tháng (\d+)$/, (_, month) => calendarMonths[Number(month) - 1]],
   [/^Năm (\d{1,4})$/, 'Year $1'],
