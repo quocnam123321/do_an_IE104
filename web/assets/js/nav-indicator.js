@@ -41,7 +41,7 @@
     const accountNext = account?.nextSibling;
     const loginNext = login?.nextSibling;
     const preferenceNext = preferences.nextSibling;
-    const expandedLayout = window.matchMedia(isAdmin ? '(width >= 75rem)' : '(width >= 68rem)');
+    const expandedLayout = window.matchMedia(isAdmin ? '(width >= 75rem)' : account?.classList.contains('account-menu--lecturer') ? '(width >= 80rem)' : '(width >= 68rem)');
     const accountLabel = document.createElement('span');
     accountLabel.className = 'mobile-menu__account-label';
     accountLabel.textContent = isAdmin ? 'Tài khoản quản trị' : 'Tài khoản';
@@ -218,7 +218,7 @@
     if (link.closest('.admin-navigation:not(.site-navigation--mobile)')) return;
     event.preventDefault();
     const menu = link.closest('.mobile-nav__disclosure, .site-navigation--mobile') ||
-      (window.matchMedia('(width < 68rem)').matches &&
+      (window.matchMedia('(width < 80rem)').matches &&
         link.closest('.site-navigation:has(~ .account-menu--lecturer)'));
     if (menu) {
       menu.open = false;
@@ -238,7 +238,8 @@
     }
 
     const menu = nav.closest('.site-navigation');
-    const compact = window.matchMedia('(max-width: 67.99rem)');
+    const lecturerNavigation = nav.closest('.site-header')?.querySelector('.account-menu--lecturer');
+    const compact = window.matchMedia(lecturerNavigation ? '(width < 80rem)' : '(max-width: 67.99rem)');
     let hovered = null;
     let pendingTab = null;
     let layoutFrame = 0;
@@ -306,6 +307,12 @@
     window.addEventListener('resize', refresh, { passive: true });
     nav.addEventListener('scroll', refresh, { passive: true });
     menu?.addEventListener('toggle', refresh);
+    menu?.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !compact.matches || !menu.open) return;
+      event.preventDefault();
+      menu.open = false;
+      menu.querySelector('summary')?.focus({ preventScroll: true });
+    });
 
     if ('ResizeObserver' in window) {
       const observer = new ResizeObserver(refresh);

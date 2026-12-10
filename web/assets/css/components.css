@@ -1208,18 +1208,52 @@
   .topic-pagination .pagination__button { transition: none; }
 }
 
-/* Header giảng viên có thêm lịch; áp dụng cả trang hồ sơ và biểu mẫu. */
-@media (width >= 68rem) {
-  .site-header:has(.account-menu--lecturer) .site-header__inner {
-    gap: var(--space-3);
+/* Giữ khoảng cách menu chung; thu gọn sớm hơn khi các nhãn giảng viên thiếu chỗ. */
+@media (68rem <= width < 80rem) {
+  .site-header:has(.account-menu--lecturer) .site-navigation {
+    position: relative;
+    align-self: center;
   }
 
-  .site-header:has(.account-menu--lecturer) .main-nav__list {
-    gap: var(--space-1);
+  .site-header:has(.account-menu--lecturer) .site-navigation__toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: fit-content;
+    min-height: var(--control-min-height);
+    margin-inline-start: auto;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--header-control-border);
+    border-radius: var(--radius-control);
+    color: var(--header-foreground);
+    font-size: var(--font-size-secondary);
+    list-style: none;
+    cursor: pointer;
   }
 
-  .site-header:has(.account-menu--lecturer) .main-nav__list > .main-nav__item > .main-nav__link,
-  .site-header:has(.account-menu--lecturer) .main-nav__label {
-    padding-inline: var(--space-2);
+  .site-header:has(.account-menu--lecturer) .site-navigation__toggle::-webkit-details-marker { display: none; }
+
+  .site-header:has(.account-menu--lecturer) .site-navigation > .main-nav {
+    position: absolute;
+    inset: calc(100% + var(--space-2)) 0 auto auto;
+    width: 22rem;
+    max-width: calc(100vw - 2 * var(--page-gutter));
+    height: auto;
+    padding: var(--space-2);
+    border: 1px solid var(--header-control-border);
+    border-radius: var(--radius-control);
+    background: var(--header-background);
+    box-shadow: var(--shadow-floating);
+  }
+
+  .site-header:has(.account-menu--lecturer) .site-navigation:not([open]) > .main-nav { display: none; }
+  .site-header:has(.account-menu--lecturer) .main-nav__list { flex-direction: column; align-items: stretch; gap: var(--space-1); }
+  .site-header:has(.account-menu--lecturer) .main-nav__item > :is(a, details) { width: 100%; }
+  .site-header:has(.account-menu--lecturer) .main-nav__label { justify-content: space-between; }
+  .site-header:has(.account-menu--lecturer) .main-nav__item > a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: var(--header-current-indicator);
+    text-decoration-thickness: 3px;
+    text-underline-offset: .375rem;
   }
 }
