@@ -1,6 +1,6 @@
 /* CSS riêng của trang; nạp sau tokens.css, base.css và components.css.
    Giữ bố cục/dữ liệu hiện có; kích thước riêng tiếp tục là lựa chọn dựng thử. */
-.student-deadline-page {
+.deadline-page {
   --calendar-min-width: 44rem;
   --calendar-cell-min-height: 6rem;
   --calendar-today-bg: var(--color-info-bg);
@@ -9,23 +9,33 @@
   --calendar-event-height: max(var(--control-min-height), calc(2 * var(--calendar-event-line-height) + 0.75rem + 2px));
 }
 
+/* Giảng viên dùng cùng lịch, với ba điều khiển theo phạm vi xem hạn. */
+.lecturer-deadline-page :is(#calendar-load-status, #calendar-empty) {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-muted-foreground);
+  font-size: var(--font-size-secondary);
+  overflow-wrap: anywhere;
+}
+
+
 /* --------------------------------------------------------------------------
    5. Page Content Stack & Demo Notice
    -------------------------------------------------------------------------- */
-.student-deadline-page .page-content {
+.deadline-page .page-content {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 }
 
 @media (min-width: 48rem) {
-  .student-deadline-page .page-content {
+  .deadline-page .page-content {
     gap: var(--space-5);
   }
 }
 
 /* Ghi chú dữ liệu mẫu gọn gàng, phân biệt rõ với chức năng thực tế (DESIGN.md mục 9) */
-.student-deadline-page .demo-notice {
+.deadline-page .demo-notice {
   padding: 0.625rem var(--space-4);
   background-color: var(--color-neutral-bg);
   border: 1px dashed var(--color-control-border);
@@ -40,7 +50,7 @@
 /* --------------------------------------------------------------------------
    6. Calendar Card & Form Control Primitives (.deadline-calendar)
    -------------------------------------------------------------------------- */
-.student-deadline-page .deadline-calendar {
+.deadline-page .deadline-calendar {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-surface);
@@ -51,7 +61,7 @@
 }
 
 /* Thanh tiêu đề khu vực đồng bộ với trang Tổng quan sinh viên */
-.student-deadline-page .deadline-calendar__header {
+.deadline-page .deadline-calendar__header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -63,7 +73,7 @@
   border-radius: calc(var(--radius-surface) - 1px) calc(var(--radius-surface) - 1px) 0 0;
 }
 
-.student-deadline-page .deadline-calendar__header h2 {
+.deadline-page .deadline-calendar__header h2 {
   margin: 0;
   color: var(--color-heading);
   font-size: var(--font-size-body);
@@ -71,31 +81,31 @@
 }
 
 @media (min-width: 48rem) {
-  .student-deadline-page .deadline-calendar__header {
+  .deadline-page .deadline-calendar__header {
     padding: 0.6875rem var(--space-5);
   }
 
-  .student-deadline-page .deadline-calendar__header h2 {
+  .deadline-page .deadline-calendar__header h2 {
     font-size: var(--font-size-section-title);
   }
 }
 
 /* Thanh điều khiển giữ các ô và nút cùng chiều cao. */
-.student-deadline-page .deadline-calendar__field {
+.deadline-page .deadline-calendar__field {
   min-width: 0;
 }
 
-.student-deadline-page .deadline-calendar__field > :is(select, .proposal-picker-trigger, .deadline-calendar__month-controls) {
+.deadline-page .deadline-calendar__field > :is(select, .proposal-picker-trigger, .deadline-calendar__month-controls) {
   height: 100%;
 }
 
-.student-deadline-page :is(#deadline-topic, .deadline-calendar__field > .proposal-picker-trigger > span) {
+.deadline-page :is(#deadline-topic, .deadline-calendar__field > .proposal-picker-trigger > span) {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.student-deadline-page :is(.deadline-calendar__toolbar > button, .deadline-calendar__field > select, .deadline-calendar__month-controls > :is(input, button)) {
+.deadline-page :is(.deadline-calendar__toolbar > button, .deadline-calendar__field > select, .deadline-calendar__month-controls > :is(input, button)) {
   width: 100%;
   min-width: 0;
   min-height: var(--control-min-height);
@@ -113,7 +123,7 @@
    7. Calendar Toolbar (.deadline-calendar__toolbar)
    Bộ lọc, cụm điều hướng tháng và hai thao tác cùng hàng trên màn rộng
    -------------------------------------------------------------------------- */
-.student-deadline-page .deadline-calendar__toolbar {
+.deadline-page .deadline-calendar__toolbar {
   padding: var(--space-4);
   border-bottom: 1px solid var(--color-border);
   display: grid;
@@ -122,13 +132,13 @@
   gap: var(--space-3);
 }
 
-.student-deadline-page .deadline-calendar__month-controls {
+.deadline-page .deadline-calendar__month-controls {
   display: grid;
   grid-template-columns: var(--control-min-height) minmax(0, 1fr) var(--control-min-height);
 }
 
-.student-deadline-page .deadline-calendar__toolbar > button,
-.student-deadline-page .deadline-calendar__month-controls > button {
+.deadline-page .deadline-calendar__toolbar > button,
+.deadline-page .deadline-calendar__month-controls > button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -136,61 +146,61 @@
   font-weight: var(--font-weight-semibold);
 }
 
-.student-deadline-page .deadline-calendar__month-controls > button {
+.deadline-page .deadline-calendar__month-controls > button {
   padding: 0;
   font-size: 1.25rem;
   line-height: 1;
 }
 
-.student-deadline-page .deadline-calendar__month-controls > :is(button, input),
-.student-deadline-page .deadline-calendar__month-controls .proposal-month-trigger {
+.deadline-page .deadline-calendar__month-controls > :is(button, input),
+.deadline-page .deadline-calendar__month-controls .proposal-month-trigger {
   border-radius: 0;
 }
 
-.student-deadline-page .deadline-calendar__month-controls > :not(:first-child),
-.student-deadline-page .deadline-calendar__month-controls .proposal-month-trigger {
+.deadline-page .deadline-calendar__month-controls > :not(:first-child),
+.deadline-page .deadline-calendar__month-controls .proposal-month-trigger {
   border-inline-start: 0;
 }
 
-.student-deadline-page .deadline-calendar__month-controls .proposal-month-trigger {
+.deadline-page .deadline-calendar__month-controls .proposal-month-trigger {
   height: 100%;
 }
 
-.student-deadline-page .deadline-calendar__month-controls > :first-child {
+.deadline-page .deadline-calendar__month-controls > :first-child {
   border-start-start-radius: var(--radius-control);
   border-end-start-radius: var(--radius-control);
 }
 
-.student-deadline-page .deadline-calendar__month-controls > :last-child {
+.deadline-page .deadline-calendar__month-controls > :last-child {
   border-start-end-radius: var(--radius-control);
   border-end-end-radius: var(--radius-control);
 }
 
-.student-deadline-page .deadline-calendar__month-controls > :focus-visible {
+.deadline-page .deadline-calendar__month-controls > :focus-visible {
   outline-offset: -3px;
 }
 
-.student-deadline-page .deadline-calendar__toolbar :is(.deadline-calendar__today, .deadline-calendar__google) {
+.deadline-page .deadline-calendar__toolbar :is(.deadline-calendar__today, .deadline-calendar__google) {
   border-color: var(--color-secondary-btn-border);
   color: var(--color-primary);
 }
 
-.student-deadline-page :is(.deadline-calendar__toolbar > button, .deadline-calendar__month-controls > button):enabled:hover {
+.deadline-page :is(.deadline-calendar__toolbar > button, .deadline-calendar__month-controls > button):enabled:hover {
   background-color: var(--color-info-bg);
   color: var(--color-primary-hover);
 }
 
-.student-deadline-page .deadline-calendar__toolbar button:enabled:active {
+.deadline-page .deadline-calendar__toolbar button:enabled:active {
   background-color: var(--color-primary);
   color: var(--color-on-primary);
 }
 
-.student-deadline-page .deadline-calendar__toolbar .deadline-calendar__google:disabled {
+.deadline-page .deadline-calendar__toolbar .deadline-calendar__google:disabled {
   background-color: var(--color-neutral-bg);
   color: var(--color-muted-foreground);
 }
 
-.student-deadline-page .deadline-calendar__google svg {
+.deadline-page .deadline-calendar__google svg {
   flex: none;
 }
 
@@ -455,24 +465,24 @@
 }
 
 @container deadline-calendar (min-width: 33rem) {
-  .student-deadline-page .deadline-calendar__toolbar {
+  .deadline-page .deadline-calendar__toolbar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 48rem) {
-  .student-deadline-page .deadline-calendar__toolbar {
+  .deadline-page .deadline-calendar__toolbar {
     padding-inline: var(--space-5);
     column-gap: var(--space-4);
   }
 }
 
 @container deadline-calendar (min-width: 53rem) {
-  .student-deadline-page .deadline-calendar__toolbar {
+  .deadline-page .deadline-calendar__toolbar {
     grid-template-columns: minmax(11rem, 1fr) minmax(13rem, 1.18fr) minmax(5.5rem, 0.49fr) minmax(16.5rem, 1.1fr);
   }
 
-  .student-deadline-page .deadline-calendar__month-controls {
+  .deadline-page .deadline-calendar__month-controls {
     --month-arrow-size: clamp(var(--control-min-height), 4.2cqw, 3.25rem);
     grid-template-columns: var(--month-arrow-size) minmax(0, 1fr) var(--month-arrow-size);
   }
@@ -488,7 +498,7 @@
      + Ngày/sự kiện đang chọn (:focus-within / :focus-visible)
      + Bài nộp (.calendar-event--submission) vs Hạn đề tài (.calendar-event--topic)
    -------------------------------------------------------------------------- */
-.student-deadline-page .calendar-scroll {
+.deadline-page .calendar-scroll {
   overflow-x: auto;
   overflow-y: visible;
   -webkit-overflow-scrolling: touch;
@@ -498,12 +508,12 @@
 }
 
 @media (min-width: 48rem) {
-  .student-deadline-page .calendar-scroll {
+  .deadline-page .calendar-scroll {
     padding: var(--space-5);
   }
 }
 
-.student-deadline-page .calendar-table {
+.deadline-page .calendar-table {
   width: 100%;
   min-width: var(--calendar-min-width);
   table-layout: fixed;
@@ -513,7 +523,7 @@
 }
 
 /* Keep the current month available to assistive technology without a duplicate visible heading. */
-.student-deadline-page .calendar-table caption {
+.deadline-page .calendar-table caption {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -525,12 +535,12 @@
   border: 0;
 }
 
-.student-deadline-page .calendar-table th,
-.student-deadline-page .calendar-table td {
+.deadline-page .calendar-table th,
+.deadline-page .calendar-table td {
   border: 1px solid var(--color-border);
 }
 
-.student-deadline-page .calendar-table th {
+.deadline-page .calendar-table th {
   height: 2.375rem;
   padding: var(--space-1) var(--space-2);
   background-color: var(--color-neutral-bg);
@@ -540,7 +550,7 @@
   text-align: center;
 }
 
-.student-deadline-page .calendar-table td {
+.deadline-page .calendar-table td {
   height: var(--calendar-cell-min-height);
   padding: 0.375rem 0.4375rem;
   vertical-align: top;
@@ -552,7 +562,7 @@
 }
 
 /* Số ngày trong ô lịch */
-.student-deadline-page .calendar-table td > time {
+.deadline-page .calendar-table td > time {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -567,7 +577,7 @@
 }
 
 /* Ô trống ngoài tháng hiện tại: nền xám nhạt kèm sọc chéo mảnh (dấu hiệu ngoài màu sắc) */
-.student-deadline-page .calendar-table__empty {
+.deadline-page .calendar-table__empty {
   background-color: var(--color-background);
   background-image: repeating-linear-gradient(
     -45deg,
@@ -583,14 +593,14 @@
    1. Nhãn chữ "· Hôm nay" in đậm
    2. Thanh chỉ báo dày 3px sát mép trên + viền trong 1px
    3. Số ngày đóng khung tròn đặc tương phản cao */
-.student-deadline-page .calendar-table td.calendar-table__today {
+.deadline-page .calendar-table td.calendar-table__today {
   background-color: var(--calendar-today-bg);
   color: var(--color-primary);
   font-weight: var(--font-weight-bold);
   box-shadow: inset 0 3px 0 0 var(--color-primary), inset 0 0 0 1px var(--color-info-border);
 }
 
-.student-deadline-page .calendar-table td.calendar-table__today > time {
+.deadline-page .calendar-table td.calendar-table__today > time {
   background-color: var(--color-primary);
   color: var(--color-on-primary);
   font-weight: var(--font-weight-bold);
@@ -599,30 +609,30 @@
 
 /* Ngày đang chọn / đang mở xem chi tiết sự kiện (:focus-within / :focus-visible):
    Dấu hiệu ngoài màu sắc: viền trong dày 2px bao quanh ô ngày + gạch chân số ngày */
-.student-deadline-page .calendar-table td:has(.calendar-event:focus-visible),
-.student-deadline-page .calendar-table td:has(.calendar-event:active) {
+.deadline-page .calendar-table td:has(.calendar-event:focus-visible),
+.deadline-page .calendar-table td:has(.calendar-event:active) {
   background-color: var(--color-info-bg);
   box-shadow: inset 0 0 0 2px var(--color-primary);
 }
 
-.student-deadline-page .calendar-table td:has(.calendar-event:focus-visible) > time {
+.deadline-page .calendar-table td:has(.calendar-event:focus-visible) > time {
   color: var(--color-primary);
   font-weight: var(--font-weight-bold);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
-.student-deadline-page .calendar-table td.calendar-table__today:has(.calendar-event:focus-visible) > time {
+.deadline-page .calendar-table td.calendar-table__today:has(.calendar-event:focus-visible) > time {
   color: var(--color-on-primary);
 }
 
 /* Các mục sự kiện trong ô ngày — hỗ trợ ngày có nhiều sự kiện xếp chồng gọn gàng */
-.student-deadline-page .calendar-table td > .calendar-event {
+.deadline-page .calendar-table td > .calendar-event {
   position: relative;
   margin-top: 0.375rem;
 }
 
-.student-deadline-page .calendar-event {
+.deadline-page .calendar-event {
   display: grid;
   align-content: center;
   width: 100%;
@@ -642,7 +652,7 @@
 
 /* Loại sự kiện 1: Hạn Bài nộp (.calendar-event--submission)
    Viền liền phân biệt với viền nét đứt của Hạn đề tài; không thêm ký hiệu trong thẻ. */
-.student-deadline-page .calendar-event--submission {
+.deadline-page .calendar-event--submission {
   background-color: var(--color-info-bg);
   border: 1px solid var(--color-info-border);
   border-left: 4px solid var(--color-primary);
@@ -651,26 +661,26 @@
   transition: none;
 }
 
-.student-deadline-page .calendar-event--submission:hover {
+.deadline-page .calendar-event--submission:hover {
   background-color: var(--color-info-hover-bg);
   border-color: var(--color-primary);
   color: var(--color-heading);
 }
 
-.student-deadline-page .calendar-event--submission[aria-expanded="true"] {
+.deadline-page .calendar-event--submission[aria-expanded="true"] {
   background-color: var(--color-primary);
   border-color: var(--color-primary);
   color: var(--color-on-primary);
 }
 
-.student-deadline-page .calendar-event__title {
+.deadline-page .calendar-event__title {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
 }
 
-.student-deadline-page .calendar-event__project {
+.deadline-page .calendar-event__project {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -678,7 +688,7 @@
   font-size: var(--text-xs);
 }
 
-.student-deadline-page .calendar-preview__status {
+.deadline-page .calendar-preview__status {
   padding: 0.125rem var(--space-2);
   border-radius: var(--radius-small);
   background-color: var(--calendar-status-bg, var(--color-neutral-bg));
@@ -687,41 +697,41 @@
   font-weight: var(--font-weight-semibold);
 }
 
-.student-deadline-page :is(.calendar-status--submitted, .calendar-status--completed) {
+.deadline-page :is(.calendar-status--submitted, .calendar-status--completed) {
   --calendar-status-bg: var(--color-success-bg);
   --calendar-status-fg: var(--color-success-fg);
 }
 
-.student-deadline-page .calendar-status--awaiting {
+.deadline-page .calendar-status--awaiting {
   --calendar-status-bg: var(--color-warning-bg);
   --calendar-status-fg: var(--color-warning-fg);
 }
 
-.student-deadline-page :is(.calendar-status--responded, .calendar-status--in-progress) {
+.deadline-page :is(.calendar-status--responded, .calendar-status--in-progress) {
   --calendar-status-bg: var(--color-info-bg);
   --calendar-status-fg: var(--color-info-fg);
 }
 
-.student-deadline-page .calendar-status--overdue {
+.deadline-page .calendar-status--overdue {
   --calendar-status-bg: var(--color-danger-bg);
   --calendar-status-fg: var(--color-danger-fg);
 }
 
 /* Loại sự kiện 2: Hạn đề tài (.calendar-event--topic)
    Viền nét đứt phân biệt với viền liền của Bài nộp; không thêm ký hiệu trong thẻ. */
-.student-deadline-page .calendar-event--topic {
+.deadline-page .calendar-event--topic {
   background-color: var(--color-warning-bg);
   border: 1px dashed var(--color-warning-border);
   border-left: 4px solid var(--color-warning-fg);
   color: var(--color-foreground);
 }
 
-.student-deadline-page .calendar-event--topic:is(:hover, [aria-expanded="true"]) {
+.deadline-page .calendar-event--topic:is(:hover, [aria-expanded="true"]) {
   border-color: var(--color-warning-fg);
   background-color: var(--color-warning-border);
 }
 
-.student-deadline-page .calendar-overflow-trigger {
+.deadline-page .calendar-overflow-trigger {
   display: block;
   width: 100%;
   min-height: var(--control-min-height);
@@ -736,12 +746,12 @@
   text-align: start;
 }
 
-.student-deadline-page .calendar-overflow-trigger:is(:hover, [aria-expanded="true"]) {
+.deadline-page .calendar-overflow-trigger:is(:hover, [aria-expanded="true"]) {
   background-color: var(--color-info-bg);
 }
 
 /* Popover ở top layer để mũi nhọn và thẻ không bị vùng cuộn của lịch cắt. */
-.student-deadline-page .calendar-preview {
+.deadline-page .calendar-preview {
   --calendar-panel-width: 26.25rem;
   position: fixed;
   inset: var(--preview-y, 0) auto auto var(--preview-x, 0);
@@ -756,15 +766,15 @@
   overflow: visible;
 }
 
-.student-deadline-page .calendar-preview[data-side="sheet"] {
+.deadline-page .calendar-preview[data-side="sheet"] {
   inset: auto 12px max(12px, env(safe-area-inset-bottom)) 12px;
   width: auto;
   max-width: var(--calendar-panel-width);
   margin-inline: auto;
 }
 
-.student-deadline-page .calendar-preview[data-side="left"]::after,
-.student-deadline-page .calendar-preview[data-side="right"]::after {
+.deadline-page .calendar-preview[data-side="left"]::after,
+.deadline-page .calendar-preview[data-side="right"]::after {
   content: "";
   position: absolute;
   top: calc(var(--preview-caret, 50%) - 6px);
@@ -775,39 +785,39 @@
   pointer-events: none;
 }
 
-.student-deadline-page .calendar-preview[data-side="left"]::after {
+.deadline-page .calendar-preview[data-side="left"]::after {
   right: -7px;
   border-top: 1px solid var(--color-secondary-btn-border);
   border-right: 1px solid var(--color-secondary-btn-border);
 }
 
-.student-deadline-page .calendar-preview[data-side="right"]::after {
+.deadline-page .calendar-preview[data-side="right"]::after {
   left: -7px;
   border-bottom: 1px solid var(--color-secondary-btn-border);
   border-left: 1px solid var(--color-secondary-btn-border);
 }
 
-.student-deadline-page .calendar-preview__surface {
+.deadline-page .calendar-preview__surface {
   max-height: calc(100dvh - 24px);
   overflow: auto;
   padding: var(--space-4);
 }
 
-.student-deadline-page .calendar-overflow {
+.deadline-page .calendar-overflow {
   /* Chừa chỗ cho padding, viền khung và thanh cuộn bên ngoài chiều rộng thẻ. */
   --calendar-panel-width: calc(var(--calendar-event-width, 10rem) + 2 * (var(--space-3) + var(--space-1) + 1px) + 1rem);
 }
 
-.student-deadline-page .calendar-overflow > .calendar-preview__surface {
+.deadline-page .calendar-overflow > .calendar-preview__surface {
   padding: var(--space-3);
 }
 
-.student-deadline-page .calendar-overflow > .calendar-preview__surface > .calendar-preview__header {
+.deadline-page .calendar-overflow > .calendar-preview__surface > .calendar-preview__header {
   justify-content: flex-end;
   margin-bottom: 0;
 }
 
-.student-deadline-page .calendar-overflow__list {
+.deadline-page .calendar-overflow__list {
   --calendar-list-gap: 0.375rem;
   display: grid;
   gap: var(--calendar-list-gap);
@@ -822,12 +832,12 @@
   padding: var(--space-1);
 }
 
-.student-deadline-page .calendar-overflow__list > li {
+.deadline-page .calendar-overflow__list > li {
   width: var(--calendar-event-width);
   max-width: 100%;
 }
 
-.student-deadline-page .calendar-preview__header {
+.deadline-page .calendar-preview__header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -835,7 +845,7 @@
   margin-bottom: var(--space-2);
 }
 
-.student-deadline-page .calendar-preview__heading {
+.deadline-page .calendar-preview__heading {
   display: grid;
   justify-items: start;
   gap: var(--space-1);
@@ -843,12 +853,12 @@
   overflow-wrap: anywhere;
 }
 
-.student-deadline-page .calendar-preview__heading h3 {
+.deadline-page .calendar-preview__heading h3 {
   font-size: var(--font-size-section-title);
   font-weight: var(--font-weight-bold);
 }
 
-.student-deadline-page .calendar-preview__close {
+.deadline-page .calendar-preview__close {
   flex: none;
   display: grid;
   place-items: center;
@@ -862,52 +872,52 @@
   background: var(--color-surface);
 }
 
-.student-deadline-page .calendar-preview__close:hover {
+.deadline-page .calendar-preview__close:hover {
   background: var(--color-info-bg);
   color: var(--color-primary);
 }
 
-.student-deadline-page .calendar-preview svg {
+.deadline-page .calendar-preview svg {
   display: block;
   width: 1.125rem;
   height: 1.125rem;
 }
 
-.student-deadline-page .calendar-preview__meta {
+.deadline-page .calendar-preview__meta {
   display: grid;
   gap: var(--space-2);
   margin: var(--space-2) 0 0;
 }
 
-.student-deadline-page .calendar-preview__meta > div {
+.deadline-page .calendar-preview__meta > div {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
   gap: var(--space-2);
 }
 
-.student-deadline-page .calendar-preview__meta dt {
+.deadline-page .calendar-preview__meta dt {
   color: var(--color-muted-foreground);
   padding-top: 0.125rem;
 }
 
-.student-deadline-page .calendar-preview__meta dd {
+.deadline-page .calendar-preview__meta dd {
   margin: 0;
   font-size: var(--font-size-secondary);
 }
 
-.student-deadline-page .calendar-preview__deadline {
+.deadline-page .calendar-preview__deadline {
   font-weight: var(--font-weight-bold);
   font-variant-numeric: tabular-nums;
 }
 
-.student-deadline-page .calendar-preview__submitted {
+.deadline-page .calendar-preview__submitted {
   margin-top: var(--space-2);
   color: var(--color-muted-foreground);
   font-size: var(--text-xs);
 }
 
-.student-deadline-page .calendar-preview__actions {
+.deadline-page .calendar-preview__actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-2);
@@ -916,11 +926,11 @@
   border-top: 1px solid var(--color-border);
 }
 
-.student-deadline-page .calendar-preview__actions:has(.calendar-preview__primary[hidden]) {
+.deadline-page .calendar-preview__actions:has(.calendar-preview__primary[hidden]) {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.student-deadline-page .calendar-preview__actions a {
+.deadline-page .calendar-preview__actions a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -939,31 +949,31 @@
   transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 
-.student-deadline-page .calendar-preview__details:hover {
+.deadline-page .calendar-preview__details:hover {
   background-color: var(--color-info-bg);
   border-color: var(--color-primary);
 }
 
-.student-deadline-page .calendar-preview__actions .calendar-preview__primary {
+.deadline-page .calendar-preview__actions .calendar-preview__primary {
   border-color: var(--color-primary);
   background-color: var(--color-primary);
   color: var(--color-on-primary);
 }
 
-.student-deadline-page .calendar-preview__actions .calendar-preview__primary:hover {
+.deadline-page .calendar-preview__actions .calendar-preview__primary:hover {
   border-color: var(--color-primary-hover);
   background-color: var(--color-primary-hover);
 }
 
 @media (max-width: 25rem) {
-  .student-deadline-page .calendar-preview__actions {
+  .deadline-page .calendar-preview__actions {
     grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: 1fr;
   }
 }
 
 /* Chú giải trên thanh tiêu đề, bên ngoài vùng cuộn ngang của bảng lịch. */
-.student-deadline-page .deadline-calendar__legend {
+.deadline-page .deadline-calendar__legend {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -978,44 +988,50 @@
   line-height: 1.45;
 }
 
-.student-deadline-page .deadline-calendar__legend li {
+.deadline-page .deadline-calendar__legend li {
   display: flex;
   align-items: center;
   gap: var(--space-2);
   min-width: 0;
 }
 
-.student-deadline-page .deadline-calendar__swatch {
+.deadline-page .deadline-calendar__swatch {
   flex: 0 0 1rem;
   width: 1rem;
   height: 1rem;
   border-radius: 0.1875rem;
 }
 
-.student-deadline-page .deadline-calendar__swatch--submission {
+.deadline-page .deadline-calendar__swatch--submission {
   background-color: var(--color-primary);
 }
 
-.student-deadline-page .deadline-calendar__swatch--topic {
+.deadline-page .deadline-calendar__swatch--topic {
   background-color: var(--color-warning-fg);
 }
 
 @media (max-width: 35rem) {
-  .student-deadline-page .deadline-calendar__legend { width: 100%; }
+  .deadline-page .deadline-calendar__legend { width: 100%; }
 }
 
 @media (forced-colors: active) {
-  .student-deadline-page .calendar-table td.calendar-table__today {
+  .deadline-page .calendar-table td.calendar-table__today {
     outline: 2px solid Highlight;
     outline-offset: -2px;
   }
 
-  .student-deadline-page .calendar-event--submission {
+  .deadline-page .calendar-event--submission {
     border-left-width: 4px;
   }
 
-  .student-deadline-page .calendar-event--topic {
+  .deadline-page .calendar-event--topic {
     border-style: dashed;
     border-left-width: 4px;
+  }
+}
+
+@container deadline-calendar (min-width: 53rem) {
+  .lecturer-deadline-page .deadline-calendar__toolbar {
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.8fr) minmax(5.5rem, 0.3fr);
   }
 }

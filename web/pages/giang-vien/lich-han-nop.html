@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon.png?v=2" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Lịch hạn nộp của các đề tài đang hướng dẫn." />
+    <title>Lịch hạn nộp giảng viên | Quản lý đồ án</title>
+    <script src="../../assets/js/shared/theme.js?v=20261123-language"></script>
+    <script defer src="../../assets/js/i18n/en-lecturer.js?v=20261125-filter-selection"></script>
+    <script defer src="../../assets/js/i18n/en-shared.js?v=20261129-feedback"></script>
+    <script defer src="../../assets/js/i18n/en-lecturer-calendar.js"></script>
+    <script defer src="../../assets/js/shared/language.js"></script>
+    <script defer src="../../assets/js/pages/admin/sample-data.js"></script>
+    <script defer src="../../assets/js/pages/admin/academic-store.js?v=20261129-round-sync"></script>
+    <script src="../../assets/js/pages/student/proposal-pickers.js?v=20261126-picker-parity" defer></script>
+    <script type="module" src="../../assets/js/shared/notification-bell.js"></script>
+    <link
+      rel="stylesheet"
+      href="../../assets/css/tokens.css?v=20261123-theme"
+    />
+    <link
+      rel="stylesheet"
+      href="../../assets/css/base.css?v=20261123-language"
+    />
+    <link rel="stylesheet" href="../../assets/css/components.css?v=20261210-lecturer-calendar" />
+    <link rel="stylesheet" href="../../assets/css/notification-bell.css" />
+    <link
+      rel="stylesheet"
+      href="../../assets/css/teacher-layout.css?v=20261129-lecturer-mobile-header"
+    />
+    <script src="../../assets/js/nav-indicator.js?v=20261129-lecturer-mobile-header" defer=""></script>
+    <script src="../../assets/js/uit-lecturer-catalog.js?v=20261125-proposal-outline" defer></script>
+    <script src="../../assets/js/shared/topic-identity.js" defer></script>
+    <script src="../../assets/js/teacher-topic-store.js" defer></script>
+    <script src="../../assets/js/data/mock-data.js" defer></script>
+    <script src="../../assets/js/data/proposal-actors.js" defer></script>
+    <script src="../../assets/js/data/lecturer-topics.js" defer></script>
+    <script src="../../assets/js/data/lecturer-merge-catalog.js?v=20261123-audit-names2" defer></script>
+    <script src="../../assets/js/services/storage.js?v=20261124-demo-invitation-polish" defer></script>
+    <script
+      src="../../assets/js/services/lecturer-topic-repository.js"
+      defer
+    ></script>
+    <script src="../../assets/js/shared/validation.js" defer></script>
+    <script src="../../assets/js/services/proposal-service.js?v=20261126-sample-actions" defer></script>
+    <script
+      src="../../assets/js/services/registration-service.js"
+      defer
+    ></script>
+    <script
+      src="../../assets/js/services/approved-project-service.js?v=20261125-approved-overview"
+      defer
+    ></script>
+    <script
+      src="../../assets/js/services/lecturer-topic-service.js?v=20261125-progress-preview"
+      defer
+    ></script>
+    <script
+      src="../../assets/js/services/published-topic-service.js?v=20261123-merged-8f1631f"
+      defer
+    ></script>
+    <script src="../../assets/js/proposal-store.js?v=20261126-sample-actions" defer></script>
+    <script src="../../assets/js/data/student-projects.js" defer></script>
+    <script src="../../assets/js/data/student-progress.js" defer></script>
+    <script src="../../assets/js/data/student-evaluations.js" defer></script>
+    <script src="../../assets/js/data/teaching-data.js" defer></script>
+<script src="../../assets/js/data/student-uit-catalog.js?v=20261124-evaluation-pdf" defer></script>
+    <script src="../../assets/js/supervision-store.js?v=20261124-conversation" defer></script>
+    <script
+      src="../../assets/js/services/project-team-service.js?v=20261124-multiple-supervisors"
+      defer
+    ></script>
+    <script
+      src="../../assets/js/services/project-progress-service.js?v=20261123-audit-names2"
+      defer
+    ></script>
+    <script src="../../assets/js/services/teaching-service.js?v=20261124-invitation-flow" defer></script>
+    <link rel="stylesheet" href="../../assets/css/project-footer.css" />
+    <link rel="stylesheet" href="../../assets/css/proposal-pickers.css?v=20261128-label-alignment">
+  <script src="../../assets/js/shared/logout.js?v=20261125-direct-logout" defer></script>
+
+    <link rel="stylesheet" href="../../assets/css/deadline-calendar.css?v=20261210-lecturer" />
+    <script src="../../assets/js/data/student-deadlines.js" defer></script>
+    <script src="../../assets/js/data/student-web-submissions.js?v=20261124-download-seed" defer></script>
+    <script src="../../assets/js/services/student-submissions-service.js?v=20261128-demo-workspaces" defer></script>
+    <script src="../../assets/js/pages/student/proposal-date-picker.js?v=20261126-calendar-year" defer></script>
+    <script src="../../assets/js/services/lecturer-deadline-service.js" defer></script>
+    <script src="../../assets/js/deadline-calendar.js?v=20261210-lecturer" defer></script>
+  </head>
+  <body id="page-top" tabindex="-1" class="teacher-workspace-page lecturer-deadline-page deadline-page" data-calendar-role="lecturer">
+    <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href="tong-quan-giang-vien.html">
+          <img
+            class="site-brand__logo"
+            src="../../assets/images/images.jpg"
+            alt="Logo Khoa Khoa học và Kỹ thuật Thông tin"
+            width="70"
+            height="70"
+          />
+          <span class="site-brand__name"
+            >QUẢN LÝ ĐỒ ÁN VÀ<br />KHÓA LUẬN TỐT NGHIỆP</span
+          >
+        </a>
+
+        <details class="site-navigation" open>
+          <summary class="site-navigation__toggle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            Menu
+          </summary>
+        <nav
+          class="main-nav"
+          aria-label="Điều hướng giảng viên"
+          data-nav-indicator=""
+        >
+          <ul class="main-nav__list">
+            <li class="main-nav__item">
+              <a class="main-nav__link" href="tong-quan-giang-vien.html"
+                >Tổng quan</a
+              >
+            </li>
+            <li class="main-nav__item">
+              <a
+                class="main-nav__link"
+                id="topic-management-label"
+                href="danh-sach-de-tai-dang-huong-dan.html"
+
+                >Quản lý đề tài</a
+              >
+            </li>
+            <li class="main-nav__item">
+              <a class="main-nav__link" href="yeu-cau-cho-duyet.html"
+                >Yêu cầu chờ duyệt</a
+              >
+            </li>
+            <li class="main-nav__item">
+              <a class="main-nav__link" href="lich-han-nop.html" aria-current="page"><span class="main-nav__text">Lịch hạn nộp</span></a>
+            </li>
+            <li class="main-nav__item">
+              <details class="main-nav__disclosure">
+                <summary class="main-nav__label" id="common-navigation-label">
+                  <span>Chung</span>
+                  <svg
+                    class="main-nav__chevron"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </summary>
+                <ul
+                  class="main-nav__sublist"
+                  aria-labelledby="common-navigation-label"
+                >
+                  <li class="main-nav__subitem">
+                    <a class="main-nav__link" href="../chung/gioi-thieu.html"
+                      >Giới thiệu</a
+                    >
+                  </li>
+                  <li class="main-nav__subitem">
+                    <a class="main-nav__link" href="../chung/thong-bao.html"
+                      >Thông báo</a
+                    >
+                  </li>
+                  <li class="main-nav__subitem">
+                    <a
+                      class="main-nav__link"
+                      href="../chung/huong-nghien-cuu.html"
+                      >Hướng nghiên cứu</a
+                    >
+                  </li>
+                  <li class="main-nav__subitem">
+                    <a class="main-nav__link" href="../chung/lien-he.html"
+                      >Liên hệ</a
+                    >
+                  </li>
+                </ul>
+              </details>
+            </li>
+          </ul>
+        </nav>
+        </details>
+
+        <!-- Menu tài khoản dùng hành vi đóng/mở tự nhiên của HTML. -->
+        <div class="account-menu account-menu--lecturer">
+          <details class="account-menu__disclosure">
+            <summary
+              class="account-menu__toggle"
+              aria-label="Mở menu tài khoản giảng viên"
+            >
+              <span class="account-menu__avatar" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M5.5 20a6.5 6.5 0 0 1 13 0"></path>
+                </svg>
+              </span>
+              <span class="account-menu__label">Tài khoản giảng viên</span>
+              <svg
+                class="account-menu__chevron"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <ul id="account-dropdown" class="account-menu__list">
+              <li>
+                <a
+                  class="account-menu__profile"
+                  href="ho-so-ca-nhan-giang-vien.html"
+                  >Hồ sơ cá nhân</a
+                >
+              </li>
+              <li>
+                <button
+                  class="account-menu__logout"
+                  type="button"
+                  disabled=""
+                 aria-controls="logout-dialog">
+                  Đăng xuất
+                </button>
+              </li>
+            </ul>
+          </details>
+        </div>
+
+      </div>
+    </header>
+    <dialog
+      aria-labelledby="logout-title"
+      class="confirmation-dialog"
+      id="logout-dialog"
+    >
+      <h2 id="logout-title">Xác nhận đăng xuất</h2>
+      <p>Bạn muốn đăng xuất khỏi tài khoản hiện tại?</p>
+      <form method="dialog">
+        <button type="submit" value="cancel" data-logout-cancel autofocus>Hủy</button>
+      </form>
+      <button type="button" data-logout-confirm>Xác nhận đăng xuất</button>
+      <p data-logout-status role="status"></p>
+    </dialog>
+    <main class="main-content" id="main-content" tabindex="-1">
+      <div class="page-container">
+        <nav aria-label="Đường dẫn" class="breadcrumb">
+          <ol class="breadcrumb__list">
+            <li class="breadcrumb__item">
+              <a href="tong-quan-giang-vien.html">Giảng viên</a>
+            </li>
+            <li class="breadcrumb__item">
+              <span aria-current="page">Lịch hạn nộp</span>
+            </li>
+          </ol>
+        </nav>
+        <header class="page-header">
+          <h1 class="page-header__title">Lịch hạn nộp</h1>
+        </header>
+        <div class="page-content">
+          <section
+            class="deadline-calendar"
+            id="deadline-calendar"
+            aria-labelledby="deadline-calendar-title"
+          >
+            <div class="deadline-calendar__header">
+              <h2 id="deadline-calendar-title">Lịch</h2>
+              <ul class="deadline-calendar__legend" id="calendar-legend" aria-label="Chú giải loại hạn">
+                <li>
+                  <span class="deadline-calendar__swatch deadline-calendar__swatch--submission" aria-hidden="true"></span>
+                  <span>Hạn bài nộp<span class="visually-hidden">: hạn yêu cầu nộp của giảng viên</span></span>
+                </li>
+                <li>
+                  <span class="deadline-calendar__swatch deadline-calendar__swatch--topic" aria-hidden="true"></span>
+                  <span>Hạn đề tài<span class="visually-hidden">: thời hạn hoàn thành toàn đề tài</span></span>
+                </li>
+              </ul>
+            </div>
+            <p id="calendar-load-status" role="status" hidden></p>
+            <p id="calendar-empty" role="status" data-content-pending hidden>Không có hạn nộp trong tháng đã chọn. Thử chọn tháng hoặc đề tài khác.</p>
+            <div
+              class="deadline-calendar__toolbar"
+              data-content-pending
+              role="group"
+              aria-label="Điều khiển lịch hạn nộp"
+            >
+              <div class="deadline-calendar__field">
+                <label for="deadline-topic" class="visually-hidden">Đề tài</label>
+                <select id="deadline-topic" name="de-tai">
+                  <option value="">Tất cả đề tài</option>
+                </select>
+              </div>
+              <div class="deadline-calendar__field">
+                <label for="deadline-month" class="visually-hidden">Tháng</label>
+                <div class="deadline-calendar__month-controls">
+                  <button class="deadline-calendar__previous" type="button" aria-label="Tháng trước">‹</button>
+                  <input type="month" id="deadline-month" name="thang" value="2026-10" />
+                  <button class="deadline-calendar__next" type="button" aria-label="Tháng sau">›</button>
+                </div>
+              </div>
+              <button class="deadline-calendar__today" type="button">
+                Hôm nay
+              </button>
+            </div>
+            <div
+              class="calendar-scroll"
+              data-content-pending
+              role="region"
+              aria-labelledby="deadline-calendar-title"
+              tabindex="0"
+            >
+              <table
+                class="calendar-table"
+                aria-describedby="calendar-legend"
+              >
+                <caption>
+                  Tháng 10/2026 · Giờ Việt Nam (UTC+7)
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col" abbr="Thứ hai">T2</th>
+                    <th scope="col" abbr="Thứ ba">T3</th>
+                    <th scope="col" abbr="Thứ tư">T4</th>
+                    <th scope="col" abbr="Thứ năm">T5</th>
+                    <th scope="col" abbr="Thứ sáu">T6</th>
+                    <th scope="col" abbr="Thứ bảy">T7</th>
+                    <th scope="col" abbr="Chủ nhật">CN</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <noscript><p>Bật JavaScript để xem lịch hạn nộp.</p></noscript>
+            </div>
+            <div class="calendar-preview calendar-overflow" id="calendar-overflow" popover="auto" role="dialog"
+              aria-label="Các mốc khác trong ngày" hidden>
+              <div class="calendar-preview__surface">
+                <header class="calendar-preview__header">
+                  <button class="calendar-preview__close" type="button" aria-label="Đóng danh sách mốc khác">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="m6 6 12 12M18 6 6 18" />
+                    </svg>
+                  </button>
+                </header>
+                <ul class="calendar-overflow__list"></ul>
+              </div>
+            </div>
+            <div class="calendar-preview" id="calendar-preview" popover="auto" role="dialog"
+              aria-labelledby="calendar-preview-title" hidden>
+              <div class="calendar-preview__surface">
+                <header class="calendar-preview__header">
+                  <div class="calendar-preview__heading">
+                    <h3 id="calendar-preview-title"></h3>
+                    <p class="calendar-preview__status" hidden></p>
+                  </div>
+                  <button class="calendar-preview__close" type="button" aria-label="Đóng chi tiết sự kiện">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="m6 6 12 12M18 6 6 18" />
+                    </svg>
+                  </button>
+                </header>
+                <dl class="calendar-preview__meta">
+                  <div>
+                    <dt>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="16" rx="2" />
+                        <path d="M7 3v4m10-4v4M3 10h18" />
+                      </svg>
+                      <span class="visually-hidden" id="calendar-preview-deadline-label">Hạn nộp</span>
+                    </dt>
+                    <dd class="calendar-preview__deadline"><time></time></dd>
+                  </div>
+                  <div>
+                    <dt>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3z" stroke-linejoin="round" />
+                      </svg>
+                      <span class="visually-hidden">Đề tài và nhóm</span>
+                    </dt>
+                    <dd class="calendar-preview__topic"></dd>
+                  </div>
+                </dl>
+                <p class="calendar-preview__submitted" hidden></p>
+                <footer class="calendar-preview__actions">
+                  <a class="calendar-preview__details">Xem chi tiết <span aria-hidden="true">→</span></a>
+                  <a class="calendar-preview__primary"></a>
+                </footer>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="project-footer">
+      <div class="project-footer__columns">
+        <div class="project-footer__identity">
+          <img class="project-footer__logo" src="../../assets/images/uit-footer-logo.png"
+            alt="UIT – Trường Đại học Công nghệ Thông tin" width="480" height="180" loading="lazy" />
+          <p class="project-footer__name">Quản lý đồ án và khóa luận tốt nghiệp</p>
+          <a href="../chung/gioi-thieu.html#team-title">Đồ án IE104 — Nhóm 7</a>
+        </div>
+        <nav aria-labelledby="project-footer-navigation">
+          <h2 id="project-footer-navigation">Truy cập nhanh</h2>
+          <ul>
+            <li><a href="../../index.html">Trang chủ</a></li>
+            <li><a href="../chung/gioi-thieu.html">Giới thiệu</a></li>
+            <li><a href="../chung/thong-bao.html">Thông báo</a></li>
+            <li><a href="../chung/lien-he.html">Liên hệ</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="project-footer-policy">
+          <h2 id="project-footer-policy">Điều khoản và quy chế</h2>
+          <ul>
+            <li><a href="../../assets/documents/dieu-khoan-va-chinh-sach-ie104.pdf#page=1" target="_blank" rel="noopener">Điều khoản sử dụng<span class="visually-hidden"> (PDF, mở trong thẻ mới)</span></a></li>
+            <li><a href="../../assets/documents/dieu-khoan-va-chinh-sach-ie104.pdf#page=2" target="_blank" rel="noopener">Quy chế học vụ<span class="visually-hidden"> (PDF, mở trong thẻ mới)</span></a></li>
+            <li><a href="../chung/chinh-sach-bao-mat.html">Chính sách bảo mật</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="project-footer-resources">
+          <h2 id="project-footer-resources">Tài nguyên UIT</h2>
+          <ul>
+            <li><a href="https://ise.uit.edu.vn/vi" target="_blank" rel="noopener">Khoa Khoa học và Kỹ thuật Thông tin<span class="visually-hidden"> (mở trong thẻ mới)</span></a></li>
+            <li><a href="https://portal.uit.edu.vn/" target="_blank" rel="noopener">Cổng thông tin UIT<span class="visually-hidden"> (mở trong thẻ mới)</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="project-footer__bottom">
+        <p>&copy; 2026 · Quản lý đồ án và khóa luận tốt nghiệp</p>
+        <a class="project-footer__top" href="#page-top" aria-label="Về đầu trang">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5m-6 6 6-6 6 6" />
+          </svg>
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

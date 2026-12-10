@@ -18,6 +18,7 @@ const supervisionPages = new Set([
   "chi-tiet-de-tai-sinh-vien.html", "yeu-cau-cho-duyet.html", "tong-quan-giang-vien.html",
 ]);
 const lecturerPages = new Set([
+  "lich-han-nop.html",
   "yeu-cau-cho-duyet.html", "chi-tiet-de-xuat-giang-vien.html", "danh-sach-de-tai-dang-huong-dan.html",
   "tong-quan-giang-vien.html", "chi-tiet-de-tai-dang-huong-dan-giang-vien.html",
   "chi-tiet-de-tai-da-tao-giang-vien.html", "chi-tiet-loi-moi-huong-dan.html", "chinh-sua-de-tai-giang-vien.html",

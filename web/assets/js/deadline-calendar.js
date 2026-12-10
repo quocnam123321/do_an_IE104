@@ -5,11 +5,12 @@
   if (!calendar || !month) return;
   const pendingRegions = calendar.closest('.deadline-calendar').querySelectorAll('[data-content-pending]');
   const loadStatus = document.getElementById('calendar-load-status');
-  const deadlineService = globalThis.IE104?.services?.deadlines;
+  const lecturerCalendar = document.body.dataset.calendarRole === 'lecturer';
+  const deadlineService = globalThis.IE104?.services?.[lecturerCalendar ? 'lecturerDeadlines' : 'deadlines'];
   const databaseCalendar = Boolean(globalThis.IE104?.proposalDatabase);
 
-  let today = calendar.querySelector('time[aria-current="date"]').dateTime;
-  if (databaseCalendar && deadlineService) {
+  let today = calendar.querySelector('time[aria-current="date"]')?.dateTime ?? deadlineService.today();
+  if ((databaseCalendar || lecturerCalendar) && deadlineService) {
     today = deadlineService.today();
     month.value = today.slice(0, 7);
   }
@@ -36,6 +37,16 @@
     awaiting: { label: 'Chờ phản hồi', action: 'Xem bài đã nộp', target: 'submitted' },
     responded: { label: 'Đã phản hồi', action: 'Xem phản hồi', target: 'feedback' },
   };
+  if (lecturerCalendar) {
+    Object.assign(submissionStatuses, {
+      pending: { label: 'Chưa có bài nộp', action: 'Xem bài nộp' },
+      overdue: { label: 'Quá hạn · Chưa có bài nộp', action: 'Xem bài nộp' },
+      locked: { label: 'Đã khóa nhận bài', action: 'Xem bài nộp' },
+      awaiting: { label: 'Có bài nộp · Chờ phản hồi', action: 'Xem bài nộp' },
+      responded: { label: 'Đã phản hồi', action: 'Xem bài nộp' },
+      unknown: { label: 'Chưa xác định bài nộp', action: 'Xem bài nộp' },
+    });
+  }
   const topicStatuses = {
     'in-progress': 'Đang thực hiện',
     completed: 'Hoàn thành',
@@ -76,15 +87,21 @@
   }).sort((first, second) => first.dueTime - second.dueTime);
   let events = databaseCalendar ? [] : sampleEvents;
   let activeEvents = [];
+  let activeProjects = [];
   let activeSnapshot;
   const eventsByDate = new Map();
-  const projectPage = new URL('chi-tiet-de-tai-sinh-vien.html', location.href);
+  const projectPage = new URL(lecturerCalendar
+    ? 'chi-tiet-de-tai-dang-huong-dan-giang-vien.html' : 'chi-tiet-de-tai-sinh-vien.html', location.href);
 
   function hasProjectLink(event, projectIds) {
     const link = event.detailUrl ?? event.element?.href;
     if (!link) return false;
     try {
       const url = new URL(link, projectPage);
+      if (lecturerCalendar) {
+        const expected = projectIds.get(event.topicId);
+        return expected && url.origin === expected.origin && url.pathname === expected.pathname && url.search === expected.search;
+      }
       const id = url.searchParams.get('project');
       return url.origin === projectPage.origin && url.pathname === projectPage.pathname &&
         projectIds.has(id) && (!event.detailUrl || id === event.topicId);
@@ -95,15 +112,17 @@
 
   function indexEvents() {
     eventsByDate.clear();
-    const projects = globalThis.IE104?.services?.deadlines?.listLinkedProjects() ?? [];
-    const projectIds = new Set(projects.map(project => project.id));
+    const projects = lecturerCalendar ? activeProjects : deadlineService?.listLinkedProjects() ?? [];
+    const projectIds = lecturerCalendar
+      ? new Map(projects.map(project => [project.id, new URL(project.detailUrl, projectPage)]))
+      : new Set(projects.map(project => project.id));
     const merged = new Map([...events, ...activeEvents].filter(event => hasProjectLink(event, projectIds))
       .map(event => [event.id, event]));
     const topicsWithSubmissions = new Set();
     for (const event of [...merged.values()].sort((first, second) => first.due.localeCompare(second.due))) {
       if (!eventsByDate.has(event.date)) eventsByDate.set(event.date, []);
       eventsByDate.get(event.date).push(event);
-      if (event.kind === 'submission' || event.element?.classList.contains('calendar-event--submission')) {
+      if (lecturerCalendar || event.kind === 'submission' || event.element?.classList.contains('calendar-event--submission')) {
         topicsWithSubmissions.add(event.topicId);
       }
     }
@@ -266,14 +285,14 @@
     submittedNote.hidden = !event.submitted;
     if (event.submitted) {
       const lateLabel = Date.parse(event.submitted) > Date.parse(event.due) ? ' · Nộp sau hạn' : '';
-      submittedNote.textContent = `Đã nộp lúc ${formatTime(event.submitted)}${lateLabel}`;
+      submittedNote.textContent = `${lecturerCalendar ? 'Bài nộp gần nhất lúc' : 'Đã nộp lúc'} ${formatTime(event.submitted)}${lateLabel}`;
     }
 
     detailsAction.href = event.requirementId ? requirementPage(event) :
       event.detailUrl ?? (submission ? linkedPage(event, event.element.dataset.details) : event.element.href);
-    primaryAction.hidden = !submission?.action || (!event.requirementId && !event.element?.dataset.action);
+    primaryAction.hidden = !submission?.action || (!lecturerCalendar && !event.requirementId && !event.element?.dataset.action);
     if (!primaryAction.hidden) {
-      primaryAction.href = event.requirementId ? requirementPage(event, submission.target) :
+      primaryAction.href = lecturerCalendar ? event.detailUrl : event.requirementId ? requirementPage(event, submission.target) :
         linkedPage(event, event.element.dataset.action);
       primaryAction.textContent = submission.action;
     }
@@ -322,6 +341,7 @@
   }
 
   function chooseAdditionalDeadlines(events) {
+    if (lecturerCalendar) return events;
     const reports = events.filter(event => event.kind === 'topic' || event.element?.classList.contains('calendar-event--topic'))
       .slice(0, maxAdditionalDeadlines);
     const submissionLimit = maxAdditionalDeadlines - reports.length;
@@ -438,6 +458,9 @@
       if (additional.length) cell.append(overflowNode(date, additional));
     }
     calendar.caption.textContent = `Tháng ${number}/${year} · Giờ Việt Nam (UTC+7)`;
+    const empty = document.getElementById('calendar-empty');
+    if (empty) empty.hidden = Boolean(loadStatus?.textContent) || [...eventsByDate].some(([date, day]) =>
+      date.startsWith(`${displayedMonth}-`) && day.some(matchesTopic));
     refreshExport?.();
   }
 
@@ -463,14 +486,17 @@
   async function refreshActiveDeadlines() {
     const version = ++refreshVersion;
     try {
-      const active = await deadlineService.getActiveDeadlines();
-      const snapshot = JSON.stringify([active, deadlineService.listLinkedProjects().map(project => project.id)]);
+      const state = lecturerCalendar ? await deadlineService.getCalendarState() : null;
+      const active = state ? state.projects : await deadlineService.getActiveDeadlines();
+      const currentDay = deadlineService.today();
+      const snapshot = JSON.stringify([active, state?.warning, lecturerCalendar ? currentDay : deadlineService.listLinkedProjects().map(project => project.id)]);
       if (version !== refreshVersion || snapshot === activeSnapshot) return;
       if (activeSnapshot === undefined && active.length && month.value === defaultMonth) {
         today = deadlineService.today();
         month.value = today.slice(0, 7);
       }
       activeSnapshot = snapshot;
+      if (lecturerCalendar) today = currentDay;
       const selected = topic.value;
       for (const option of topic.querySelectorAll('[data-active-deadline-topic]')) {
         topics.delete(option.value);
@@ -486,9 +512,21 @@
       }
       topic.value = topics.has(selected) ? selected : '';
       activeEvents = active.flatMap(project => project.events);
+      activeProjects = active;
+      if (lecturerCalendar && loadStatus) {
+        loadStatus.textContent = state.warning;
+        loadStatus.hidden = !state.warning;
+      }
       indexEvents();
       renderCalendar();
     } catch {
+      if (version !== refreshVersion) return;
+      if (lecturerCalendar && loadStatus) {
+        loadStatus.textContent = 'Không tải được lịch hạn nộp. Tải lại trang để thử lại.';
+        loadStatus.hidden = false;
+        const empty = document.getElementById('calendar-empty');
+        if (empty) empty.hidden = true;
+      }
       // Keep the last calendar available when browser data cannot be read.
     }
   }
@@ -825,13 +863,14 @@
     window.addEventListener('pageshow', event => { if (event.persisted) void refreshActiveDeadlines(); });
     window.addEventListener('focus', refreshOnFocus);
     window.addEventListener('ie104:proposals-updated', refreshActiveDeadlines);
+    if (lecturerCalendar) window.addEventListener('ie104:lecturer-topics-updated', refreshActiveDeadlines);
     window.addEventListener('storage', event => {
       if (dataKeys.includes(event.key)) void refreshActiveDeadlines();
     });
     initialActiveDeadlines = refreshActiveDeadlines();
   }
-  void Promise.all([initialActiveDeadlines, setupGoogleCalendarDialog()]).then(([, calendarWarning]) => {
-    if (loadStatus) {
+  void Promise.all([initialActiveDeadlines, lecturerCalendar ? null : setupGoogleCalendarDialog()]).then(([, calendarWarning]) => {
+    if (loadStatus && !lecturerCalendar) {
       loadStatus.textContent = databaseCalendar ? calendarWarning || '' : '';
       loadStatus.hidden = !loadStatus.textContent;
     }

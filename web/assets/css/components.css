@@ -1207,3 +1207,19 @@
 @media (prefers-reduced-motion: reduce) {
   .topic-pagination .pagination__button { transition: none; }
 }
+
+/* Header giảng viên có thêm lịch; áp dụng cả trang hồ sơ và biểu mẫu. */
+@media (width >= 68rem) {
+  .site-header:has(.account-menu--lecturer) .site-header__inner {
+    gap: var(--space-3);
+  }
+
+  .site-header:has(.account-menu--lecturer) .main-nav__list {
+    gap: var(--space-1);
+  }
+
+  .site-header:has(.account-menu--lecturer) .main-nav__list > .main-nav__item > .main-nav__link,
+  .site-header:has(.account-menu--lecturer) .main-nav__label {
+    padding-inline: var(--space-2);
+  }
+}
